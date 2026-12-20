@@ -1,25 +1,60 @@
 import json
+import os
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-import app as app_module
+
+_TEST_ENVIRONMENT = {
+    "APP_ENV": "development",
+    "DATABASE_URL": "",
+    "FEEDBACK_ADMIN_TOKEN": "",
+    "FLASK_SECRET_KEY": "test-only-flask-secret",
+    "GAME_DB_PATH": "",
+    "GROQ_API_KEY": "test-only-not-a-real-key",
+    "RENDER": "",
+}
+
+with patch.dict(os.environ, _TEST_ENVIRONMENT):
+    with patch("dotenv.load_dotenv", return_value=False):
+        with patch("builtins.print"):
+            import app as app_module
 
 
 class MultiLevelGameTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
+        self.environment_patch = patch.dict(os.environ, _TEST_ENVIRONMENT)
+        self.environment_patch.start()
+        self.game_schema_keys_patch = patch.object(
+            app_module,
+            "_GAME_SCHEMA_KEYS",
+            set()
+        )
+        self.game_schema_keys_patch.start()
         self.config_patch = patch.dict(
             app_module.app.config,
             {
                 "TESTING": True,
+                "SECRET_KEY": "test-only-flask-secret",
+                "SESSION_COOKIE_SECURE": False,
                 "GAME_DB_PATH": str(Path(self.temp_dir.name) / "games.sqlite3")
             }
         )
+        self.production_patch = patch.object(app_module, "IS_PRODUCTION", False)
+        self.postgres_guard_patch = patch.object(
+            app_module.psycopg,
+            "connect",
+            side_effect=AssertionError(
+                "test_app must not open a PostgreSQL connection"
+            )
+        )
         self.database_path = Path(self.temp_dir.name) / "games.sqlite3"
+        self.production_patch.start()
         self.config_patch.start()
+        self.postgres_guard_patch.start()
         self.client = app_module.app.test_client()
         self.generated_count = 0
         self.generation_queue = []
@@ -32,7 +67,11 @@ class MultiLevelGameTests(unittest.TestCase):
 
     def tearDown(self):
         self.generator_patch.stop()
+        self.postgres_guard_patch.stop()
         self.config_patch.stop()
+        self.production_patch.stop()
+        self.game_schema_keys_patch.stop()
+        self.environment_patch.stop()
         self.temp_dir.cleanup()
 
     @staticmethod
@@ -289,6 +328,32 @@ class MultiLevelGameTests(unittest.TestCase):
         self.assertEqual(report[8], report_payload["category"])
         self.assertNotIn("gsk_", report[9])
 
+    def test_problem_report_and_state_update_roll_back_together(self):
+        self.start_game()
+        payload = {
+            "category": "題目條件互相矛盾",
+            "details": "測試交易原子性"
+        }
+
+        with patch(
+            "app._save_state",
+            side_effect=RuntimeError("forced state update failure")
+        ):
+            with self.assertRaises(RuntimeError):
+                self.client.post("/report_problem", json=payload)
+
+        connection = sqlite3.connect(self.database_path)
+        try:
+            report_count = connection.execute(
+                "SELECT COUNT(*) FROM puzzle_reports"
+            ).fetchone()[0]
+        finally:
+            connection.close()
+
+        state = self.client.get("/game_state").json["game"]
+        self.assertEqual(report_count, 0)
+        self.assertFalse(state["report_submitted"])
+
     def test_feedback_is_persisted_with_taipei_time_and_duplicate_safe(self):
         payload = {
             "category": "修改建議",
@@ -360,9 +425,9 @@ class MultiLevelGameTests(unittest.TestCase):
         self.assertIn("無法儲存", response.json["message"])
 
     def test_health_checks_database_and_reports_unhealthy_on_failure(self):
-        with patch("app.IS_PRODUCTION", True), patch.dict(
+        with patch.dict(
             "os.environ",
-            {"DATABASE_URL": ""}
+            {"APP_ENV": "production", "DATABASE_URL": ""}
         ):
             production_without_database = self.client.get("/health")
         self.assertEqual(production_without_database.status_code, 503)
@@ -380,6 +445,139 @@ class MultiLevelGameTests(unittest.TestCase):
             unhealthy = self.client.get("/health")
         self.assertEqual(unhealthy.status_code, 503)
         self.assertEqual(unhealthy.json["status"], "unhealthy")
+
+    def test_local_database_ignores_database_url(self):
+        with patch.dict("os.environ", {
+            "APP_ENV": "development",
+            "DATABASE_URL": "postgresql://not-used"
+        }):
+            started = self.start_game()
+            self.assertEqual(started.status_code, 200)
+
+            feedback = self.client.post("/api/feedback", json={
+                "category": "其他",
+                "title": "SQLite 隔離測試",
+                "details": "使用本機資料庫",
+                "submission_id": "1123456789abcdef0123456789abcdef"
+            })
+            self.assertEqual(feedback.status_code, 200)
+
+            with app_module._transaction() as connection:
+                self.assertIsInstance(connection, sqlite3.Connection)
+            with app_module._portal_transaction() as connection:
+                self.assertIsInstance(connection, sqlite3.Connection)
+
+        self.assertTrue(self.database_path.exists())
+        self.assertEqual(
+            self.client.get("/health").json["database"],
+            "sqlite-development"
+        )
+
+    def test_production_without_database_url_fails_for_game_and_portal(self):
+        with patch.dict("os.environ", {
+            "APP_ENV": "production",
+            "DATABASE_URL": ""
+        }):
+            with self.assertRaises(app_module.DatabaseConfigurationError):
+                with app_module._transaction():
+                    pass
+            with self.assertRaises(app_module.DatabaseConfigurationError):
+                with app_module._portal_transaction():
+                    pass
+
+        self.assertFalse(self.database_path.exists())
+
+    def test_postgres_game_transaction_uses_shared_schema_and_locks_session(self):
+        connection = MagicMock()
+        connection.execute.return_value.fetchone.return_value = {
+            "state_json": json.dumps({"puzzle": {"question": "Stored question"}})
+        }
+        with patch.dict("os.environ", {
+            "APP_ENV": "production",
+            "DATABASE_URL": "postgres://mock-host/mock-db"
+        }):
+            with patch.object(
+                app_module.psycopg,
+                "connect",
+                return_value=connection
+            ) as connect:
+                with app_module._transaction() as transaction:
+                    state = app_module._load_state(transaction, "session-1")
+                    app_module._save_state(transaction, "session-1", state)
+
+        connect.assert_called_once_with(
+            "postgresql://mock-host/mock-db",
+            row_factory=app_module.dict_row,
+            connect_timeout=5
+        )
+        statements = [
+            call.args[0] for call in connection.execute.call_args_list
+        ]
+        self.assertEqual(
+            statements[:2],
+            list(app_module.GAME_DATA_POSTGRES_DDL.values())
+        )
+        self.assertTrue(any("FOR UPDATE" in statement for statement in statements))
+        self.assertTrue(any("VALUES (%s, %s)" in statement for statement in statements))
+        self.assertEqual(connection.commit.call_count, 2)
+        connection.rollback.assert_not_called()
+        connection.close.assert_called_once()
+
+    def test_postgres_game_transaction_rolls_back_on_failure(self):
+        connection = MagicMock()
+        database_url = "postgresql://mock-host/mock-db"
+        app_module._GAME_SCHEMA_KEYS.add((
+            "postgresql",
+            app_module.hashlib.sha256(database_url.encode("utf-8")).hexdigest()
+        ))
+        with patch.dict("os.environ", {
+            "APP_ENV": "production",
+            "DATABASE_URL": database_url
+        }):
+            with patch.object(
+                app_module.psycopg,
+                "connect",
+                return_value=connection
+            ):
+                with self.assertRaisesRegex(RuntimeError, "forced failure"):
+                    with app_module._transaction():
+                        raise RuntimeError("forced failure")
+
+        connection.rollback.assert_called_once()
+        connection.commit.assert_not_called()
+        connection.close.assert_called_once()
+
+    def test_postgres_portal_transaction_uses_app_env_target(self):
+        connection = MagicMock()
+        with patch.dict("os.environ", {
+            "APP_ENV": "production",
+            "DATABASE_URL": "postgres://mock-host/mock-db"
+        }):
+            with patch.object(
+                app_module.psycopg,
+                "connect",
+                return_value=connection
+            ) as connect:
+                with patch("app._ensure_portal_schema") as ensure_schema:
+                    with app_module._portal_transaction() as transaction:
+                        app_module._portal_execute(
+                            transaction,
+                            "SELECT %s",
+                            ("portal-value",)
+                        )
+
+        connect.assert_called_once_with(
+            "postgresql://mock-host/mock-db",
+            row_factory=app_module.dict_row,
+            connect_timeout=5
+        )
+        self.assertTrue(ensure_schema.call_args.args[1])
+        connection.execute.assert_called_once_with(
+            "SELECT %s",
+            ("portal-value",)
+        )
+        connection.commit.assert_called_once()
+        connection.close.assert_called_once()
 
     def test_feedback_admin_requires_auth_and_filters_stored_feedback(self):
         payload = {

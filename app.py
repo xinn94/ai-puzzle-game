@@ -22,6 +22,7 @@ from psycopg.rows import dict_row
 
 from ai import generate_puzzle
 from game import check_answer, get_hint
+from game_data_schema import GAME_DATA_POSTGRES_DDL
 
 
 app = Flask(__name__)
@@ -85,13 +86,75 @@ FEEDBACK_CATEGORIES = {"題目問題", "修改建議", "鼓勵與肯定", "其�
 FEEDBACK_ID_PATTERN = re.compile(r"^[0-9a-f]{32}$")
 _PORTAL_SCHEMA_LOCK = threading.Lock()
 _PORTAL_SCHEMA_KEYS = set()
+_GAME_SCHEMA_LOCK = threading.Lock()
+_GAME_SCHEMA_KEYS = set()
 _SECRET_PATTERN = re.compile(
     r"(?i)\b(?:gsk_[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9_-]{16,})\b"
 )
 
 
+def _uses_postgres():
+    return os.environ.get("APP_ENV", "").strip().lower() == "production"
+
+
+def _database_target():
+    if not _uses_postgres():
+        return False, None
+
+    database_url = os.environ.get("DATABASE_URL", "").strip()
+    if not database_url:
+        raise DatabaseConfigurationError(
+            "正式環境必須設定 DATABASE_URL。"
+        )
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://"):]
+    return True, database_url
+
+
+def _game_execute(connection, query, parameters=()):
+    if isinstance(connection, sqlite3.Connection):
+        query = query.replace("%s", "?")
+    else:
+        query = query.replace("?", "%s")
+    return connection.execute(query, parameters)
+
+
+def _ensure_game_schema(connection, database_url):
+    schema_key = ("postgresql", hashlib.sha256(
+        database_url.encode("utf-8")
+    ).hexdigest())
+    if schema_key in _GAME_SCHEMA_KEYS:
+        return
+
+    with _GAME_SCHEMA_LOCK:
+        if schema_key in _GAME_SCHEMA_KEYS:
+            return
+        for statement in GAME_DATA_POSTGRES_DDL.values():
+            connection.execute(statement)
+        connection.commit()
+        _GAME_SCHEMA_KEYS.add(schema_key)
+
+
 @contextmanager
 def _transaction():
+    is_postgres, database_url = _database_target()
+    if is_postgres:
+        connection = psycopg.connect(
+            database_url,
+            row_factory=dict_row,
+            connect_timeout=5
+        )
+        try:
+            _ensure_game_schema(connection, database_url)
+            yield connection
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
+        return
+
     database_path = Path(app.config["GAME_DB_PATH"])
     database_path.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(database_path, timeout=10)
@@ -231,10 +294,8 @@ def _ensure_portal_schema(connection, is_postgres, schema_key):
 
 @contextmanager
 def _portal_transaction():
-    database_url = os.environ.get("DATABASE_URL", "").strip()
-    if database_url:
-        if database_url.startswith("postgres://"):
-            database_url = "postgresql://" + database_url[len("postgres://"):]
+    is_postgres, database_url = _database_target()
+    if is_postgres:
         connection = psycopg.connect(
             database_url,
             row_factory=dict_row,
@@ -243,18 +304,12 @@ def _portal_transaction():
         schema_key = ("postgresql", hashlib.sha256(
             database_url.encode("utf-8")
         ).hexdigest())
-        is_postgres = True
     else:
-        if IS_PRODUCTION:
-            raise DatabaseConfigurationError(
-                "正式環境必須設定 DATABASE_URL。"
-            )
         database_path = Path(app.config["GAME_DB_PATH"])
         database_path.parent.mkdir(parents=True, exist_ok=True)
         connection = sqlite3.connect(database_path, timeout=10)
         connection.row_factory = sqlite3.Row
         schema_key = ("sqlite", str(database_path.resolve()))
-        is_postgres = False
 
     try:
         _ensure_portal_schema(connection, is_postgres, schema_key)
@@ -276,8 +331,12 @@ def _portal_execute(connection, query, parameters=()):
 
 
 def _load_state(connection, session_id):
-    row = connection.execute(
-        "SELECT state_json FROM game_sessions WHERE session_id = ?",
+    query = "SELECT state_json FROM game_sessions WHERE session_id = ?"
+    if not isinstance(connection, sqlite3.Connection):
+        query += " FOR UPDATE"
+    row = _game_execute(
+        connection,
+        query,
         (session_id,)
     ).fetchone()
     if not row:
@@ -303,7 +362,8 @@ def _load_state(connection, session_id):
 
 
 def _save_state(connection, session_id, state):
-    connection.execute(
+    _game_execute(
+        connection,
         """
         INSERT INTO game_sessions (session_id, state_json)
         VALUES (?, ?)
@@ -690,7 +750,7 @@ def health():
         }), 503
     return jsonify({
         "status": "ok",
-        "database": "postgresql" if os.environ.get("DATABASE_URL") else "sqlite-development",
+        "database": "postgresql" if _uses_postgres() else "sqlite-development",
         "rag": "ready"
     })
 
@@ -736,7 +796,7 @@ def admin_feedback():
     except ValueError:
         return Response("頁碼無效。", status=400)
 
-    is_postgres = bool(os.environ.get("DATABASE_URL"))
+    is_postgres = _uses_postgres()
     clauses = []
     parameters = []
     if category:
@@ -1376,7 +1436,8 @@ def report_problem():
             }), 409
 
         puzzle = state["puzzle"]
-        connection.execute(
+        _game_execute(
+            connection,
             """
             INSERT INTO puzzle_reports (
                 game_id, level, puzzle_title, puzzle_introduction, puzzle_question,
@@ -1505,7 +1566,8 @@ def restart():
     session_id = session.pop("game_session_id", None)
     if isinstance(session_id, str):
         with _transaction() as connection:
-            connection.execute(
+            _game_execute(
+                connection,
                 "DELETE FROM game_sessions WHERE session_id = ?",
                 (session_id,)
             )
