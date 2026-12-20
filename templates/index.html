@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解密遊戲｜尋找隱藏訊息</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="開啟導覽選單"
+        aria-expanded="false">☰</button>
+    <div id="navBackdrop" class="nav-backdrop hidden"></div>
+    <aside id="sideNav" class="side-nav" aria-label="主要導覽">
+        <div class="side-nav-heading">
+            <strong>解謎冒險手帳</strong>
+            <button id="closeNavBtn" class="nav-close" type="button" aria-label="收合選單">×</button>
+        </div>
+        <nav>
+            <button type="button" data-nav="home">🏠 首頁</button>
+            <button type="button" data-nav="general">🧩 一般遊玩</button>
+            <button type="button" data-nav="infinite">♾️ 無限模式</button>
+            <button type="button" data-nav="competition">⏱️ 競賽模式</button>
+            <button type="button" data-nav="statistics">📊 成績統計</button>
+            <button type="button" data-nav="intro">📖 遊戲介紹</button>
+        </nav>
+        <div class="side-nav-contact">
+            <button id="contactNavBtn" type="button" class="side-nav-contact-button">
+                ✉ 聯絡我們
+            </button>
+        </div>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <p class="eyebrow">✦ PUZZLE · THINK · DISCOVER ✦</p>
+            <h1>解密遊戲</h1>
+            <p class="subtitle">翻開冒險手帳，一關一關收集線索、破解謎題。</p>
+        </header>
+
+        <div id="appMessage" class="app-message hidden" role="alert"></div>
+
+        <section id="homeSection" class="home-screen">
+            <div id="homeIntro" class="home-feature-card">
+                <div class="home-feature-copy">
+                    <p class="section-kicker">YOUR AI PUZZLE ADVENTURE</p>
+                    <h2>每一關，都是一封新的謎題邀請</h2>
+                    <p>
+                        這是一款結合 AI 動態出題的多關卡解謎遊戲。仔細觀察線索，
+                        運用邏輯與推理能力，親手解開每一道謎題。
+                    </p>
+                    <div class="home-stamps" aria-label="遊戲特色">
+                        <span>✦ 每次冒險都有新題目</span>
+                        <span>🔎 線索等你發現</span>
+                    </div>
+                </div>
+                <div class="home-illustration" aria-hidden="true">
+                    <span class="illustration-star star-one">✦</span>
+                    <span class="illustration-star star-two">✧</span>
+                    <span class="illustration-envelope">✉</span>
+                    <span class="illustration-key">🗝️</span>
+                    <span class="illustration-lens">🔍</span>
+                    <span class="illustration-note">?</span>
+                </div>
+            </div>
+
+            <section class="home-play-card card" aria-labelledby="howToPlayHeading">
+                <div class="section-kicker">HOW TO PLAY</div>
+                <h2 id="howToPlayHeading">翻開手帳，開始解謎</h2>
+                <ol class="play-steps">
+                    <li><span>1</span><p>選擇難度、題型與關卡數量。</p></li>
+                    <li><span>2</span><p>逐關挑戰 AI 動態生成的全新謎題。</p></li>
+                    <li><span>3</span><p>善用提示整理線索；提示會影響該關分數。</p></li>
+                    <li><span>4</span><p>答對後查看解題解析，再自行前往下一關。</p></li>
+                    <li><span>5</span><p>完成所有關卡後，查看最終成績與每關得分。</p></li>
+                </ol>
+            </section>
+
+            <section class="home-highlights" aria-labelledby="highlightsHeading">
+                <div class="section-kicker">ADVENTURE HIGHLIGHTS</div>
+                <h2 id="highlightsHeading">準備好你的解謎工具</h2>
+                <div class="highlight-grid">
+                    <article class="highlight-card highlight-pink">
+                        <span class="highlight-icon" aria-hidden="true">🧩</span>
+                        <h3>多元題型</h3>
+                        <p>字母密碼、數字推理、字詞推理、邏輯推理、符號推理等多種挑戰。</p>
+                    </article>
+                    <article class="highlight-card highlight-yellow">
+                        <span class="highlight-icon" aria-hidden="true">✨</span>
+                        <h3>AI 動態出題</h3>
+                        <p>每次遊戲都能遇見新題目，讓每場冒險都充滿新鮮感。</p>
+                    </article>
+                    <article class="highlight-card highlight-blue">
+                        <span class="highlight-icon" aria-hidden="true">💡</span>
+                        <h3>提示與解析</h3>
+                        <p>逐步取得提示，答對後還能閱讀完整的解題說明。</p>
+                    </article>
+                    <article class="highlight-card highlight-mint">
+                        <span class="highlight-icon" aria-hidden="true">✎</span>
+                        <h3>專屬觸控筆記板</h3>
+                        <p>使用彩色筆、表格、直尺、橡皮擦，還能復原與重做筆記。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="home-modes" aria-labelledby="modeHeading">
+                <div class="section-kicker">CHOOSE YOUR ADVENTURE</div>
+                <h2 id="modeHeading">挑選一種解謎方式</h2>
+                <div class="mode-entry-grid">
+                    <button class="mode-entry-card mode-general" type="button" data-mode="general">
+                        <span aria-hidden="true">🧩</span>
+                        <strong>一般遊玩</strong>
+                        <small>自訂題數，累積挑戰 500 分</small>
+                    </button>
+                    <button class="mode-entry-card mode-infinite" type="button" data-mode="infinite">
+                        <span aria-hidden="true">♾️</span>
+                        <strong>無限模式</strong>
+                        <small>隨表現調整難度，挑戰 500 分</small>
+                    </button>
+                    <button class="mode-entry-card mode-competition" type="button" data-mode="competition">
+                        <span aria-hidden="true">⏱️</span>
+                        <strong>競賽模式</strong>
+                        <small>在 10 分鐘內盡可能解開謎題</small>
+                    </button>
+                </div>
+                <button id="homeStatisticsBtn" class="secondary-btn home-statistics-btn" type="button">
+                    查看成績統計與排行榜
+                </button>
+            </section>
+
+            <div class="home-actions">
+                <button id="continueGameBtn" class="secondary-btn continue-game-btn hidden"
+                    type="button">繼續上次冒險</button>
+                <button id="homeStartGameBtn" class="primary-btn home-start-btn" type="button">
+                    開始遊戲
+                </button>
+            </div>
+        </section>
+
+        <section id="settingsSection" class="settings card hidden">
+            <button id="backHomeBtn" class="back-home-btn quiet-btn" type="button">
+                ← 返回首頁
+            </button>
+            <div class="section-kicker">ADVENTURE SETTINGS</div>
+            <h2><span id="settingsModeIcon" aria-hidden="true">✉</span>
+                <span id="settingsModeTitle">設定你的闖關冒險</span>
+            </h2>
+            <p id="settingsModeDescription" class="settings-mode-description"></p>
+
+            <div id="puzzleTypeSetting" class="form-grid">
+                <div class="form-group" id="puzzleTypeGroup">
+                    <label for="puzzleType">題目類型</label>
+                    <select id="puzzleType">
+                        <option value="混合推理">混合推理</option>
+                        <option value="字母密碼">字母密碼</option>
+                        <option value="數字推理">數字推理</option>
+                        <option value="字詞推理">字詞推理</option>
+                        <option value="邏輯推理">邏輯推理</option>
+                        <option value="符號推理">符號推理</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="difficultyGroup">
+                    <label for="difficulty">題目難度</label>
+                    <select id="difficulty">
+                        <option value="簡單">簡單</option>
+                        <option value="中等" selected>中等</option>
+                        <option value="困難">困難</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="generationModeGroup">
+                    <label for="generationMode">出題模式</label>
+                    <select id="generationMode">
+                        <option value="混合">混合（固定模板＋AI創作）</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="roundCountGroup">
+                    <label for="roundCount">本次題數（1–50）</label>
+                    <input id="roundCount" type="number" min="1" max="50" value="10">
+                    <small id="generalScorePreview" class="field-help">
+                        本次 10 題，總滿分固定為 500 分。
+                    </small>
+                </div>
+            </div>
+
+            <div id="extraRequirementsGroup" class="form-group">
+                <label for="extraRequirements">其他出題需求（選填）</label>
+                <textarea id="extraRequirements"
+                    placeholder="例如：希望題目與日常生活有關，或是多一點文字推理……"
+                    rows="3"></textarea>
+            </div>
+
+            <div class="start-note">
+                <span aria-hidden="true">🔑</span>
+                <span id="startNoteText">一般遊玩總滿分固定為 500 分。</span>
+            </div>
+            <button id="startGameBtn" class="primary-btn">開始挑戰</button>
+        </section>
+
+        <section id="gameSection" class="card game-card hidden" aria-live="polite">
+            <div id="gameModeLabel" class="game-label">✦ CURRENT CHALLENGE</div>
+            <div class="game-status">
+                <strong id="levelLabel">第 1 題</strong>
+                <span id="totalScoreLabel">累積分數：0</span>
+                <span id="timerLabel" class="timer-label hidden" aria-live="polite"></span>
+            </div>
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="闖關進度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="progressText" class="progress-text"></p>
+
+            <div class="round-heading">
+                <h2 id="puzzleTitle"></h2>
+                <p id="puzzleIntroduction" class="introduction"></p>
+            </div>
+
+            <div id="warningPanel" class="warning-panel hidden">
+                <h3>⚠️ 題目內容提醒</h3>
+                <p id="warningText"></p>
+                <p class="warning-question">要繼續閱讀這一題，還是跳過並重新生成本關題目？</p>
+                <div class="button-row">
+                    <button id="continuePuzzleBtn" class="primary-btn">繼續這一題</button>
+                    <button id="skipPuzzleBtn" class="secondary-btn">跳過並重新出題</button>
+                </div>
+            </div>
+
+            <div id="roundContent" class="hidden">
+                <div class="question-box">
+                    <h3>解密線索</h3>
+                    <p id="puzzleQuestion"></p>
+                    <div id="cipherReference" class="cipher-reference hidden" aria-label="字母密碼對照表">
+                        <h4>🔎 字母密碼對照表</h4>
+                        <p id="cipherRule" class="cipher-rule"></p>
+                        <div id="cipherGrid" class="cipher-grid" role="list"></div>
+                    </div>
+                </div>
+
+                <div class="round-score-line">
+                    本題目前可得 <strong id="roundScoreLabel">0</strong> 分
+                    <span id="scoreRuleText"></span>
+                </div>
+
+                <div class="form-group answer-group">
+                    <label for="answerInput">你的答案</label>
+                    <input
+                        type="text"
+                        id="answerInput"
+                        placeholder="想清楚後，在這裡輸入答案……"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="button-row">
+                    <button id="answerBtn" class="primary-btn">確認答案</button>
+                    <button id="hintBtn" class="secondary-btn">索取提示</button>
+                </div>
+
+                <section class="notebook-panel" aria-labelledby="notebookHeading">
+                    <div class="notebook-heading">
+                        <div>
+                            <h3 id="notebookHeading">✎ 解謎筆記板</h3>
+                            <p>只保存在這台裝置，方便整理線索。</p>
+                        </div>
+                        <div class="notebook-tools" role="group" aria-label="筆記工具">
+                            <button class="tool-btn active" type="button" data-tool="pen"
+                                aria-pressed="true">畫筆</button>
+                            <button class="tool-btn" type="button" data-tool="eraser"
+                                aria-pressed="false">橡皮擦</button>
+                            <button class="tool-btn" type="button" data-tool="table"
+                                aria-pressed="false">表格</button>
+                            <button class="tool-btn" type="button" data-tool="ruler"
+                                aria-pressed="false">直尺</button>
+                            <button id="undoNotesBtn" class="tool-btn" type="button" disabled>
+                                復原
+                            </button>
+                            <button id="redoNotesBtn" class="tool-btn" type="button" disabled>
+                                重做
+                            </button>
+                            <button id="clearNotesBtn" class="tool-btn clear-tool-btn" type="button">
+                                清空
+                            </button>
+                        </div>
+                    </div>
+                    <div class="notebook-settings">
+                        <div class="notebook-color-control">
+                            <span class="notebook-control-label">筆色</span>
+                            <div class="notebook-color-swatches" role="group" aria-label="常用筆色">
+                                <button class="color-swatch selected" type="button" data-color="#252632"
+                                    aria-label="黑色" title="黑色"></button>
+                                <button class="color-swatch" type="button" data-color="#d94b55"
+                                    aria-label="紅色" title="紅色"></button>
+                                <button class="color-swatch" type="button" data-color="#3976c5"
+                                    aria-label="藍色" title="藍色"></button>
+                                <button class="color-swatch" type="button" data-color="#39845c"
+                                    aria-label="綠色" title="綠色"></button>
+                                <button class="color-swatch" type="button" data-color="#8655b4"
+                                    aria-label="紫色" title="紫色"></button>
+                                <button class="color-swatch" type="button" data-color="#e28a32"
+                                    aria-label="橘色" title="橘色"></button>
+                            </div>
+                            <label class="custom-color-control" for="customPenColor">
+                                自訂
+                                <input id="customPenColor" type="color" value="#252632"
+                                    aria-label="自訂筆色">
+                            </label>
+                        </div>
+                        <label class="brush-size-control" for="brushSize">
+                            粗細
+                            <input id="brushSize" type="range" min="1" max="12" value="3">
+                            <output id="brushSizeValue" for="brushSize">3 px</output>
+                        </label>
+                        <div id="tableSettings" class="table-settings hidden">
+                            <label for="tableRows">列
+                                <input id="tableRows" type="number" min="1" max="12" value="4">
+                            </label>
+                            <label for="tableColumns">欄
+                                <input id="tableColumns" type="number" min="1" max="12" value="4">
+                            </label>
+                            <span>在畫布拖曳設定表格大小</span>
+                        </div>
+                        <button id="closeRulerBtn" class="tool-btn close-ruler-btn hidden"
+                            type="button">收起直尺</button>
+                    </div>
+                    <canvas id="notebookCanvas" class="notebook-canvas"
+                        aria-label="可使用手指、觸控筆或滑鼠書寫與繪圖的筆記板"></canvas>
+                </section>
+
+                <div id="hintArea" class="hint-area hidden">
+                    <h3>提示手帳</h3>
+                    <div id="hintList"></div>
+                </div>
+
+                <div class="round-utility-actions">
+                    <button id="skipLevelBtn" class="quiet-btn" type="button">跳過此題</button>
+                    <button id="reportProblemBtn" class="quiet-btn" type="button">回報問題</button>
+                </div>
+                <form id="reportForm" class="report-form hidden">
+                    <h3>回報這一題的問題</h3>
+                    <div class="form-group">
+                        <label for="reportCategory">回報類別</label>
+                        <select id="reportCategory" required>
+                            <option value="">請選擇問題類別</option>
+                            <option>題目沒有正確答案</option>
+                            <option>題目有多個可能答案，且題目所問的答案不唯一</option>
+                            <option>題目條件互相矛盾</option>
+                            <option>題目文字或條件有錯字</option>
+                            <option>正確答案錯誤</option>
+                            <option>解題解析有誤</option>
+                            <option>其他問題</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportDetails">補充說明（選填）</label>
+                        <textarea id="reportDetails" rows="3" maxlength="2000"
+                            placeholder="請描述你發現的問題（最多 2000 字）"></textarea>
+                    </div>
+                    <div class="button-row">
+                        <button id="submitReportBtn" class="secondary-btn" type="submit">送出回報</button>
+                        <button id="cancelReportBtn" class="quiet-btn" type="button">取消</button>
+                    </div>
+                    <p id="reportThanks" class="report-thanks hidden" role="status">
+                        感謝你的回報！
+                    </p>
+                </form>
+
+                <div id="resultArea" class="result-area hidden" aria-live="polite"></div>
+                <button id="nextLevelBtn" class="primary-btn next-level-btn hidden">下一關</button>
+            </div>
+        </section>
+
+        <section id="summarySection" class="card summary-card hidden" aria-live="polite">
+            <div class="game-label">✦ ADVENTURE COMPLETE</div>
+            <h2>冒險完成！</h2>
+            <p class="summary-intro">所有關卡都破解了，來看看這次的解謎成果吧。</p>
+
+            <div id="finalAnswerArea" class="final-answer-area hidden"></div>
+
+            <div class="summary-score">
+                <span>最終總分</span>
+                <strong id="finalScore">0</strong>
+                <span id="maximumScore">滿分 0 分</span>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-stat"><span>作答題數</span><strong id="completedCount">0</strong></div>
+                <div class="summary-stat"><span>答對題數</span><strong id="correctCount">0</strong></div>
+                <div class="summary-stat"><span>提示使用</span><strong id="totalHints">0</strong></div>
+                <div class="summary-stat"><span id="scoreRateLabel">得分率</span><strong id="scoreRate">0%</strong></div>
+            </div>
+
+            <p id="summaryModeDetails" class="summary-mode-details"></p>
+            <div class="round-scores">
+                <h3>每題得分與作答結果</h3>
+                <div id="roundScoresList" class="round-scores-list"></div>
+            </div>
+
+            <section id="summaryLeaderboard" class="summary-leaderboard">
+                <h3>提交至每日共用排行榜</h3>
+                <p>暱稱請勿使用真實姓名、電話或其他個人資料。</p>
+                <label class="leaderboard-opt-in">
+                    <input id="shareScoreCheckbox" type="checkbox">
+                    我願意將本場成績提交至共用排行榜
+                </label>
+                <div class="leaderboard-submit-row">
+                    <label for="leaderboardNickname">排行榜暱稱（最多 20 字）</label>
+                    <input id="leaderboardNickname" type="text" maxlength="20"
+                        autocomplete="nickname" placeholder="輸入暱稱">
+                    <button id="submitLeaderboardBtn" class="secondary-btn" type="button" disabled>
+                        提交成績
+                    </button>
+                </div>
+                <p id="leaderboardSubmitStatus" role="status"></p>
+            </section>
+            <button id="restartBtn" class="primary-btn">重新開始</button>
+        </section>
+
+        <section id="statisticsSection" class="statistics-section hidden">
+            <div class="card statistics-header">
+                <button id="statisticsHomeBtn" class="quiet-btn" type="button">← 返回首頁</button>
+                <div class="section-kicker">YOUR PUZZLE JOURNEY</div>
+                <h2>成績統計與排行榜</h2>
+                <p>本機紀錄只保存在這台裝置；共用排行榜由伺服器 SQLite 保存。</p>
+            </div>
+            <section class="card statistics-card">
+                <div class="statistics-title-row">
+                    <div>
+                        <h3>本機遊戲紀錄</h3>
+                        <p>可依模式篩選並查看每場遊戲的題目結果。</p>
+                    </div>
+                    <button id="clearHistoryBtn" class="quiet-btn" type="button">清除本機紀錄</button>
+                </div>
+                <div class="statistics-controls">
+                    <label for="historyModeFilter">遊戲模式</label>
+                    <select id="historyModeFilter">
+                        <option value="all">所有模式</option>
+                        <option value="general">一般遊玩</option>
+                        <option value="infinite">無限模式</option>
+                        <option value="competition">競賽模式</option>
+                    </select>
+                    <label for="historySortOrder">日期排序</label>
+                    <select id="historySortOrder">
+                        <option value="newest">最新優先</option>
+                        <option value="oldest">最舊優先</option>
+                    </select>
+                </div>
+                <div id="statisticsOverview" class="statistics-overview"></div>
+                <div class="statistics-charts">
+                    <div class="chart-panel">
+                        <h4>最近成績</h4>
+                        <div id="scoreChart" class="score-chart"></div>
+                    </div>
+                    <div class="chart-panel">
+                        <h4>模式遊玩次數</h4>
+                        <div id="modeChart" class="mode-chart"></div>
+                    </div>
+                </div>
+                <div id="historyList" class="history-list"></div>
+                <div id="historyDetail" class="history-detail hidden"></div>
+            </section>
+            <section class="card leaderboard-card">
+                <div class="section-kicker">DAILY COMMUNITY LEADERBOARD</div>
+                <h3>每日共用排行榜</h3>
+                <p>每日日期依台灣時區計算，歷史日期仍可查詢。</p>
+                <div class="statistics-controls">
+                    <label for="leaderboardMode">遊戲模式</label>
+                    <select id="leaderboardMode">
+                        <option value="general">一般遊玩</option>
+                        <option value="infinite">無限模式</option>
+                        <option value="competition">競賽模式</option>
+                    </select>
+                    <label for="leaderboardDate">日期</label>
+                    <input id="leaderboardDate" type="date">
+                    <button id="loadLeaderboardBtn" class="secondary-btn" type="button">
+                        查詢排行榜
+                    </button>
+                    <button id="loadMyScoresBtn" class="quiet-btn" type="button">
+                        查看我的提交
+                    </button>
+                </div>
+                <div id="leaderboardStatus" role="status"></div>
+                <div id="leaderboardList" class="leaderboard-list"></div>
+                <div id="myLeaderboardList" class="my-leaderboard-list"></div>
+            </section>
+        </section>
+
+        <section id="feedbackSection" class="feedback-section hidden" aria-labelledby="feedbackHeading">
+            <div class="feedback-card card">
+                <button id="feedbackBackBtn" class="quiet-btn" type="button">← 返回</button>
+                <div class="section-kicker">WE VALUE YOUR FEEDBACK</div>
+                <h2 id="feedbackHeading">聯絡我們</h2>
+                <p class="feedback-description">
+                    無論是遊戲過程中遇到問題、對題目有新的想法，或只是想給我們一些鼓勵，都歡迎留下訊息！每一份回饋都是讓遊戲變得更好的重要力量。
+                </p>
+
+                <form id="feedbackForm" novalidate>
+                    <fieldset class="feedback-fieldset">
+                        <legend>回饋類型 <span aria-hidden="true">*</span></legend>
+                        <div class="feedback-choice-grid">
+                            <label class="feedback-choice">
+                                <input type="radio" name="feedbackCategory" value="題目問題" required>
+                                <span><strong>題目問題</strong><small>題目有錯誤、答案不合理、線索不清楚等。</small></span>
+                            </label>
+                            <label class="feedback-choice">
+                                <input type="radio" name="feedbackCategory" value="修改建議" required>
+                                <span><strong>修改建議</strong><small>對遊戲功能、操作方式或介面設計的建議。</small></span>
+                            </label>
+                            <label class="feedback-choice">
+                                <input type="radio" name="feedbackCategory" value="鼓勵與肯定" required>
+                                <span><strong>鼓勵與肯定</strong><small>想給開發團隊一些支持或鼓勵。</small></span>
+                            </label>
+                            <label class="feedback-choice">
+                                <input type="radio" name="feedbackCategory" value="其他" required>
+                                <span><strong>其他</strong><small>不屬於以上類別的內容。</small></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label for="feedbackTitle">回饋標題 <span aria-hidden="true">*</span></label>
+                        <input id="feedbackTitle" name="title" type="text" maxlength="120" required
+                            placeholder="例如：第三關的答案好像有問題">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackDetails">詳細內容 <span aria-hidden="true">*</span></label>
+                        <textarea id="feedbackDetails" name="details" rows="6" maxlength="5000" required
+                            placeholder="請告訴我們遇到的問題或想提出的建議……"></textarea>
+                    </div>
+
+                    <button id="feedbackSubmitBtn" class="primary-btn feedback-submit-btn" type="submit">
+                        送出回饋
+                    </button>
+                    <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="feedback-email">
+                    <p>如果有更詳細的事情想與我們分享，也歡迎直接透過電子郵件聯絡開發者！</p>
+                    <a href="mailto:s112021202@m112.nthu.edu.tw"><strong>s112021202@m112.nthu.edu.tw</strong></a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>仔細觀察、勇敢推理，答案就在線索之中。</p>
+            <p class="project-footer">生成式AI:文字與圖像生成的原理與實務-政大Generative AI 期末專案</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "cipher-a0",
+    "category": "字母密碼",
+    "style": "literal",
+    "query": "英文字母 A 到 Z 分別對應 0 到 25，要怎麼把數字位置轉回字母？",
+    "expected_doc_ids": ["01_字母密碼_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "cipher-caesar-paraphrase",
+    "category": "字母密碼",
+    "style": "paraphrase",
+    "query": "一串英文密文每個字都往後挪固定格數，解讀時要怎麼倒轉回原文？",
+    "expected_doc_ids": ["01_字母密碼_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "cipher-vigenere",
+    "category": "字母密碼",
+    "style": "paraphrase",
+    "query": "短金鑰要循環重複到跟明文一樣長，再逐字做位移的解碼方式是什麼？",
+    "expected_doc_ids": ["01_字母密碼_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "cipher-rot13",
+    "category": "字母密碼",
+    "style": "literal",
+    "query": "ROT13 為什麼加密和解密可以使用同一個轉換？",
+    "expected_doc_ids": ["01_字母密碼_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "number-arithmetic",
+    "category": "數字推理",
+    "style": "literal",
+    "query": "數列相鄰兩項相減都得到同一個數，如何找出下一項？",
+    "expected_doc_ids": ["02_數字推理_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "number-geometric-paraphrase",
+    "category": "數字推理",
+    "style": "paraphrase",
+    "query": "每一項都是前一項乘上固定倍數，怎麼從連續數字推算後面的值？",
+    "expected_doc_ids": ["02_數字推理_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "number-squares-cubes",
+    "category": "數字推理",
+    "style": "paraphrase",
+    "query": "看到 1、4、9、16 這類數字，如何判斷它們是不是整數平方或立方？",
+    "expected_doc_ids": ["02_數字推理_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "number-recursive",
+    "category": "數字推理",
+    "style": "paraphrase",
+    "query": "有些序列的新數值要由前兩項或前三項合併算出，這種規律怎麼分析？",
+    "expected_doc_ids": ["02_數字推理_chunk_003"],
+    "direct_fit": true
+  },
+  {
+    "id": "word-association",
+    "category": "字詞推理",
+    "style": "paraphrase",
+    "query": "遇到詞語聯想題，可以從物品的用途、特徵或部分與整體找線索嗎？",
+    "expected_doc_ids": ["03_字詞推理_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "word-homophone",
+    "category": "字詞推理",
+    "style": "literal",
+    "query": "諧音、同音和雙關語謎題有哪些出題與解讀原則？",
+    "expected_doc_ids": ["03_字詞推理_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "word-turtle-soup",
+    "category": "字詞推理",
+    "style": "paraphrase",
+    "query": "玩家對一個離奇情境逐步提問，主持人只回答是、否或無關，這種推理怎麼進行？",
+    "expected_doc_ids": ["03_字詞推理_chunk_001", "03_字詞推理_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "word-content-warning",
+    "category": "字詞推理",
+    "style": "paraphrase",
+    "query": "懸疑或案件題材的文字謎題，應如何提醒玩家並讓不想玩的玩家略過？",
+    "expected_doc_ids": ["03_字詞推理_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "logic-elimination",
+    "category": "邏輯推理",
+    "style": "paraphrase",
+    "query": "根據多個限制逐一排除不可能的人選，剩下的結果就是答案，該用哪種推理？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "logic-order",
+    "category": "邏輯推理",
+    "style": "paraphrase",
+    "query": "甲比乙早到、丙又晚於甲但早於乙，如何整理三人的先後次序？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "logic-unique",
+    "category": "邏輯推理",
+    "style": "literal",
+    "query": "邏輯題要怎麼檢查線索彼此不矛盾，而且答案是否真的唯一？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_003", "07_題目生成與品質驗證_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "difficulty-easy",
+    "category": "難度分級",
+    "style": "paraphrase",
+    "query": "新手適合玩什麼樣的簡單謎題？最好只用一個技巧，幾步就能解出來。",
+    "expected_doc_ids": ["05_題目難度分級_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "difficulty-combine",
+    "category": "難度分級",
+    "style": "paraphrase",
+    "query": "若題目要同時用兩種知識、比較多條線索並走好幾步，應如何評定難度？",
+    "expected_doc_ids": ["05_題目難度分級_chunk_001", "05_題目難度分級_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "difficulty-adaptive",
+    "category": "難度分級",
+    "style": "paraphrase",
+    "query": "玩家答得順或用完提示後，下一題的等級要如何逐級升降？",
+    "expected_doc_ids": ["05_題目難度分級_chunk_002", "05_題目難度分級_chunk_003"],
+    "direct_fit": true
+  },
+  {
+    "id": "hints-staged",
+    "category": "AI提示與解題規範",
+    "style": "paraphrase",
+    "query": "三次提示應該由模糊方向逐步變具體，但第一次不能直接把答案講出來，對嗎？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "answer-alternative",
+    "category": "AI提示與解題規範",
+    "style": "paraphrase",
+    "query": "玩家沒有照標準答案原句作答，但推論合理且符合全部條件時，應如何判分？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_001", "06_AI提示與解題規範_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "turtle-answers",
+    "category": "AI提示與解題規範",
+    "style": "literal",
+    "query": "海龜湯互動中，什麼情況要回答是、否、無關或無法判定？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "quality-validation",
+    "category": "題目生成品質",
+    "style": "paraphrase",
+    "query": "新題目上線前，要怎麼確認它能解、條件一致、線索清楚而且答案合理？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001", "07_題目生成與品質驗證_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "quality-program-vs-ai",
+    "category": "題目生成品質",
+    "style": "paraphrase",
+    "query": "數學運算交給程式驗證、語意是否清楚交給 AI 檢查，這兩類工作如何區分？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "quality-useful-clues",
+    "category": "題目生成品質",
+    "style": "paraphrase",
+    "query": "怎麼避免謎題線索只是裝飾、答案被提前洩漏，或題目其實有多種解法？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001", "07_題目生成與品質驗證_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "flow-skip-warning",
+    "category": "遊戲流程與互動規範",
+    "style": "paraphrase",
+    "query": "有內容警告的關卡，玩家選擇不玩時怎麼跳過才不會扣分或算答錯？",
+    "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_001"],
+    "direct_fit": true
+  },
+  {
+    "id": "flow-scoring",
+    "category": "遊戲流程與互動規範",
+    "style": "paraphrase",
+    "query": "答題後顯示判定和解析，完成整場時保存哪些分數與遊戲結果？",
+    "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_002"],
+    "direct_fit": true
+  },
+  {
+    "id": "visual-symbol-out-of-scope",
+    "category": "圖形與符號推理（知識庫未設專章）",
+    "style": "paraphrase",
+    "query": "如果謎題只給一排圖案或符號，怎麼從形狀變化找出下一個？",
+    "expected_doc_ids": ["02_數字推理_chunk_003", "04_邏輯推理_chunk_001"],
+    "direct_fit": false
+  }
+]

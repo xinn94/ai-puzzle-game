@@ -1,0 +1,5966 @@
+{
+  "test_metadata": {
+    "query_count": 43,
+    "in_scope_query_count": 37,
+    "out_of_scope_diagnostic_count": 6,
+    "manual_annotations": true,
+    "annotation_field": "annotation_reason",
+    "holdout_created_without_retrieval_results": true,
+    "query_set_textual_novelty": {
+      "similarity": 0.05172413793103448,
+      "holdout_query_id": "holdout-logic-sets",
+      "old_query_id": "logic-unique"
+    },
+    "synonym_rules_modified": false,
+    "synonym_rules_sha256": "b111b34c46ed0ffbd6d3973434d6cfe953a28220093e9f8279e2457e932d2cf4",
+    "synonym_rule_fire_count": 0,
+    "bm25_synonym_top3_identical_to_raw_count": 43,
+    "combined_top3_identical_to_metadata_count": 43,
+    "embeddinggemma_status": "not_tested",
+    "embeddinggemma_reason": "Skipped to avoid loading a model previously measured at about 2.19 GB RSS and 2.37 GB peak, far above the 512 MB Render target. No prior 27-query embedding rankings were used for holdout queries.",
+    "external_embedding_api_calls": 0
+  },
+  "configuration": {
+    "metadata_weight": 1.5,
+    "query_term_weight": 1.0,
+    "synonym_term_weight": 0.3,
+    "maximum_total_synonym_weight_per_query": 2.0
+  },
+  "expansion_phrase_evidence": {
+    "字母密碼": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002",
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002",
+      "05_題目難度分級_chunk_003",
+      "06_AI提示與解題規範_chunk_001",
+      "08_遊戲流程與互動規範_chunk_001"
+    ],
+    "凱薩密碼": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002",
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002",
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "向後移動": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002",
+      "05_題目難度分級_chunk_001"
+    ],
+    "維吉尼亞密碼": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002",
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002"
+    ],
+    "密鑰延長": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002"
+    ],
+    "與原文相同的長度": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002"
+    ],
+    "密鑰": [
+      "01_字母密碼_chunk_001",
+      "01_字母密碼_chunk_002"
+    ],
+    "數字推理": [
+      "02_數字推理_chunk_001",
+      "02_數字推理_chunk_002",
+      "02_數字推理_chunk_003",
+      "02_數字推理_chunk_004",
+      "04_邏輯推理_chunk_001",
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002",
+      "05_題目難度分級_chunk_003",
+      "06_AI提示與解題規範_chunk_001",
+      "08_遊戲流程與互動規範_chunk_001"
+    ],
+    "等比數列": [
+      "02_數字推理_chunk_001",
+      "02_數字推理_chunk_002",
+      "02_數字推理_chunk_004",
+      "05_題目難度分級_chunk_002",
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "公比": [
+      "02_數字推理_chunk_001",
+      "02_數字推理_chunk_002"
+    ],
+    "字詞推理": [
+      "03_字詞推理_chunk_001",
+      "03_字詞推理_chunk_002",
+      "03_字詞推理_chunk_003",
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002",
+      "05_題目難度分級_chunk_003",
+      "06_AI提示與解題規範_chunk_001",
+      "08_遊戲流程與互動規範_chunk_001"
+    ],
+    "海龜湯式推理": [
+      "03_字詞推理_chunk_001"
+    ],
+    "情境推理": [
+      "03_字詞推理_chunk_001",
+      "03_字詞推理_chunk_002",
+      "05_題目難度分級_chunk_002",
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "射覆": [
+      "03_字詞推理_chunk_001"
+    ],
+    "題目難度分級": [
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002",
+      "05_題目難度分級_chunk_003"
+    ],
+    "整合兩項以上的線索": [
+      "05_題目難度分級_chunk_001"
+    ],
+    "普通難度": [
+      "05_題目難度分級_chunk_001"
+    ],
+    "推理步驟": [
+      "04_邏輯推理_chunk_002",
+      "04_邏輯推理_chunk_003",
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002"
+    ],
+    "AI 提示與解題規範": [
+      "06_AI提示與解題規範_chunk_001"
+    ],
+    "可接受答案": [
+      "03_字詞推理_chunk_001",
+      "03_字詞推理_chunk_002",
+      "03_字詞推理_chunk_003",
+      "04_邏輯推理_chunk_003",
+      "06_AI提示與解題規範_chunk_001",
+      "06_AI提示與解題規範_chunk_002",
+      "07_題目生成與品質驗證_chunk_001",
+      "07_題目生成與品質驗證_chunk_002",
+      "08_遊戲流程與互動規範_chunk_002"
+    ],
+    "合理推論依據": [
+      "06_AI提示與解題規範_chunk_001",
+      "06_AI提示與解題規範_chunk_002"
+    ],
+    "題目所有條件": [
+      "06_AI提示與解題規範_chunk_001",
+      "06_AI提示與解題規範_chunk_002"
+    ],
+    "題目判定規則": [
+      "06_AI提示與解題規範_chunk_001",
+      "06_AI提示與解題規範_chunk_002"
+    ],
+    "題目生成與品質驗證": [
+      "07_題目生成與品質驗證_chunk_001",
+      "07_題目生成與品質驗證_chunk_002"
+    ],
+    "正式進入遊戲前": [
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "可解性": [
+      "03_字詞推理_chunk_003",
+      "05_題目難度分級_chunk_003",
+      "07_題目生成與品質驗證_chunk_001",
+      "07_題目生成與品質驗證_chunk_002"
+    ],
+    "一致性": [
+      "06_AI提示與解題規範_chunk_002",
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "清晰度": [
+      "07_題目生成與品質驗證_chunk_002"
+    ],
+    "正確性": [
+      "01_字母密碼_chunk_002",
+      "07_題目生成與品質驗證_chunk_002"
+    ],
+    "答案是否能由題目條件推導": [
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "題目品質評估": [
+      "07_題目生成與品質驗證_chunk_002"
+    ],
+    "唯一性": [
+      "07_題目生成與品質驗證_chunk_001"
+    ],
+    "其他合理答案": [
+      "02_數字推理_chunk_004",
+      "05_題目難度分級_chunk_001",
+      "07_題目生成與品質驗證_chunk_001"
+    ]
+  },
+  "metrics_excluding_out_of_scope": {
+    "bm25": {
+      "all_in_scope": {
+        "query_count": 37,
+        "recall_at_3": 0.8918918918918919,
+        "mrr": 0.7567567567567568
+      },
+      "by_category": {
+        "AI提示與解題規範": {
+          "query_count": 4,
+          "recall_at_3": 0.75,
+          "mrr": 0.625
+        },
+        "字母密碼": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.5
+        },
+        "字詞推理": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "數字推理": {
+          "query_count": 8,
+          "recall_at_3": 0.875,
+          "mrr": 0.75
+        },
+        "遊戲流程與互動規範": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 0.875
+        },
+        "邏輯推理": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.6
+        },
+        "難度分級": {
+          "query_count": 3,
+          "recall_at_3": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "題目生成品質": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "bm25_synonym": {
+      "all_in_scope": {
+        "query_count": 37,
+        "recall_at_3": 0.8918918918918919,
+        "mrr": 0.7567567567567568
+      },
+      "by_category": {
+        "AI提示與解題規範": {
+          "query_count": 4,
+          "recall_at_3": 0.75,
+          "mrr": 0.625
+        },
+        "字母密碼": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.5
+        },
+        "字詞推理": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "數字推理": {
+          "query_count": 8,
+          "recall_at_3": 0.875,
+          "mrr": 0.75
+        },
+        "遊戲流程與互動規範": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 0.875
+        },
+        "邏輯推理": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.6
+        },
+        "難度分級": {
+          "query_count": 3,
+          "recall_at_3": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "題目生成品質": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "bm25_metadata": {
+      "all_in_scope": {
+        "query_count": 37,
+        "recall_at_3": 0.8918918918918919,
+        "mrr": 0.7702702702702703
+      },
+      "by_category": {
+        "AI提示與解題規範": {
+          "query_count": 4,
+          "recall_at_3": 0.75,
+          "mrr": 0.625
+        },
+        "字母密碼": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.5
+        },
+        "字詞推理": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "數字推理": {
+          "query_count": 8,
+          "recall_at_3": 0.875,
+          "mrr": 0.75
+        },
+        "遊戲流程與互動規範": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "邏輯推理": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.6
+        },
+        "難度分級": {
+          "query_count": 3,
+          "recall_at_3": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "題目生成品質": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "bm25_synonym_metadata": {
+      "all_in_scope": {
+        "query_count": 37,
+        "recall_at_3": 0.8918918918918919,
+        "mrr": 0.7702702702702703
+      },
+      "by_category": {
+        "AI提示與解題規範": {
+          "query_count": 4,
+          "recall_at_3": 0.75,
+          "mrr": 0.625
+        },
+        "字母密碼": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.5
+        },
+        "字詞推理": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "數字推理": {
+          "query_count": 8,
+          "recall_at_3": 0.875,
+          "mrr": 0.75
+        },
+        "遊戲流程與互動規範": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "邏輯推理": {
+          "query_count": 5,
+          "recall_at_3": 0.8,
+          "mrr": 0.6
+        },
+        "難度分級": {
+          "query_count": 3,
+          "recall_at_3": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "題目生成品質": {
+          "query_count": 4,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    }
+  },
+  "comparison_to_original_bm25": {
+    "bm25_synonym": {
+      "mrr_improved_query_ids": [],
+      "mrr_regressed_query_ids": [],
+      "mrr_tied_query_ids": [
+        "holdout-cipher-atbash",
+        "holdout-cipher-affine",
+        "holdout-cipher-morse",
+        "holdout-cipher-rail-fence",
+        "holdout-cipher-key-wrap",
+        "holdout-number-fibonacci",
+        "holdout-number-increasing-gaps",
+        "holdout-number-multiply-add",
+        "holdout-number-primes",
+        "holdout-number-alternating",
+        "holdout-number-triangular",
+        "holdout-number-factorial",
+        "holdout-number-digit-operations",
+        "holdout-word-antonyms",
+        "holdout-word-compound",
+        "holdout-word-fairness",
+        "holdout-word-suspense-scale",
+        "holdout-logic-truth-liar",
+        "holdout-logic-seating",
+        "holdout-logic-sets",
+        "holdout-logic-reverse",
+        "holdout-logic-condition-combination",
+        "holdout-difficulty-expert",
+        "holdout-difficulty-fixed",
+        "holdout-difficulty-window",
+        "holdout-ai-partial-answer",
+        "holdout-ai-clarify",
+        "holdout-ai-wrong-assumption",
+        "holdout-ai-reveal-explanation",
+        "holdout-quality-template-vs-free",
+        "holdout-quality-submission-review",
+        "holdout-quality-duplicate",
+        "holdout-quality-release-checklist",
+        "holdout-flow-mixed-mode",
+        "holdout-flow-topic-balance",
+        "holdout-flow-question-presentation",
+        "holdout-flow-restart"
+      ],
+      "recall_improved_query_ids": [],
+      "recall_regressed_query_ids": [],
+      "recall_tied_query_ids": [
+        "holdout-cipher-atbash",
+        "holdout-cipher-affine",
+        "holdout-cipher-morse",
+        "holdout-cipher-rail-fence",
+        "holdout-cipher-key-wrap",
+        "holdout-number-fibonacci",
+        "holdout-number-increasing-gaps",
+        "holdout-number-multiply-add",
+        "holdout-number-primes",
+        "holdout-number-alternating",
+        "holdout-number-triangular",
+        "holdout-number-factorial",
+        "holdout-number-digit-operations",
+        "holdout-word-antonyms",
+        "holdout-word-compound",
+        "holdout-word-fairness",
+        "holdout-word-suspense-scale",
+        "holdout-logic-truth-liar",
+        "holdout-logic-seating",
+        "holdout-logic-sets",
+        "holdout-logic-reverse",
+        "holdout-logic-condition-combination",
+        "holdout-difficulty-expert",
+        "holdout-difficulty-fixed",
+        "holdout-difficulty-window",
+        "holdout-ai-partial-answer",
+        "holdout-ai-clarify",
+        "holdout-ai-wrong-assumption",
+        "holdout-ai-reveal-explanation",
+        "holdout-quality-template-vs-free",
+        "holdout-quality-submission-review",
+        "holdout-quality-duplicate",
+        "holdout-quality-release-checklist",
+        "holdout-flow-mixed-mode",
+        "holdout-flow-topic-balance",
+        "holdout-flow-question-presentation",
+        "holdout-flow-restart"
+      ]
+    },
+    "bm25_metadata": {
+      "mrr_improved_query_ids": [
+        "holdout-flow-mixed-mode"
+      ],
+      "mrr_regressed_query_ids": [],
+      "mrr_tied_query_ids": [
+        "holdout-cipher-atbash",
+        "holdout-cipher-affine",
+        "holdout-cipher-morse",
+        "holdout-cipher-rail-fence",
+        "holdout-cipher-key-wrap",
+        "holdout-number-fibonacci",
+        "holdout-number-increasing-gaps",
+        "holdout-number-multiply-add",
+        "holdout-number-primes",
+        "holdout-number-alternating",
+        "holdout-number-triangular",
+        "holdout-number-factorial",
+        "holdout-number-digit-operations",
+        "holdout-word-antonyms",
+        "holdout-word-compound",
+        "holdout-word-fairness",
+        "holdout-word-suspense-scale",
+        "holdout-logic-truth-liar",
+        "holdout-logic-seating",
+        "holdout-logic-sets",
+        "holdout-logic-reverse",
+        "holdout-logic-condition-combination",
+        "holdout-difficulty-expert",
+        "holdout-difficulty-fixed",
+        "holdout-difficulty-window",
+        "holdout-ai-partial-answer",
+        "holdout-ai-clarify",
+        "holdout-ai-wrong-assumption",
+        "holdout-ai-reveal-explanation",
+        "holdout-quality-template-vs-free",
+        "holdout-quality-submission-review",
+        "holdout-quality-duplicate",
+        "holdout-quality-release-checklist",
+        "holdout-flow-topic-balance",
+        "holdout-flow-question-presentation",
+        "holdout-flow-restart"
+      ],
+      "recall_improved_query_ids": [],
+      "recall_regressed_query_ids": [],
+      "recall_tied_query_ids": [
+        "holdout-cipher-atbash",
+        "holdout-cipher-affine",
+        "holdout-cipher-morse",
+        "holdout-cipher-rail-fence",
+        "holdout-cipher-key-wrap",
+        "holdout-number-fibonacci",
+        "holdout-number-increasing-gaps",
+        "holdout-number-multiply-add",
+        "holdout-number-primes",
+        "holdout-number-alternating",
+        "holdout-number-triangular",
+        "holdout-number-factorial",
+        "holdout-number-digit-operations",
+        "holdout-word-antonyms",
+        "holdout-word-compound",
+        "holdout-word-fairness",
+        "holdout-word-suspense-scale",
+        "holdout-logic-truth-liar",
+        "holdout-logic-seating",
+        "holdout-logic-sets",
+        "holdout-logic-reverse",
+        "holdout-logic-condition-combination",
+        "holdout-difficulty-expert",
+        "holdout-difficulty-fixed",
+        "holdout-difficulty-window",
+        "holdout-ai-partial-answer",
+        "holdout-ai-clarify",
+        "holdout-ai-wrong-assumption",
+        "holdout-ai-reveal-explanation",
+        "holdout-quality-template-vs-free",
+        "holdout-quality-submission-review",
+        "holdout-quality-duplicate",
+        "holdout-quality-release-checklist",
+        "holdout-flow-mixed-mode",
+        "holdout-flow-topic-balance",
+        "holdout-flow-question-presentation",
+        "holdout-flow-restart"
+      ]
+    },
+    "bm25_synonym_metadata": {
+      "mrr_improved_query_ids": [
+        "holdout-flow-mixed-mode"
+      ],
+      "mrr_regressed_query_ids": [],
+      "mrr_tied_query_ids": [
+        "holdout-cipher-atbash",
+        "holdout-cipher-affine",
+        "holdout-cipher-morse",
+        "holdout-cipher-rail-fence",
+        "holdout-cipher-key-wrap",
+        "holdout-number-fibonacci",
+        "holdout-number-increasing-gaps",
+        "holdout-number-multiply-add",
+        "holdout-number-primes",
+        "holdout-number-alternating",
+        "holdout-number-triangular",
+        "holdout-number-factorial",
+        "holdout-number-digit-operations",
+        "holdout-word-antonyms",
+        "holdout-word-compound",
+        "holdout-word-fairness",
+        "holdout-word-suspense-scale",
+        "holdout-logic-truth-liar",
+        "holdout-logic-seating",
+        "holdout-logic-sets",
+        "holdout-logic-reverse",
+        "holdout-logic-condition-combination",
+        "holdout-difficulty-expert",
+        "holdout-difficulty-fixed",
+        "holdout-difficulty-window",
+        "holdout-ai-partial-answer",
+        "holdout-ai-clarify",
+        "holdout-ai-wrong-assumption",
+        "holdout-ai-reveal-explanation",
+        "holdout-quality-template-vs-free",
+        "holdout-quality-submission-review",
+        "holdout-quality-duplicate",
+        "holdout-quality-release-checklist",
+        "holdout-flow-topic-balance",
+        "holdout-flow-question-presentation",
+        "holdout-flow-restart"
+      ],
+      "recall_improved_query_ids": [],
+      "recall_regressed_query_ids": [],
+      "recall_tied_query_ids": [
+        "holdout-cipher-atbash",
+        "holdout-cipher-affine",
+        "holdout-cipher-morse",
+        "holdout-cipher-rail-fence",
+        "holdout-cipher-key-wrap",
+        "holdout-number-fibonacci",
+        "holdout-number-increasing-gaps",
+        "holdout-number-multiply-add",
+        "holdout-number-primes",
+        "holdout-number-alternating",
+        "holdout-number-triangular",
+        "holdout-number-factorial",
+        "holdout-number-digit-operations",
+        "holdout-word-antonyms",
+        "holdout-word-compound",
+        "holdout-word-fairness",
+        "holdout-word-suspense-scale",
+        "holdout-logic-truth-liar",
+        "holdout-logic-seating",
+        "holdout-logic-sets",
+        "holdout-logic-reverse",
+        "holdout-logic-condition-combination",
+        "holdout-difficulty-expert",
+        "holdout-difficulty-fixed",
+        "holdout-difficulty-window",
+        "holdout-ai-partial-answer",
+        "holdout-ai-clarify",
+        "holdout-ai-wrong-assumption",
+        "holdout-ai-reveal-explanation",
+        "holdout-quality-template-vs-free",
+        "holdout-quality-submission-review",
+        "holdout-quality-duplicate",
+        "holdout-quality-release-checklist",
+        "holdout-flow-mixed-mode",
+        "holdout-flow-topic-balance",
+        "holdout-flow-question-presentation",
+        "holdout-flow-restart"
+      ]
+    }
+  },
+  "out_of_scope_rankings": [
+    {
+      "id": "holdout-oos-sudoku",
+      "category": "範圍外診斷：數獨",
+      "query": "數獨卡住時，如何用候選數刪除、隱性單數和 X-Wing 系統地解題？",
+      "annotation_reason": "知識庫未收錄數獨專用策略或 X-Wing 技巧；邏輯推理一般章節不足以視為此查詢的直接答案。",
+      "expected_doc_ids": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 3.10006105
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 1.95216675
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 3.10006105
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 1.95216675
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.48295041
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.16048748
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.48295041
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.16048748
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          }
+        ]
+      }
+    },
+    {
+      "id": "holdout-oos-shortest-path",
+      "category": "範圍外診斷：圖論路徑",
+      "query": "地圖上的道路有不同通行成本，要如何用 Dijkstra 或 A-star 找出最低成本路線？",
+      "annotation_reason": "知識庫沒有圖論、路徑搜尋或 Dijkstra／A-star 演算法內容。",
+      "expected_doc_ids": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ]
+      }
+    },
+    {
+      "id": "holdout-oos-chess",
+      "category": "範圍外診斷：棋類策略",
+      "query": "西洋棋中局面很複雜時，怎麼用 minimax 和 alpha-beta pruning 找最佳走法？",
+      "annotation_reason": "知識庫未涵蓋棋類局面搜尋、minimax 或 alpha-beta pruning。",
+      "expected_doc_ids": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ]
+      }
+    },
+    {
+      "id": "holdout-oos-steganography",
+      "category": "範圍外診斷：影像隱寫",
+      "query": "如何從 PNG 像素的最低有效位元找出藏在圖片裡的訊息？",
+      "annotation_reason": "知識庫有文字密碼，但沒有影像像素、PNG 或最低有效位元隱寫術內容。",
+      "expected_doc_ids": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ]
+      }
+    },
+    {
+      "id": "holdout-oos-bayes",
+      "category": "範圍外診斷：貝氏機率",
+      "query": "檢測準確率和疾病盛行率都已知時，如何用貝氏定理算出陽性者真正患病的機率？",
+      "annotation_reason": "數字推理文件未涵蓋貝氏定理、盛行率或診斷檢測的條件機率。",
+      "expected_doc_ids": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ]
+      }
+    },
+    {
+      "id": "holdout-oos-frequency-cryptanalysis",
+      "category": "範圍外診斷：頻率分析",
+      "query": "沒有密鑰時，能不能統計長篇英文密文中 E、T 出現的比例來破解替換式密碼？",
+      "annotation_reason": "字母密碼文件列有多種基本密碼，但沒有長篇密文的語料頻率統計或頻率分析破解流程。",
+      "expected_doc_ids": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 45.7101181
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 21.14575688
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 45.7101181
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 21.14575688
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 50.71963208
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 26.15527087
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 50.71963208
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 26.15527087
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ]
+      }
+    }
+  ],
+  "per_query_results": [
+    {
+      "id": "holdout-cipher-atbash",
+      "category": "字母密碼",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "我看到一張字母表把 A 對到 Z、B 對到 Y，整個順序像鏡子翻過來；這是哪種加密法？",
+      "expected_doc_ids": [
+        "01_字母密碼_chunk_001"
+      ],
+      "annotation_reason": "字母密碼第一個 chunk 有阿特巴希密碼，規則正是字母表兩端相對應。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 27.94496771
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 17.13229459
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.53843534
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 27.94496771
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 17.13229459
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.53843534
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 32.9544817
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 22.14180858
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.53843534
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 32.9544817
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 22.14180858
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.53843534
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-cipher-affine",
+      "category": "字母密碼",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "如果每個字母先換成數字，再做乘法和加法後取餘數，這類轉換在知識庫叫什麼？",
+      "expected_doc_ids": [
+        "01_字母密碼_chunk_002"
+      ],
+      "annotation_reason": "第二個字母密碼 chunk 將仿射密碼列為延伸方法，使用乘數、位移與模數轉換。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 45.11391466
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 31.76048751
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.94405522
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 45.11391466
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 31.76048751
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.94405522
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 50.12342865
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 36.7700015
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 17.59960981
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 50.12342865
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 36.7700015
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 17.59960981
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-cipher-morse",
+      "category": "字母密碼",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "題目把短音和長音排成一串，解出來會是英文字母或單字，該查哪種編碼？",
+      "expected_doc_ids": [
+        "01_字母密碼_chunk_002"
+      ],
+      "annotation_reason": "第二個字母密碼 chunk 包含摩斯密碼，說明點、劃與文字訊息的轉換。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 14.76992867
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 14.67004749
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 8.01761174
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 14.76992867
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 14.67004749
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 8.01761174
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 19.77944266
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 19.67956148
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.03549087
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 19.77944266
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 19.67956148
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.03549087
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-cipher-rail-fence",
+      "category": "字母密碼",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "把一段文字上下交錯地排在幾條軌道上，最後按列讀回去，這種藏字方式叫什麼？",
+      "expected_doc_ids": [
+        "01_字母密碼_chunk_002"
+      ],
+      "annotation_reason": "第二個字母密碼 chunk 列出鐵路柵欄密碼，屬於改變文字排列位置的轉換。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.097012
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 5.34030285
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.97877847
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.097012
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 5.34030285
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.97877847
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.097012
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 5.34030285
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.97877847
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.097012
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 5.34030285
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.97877847
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    {
+      "id": "holdout-cipher-key-wrap",
+      "category": "字母密碼",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "口令只有三個字母，卻要和一整串訊息逐字配對；口令用完後，後面的位置該怎麼處理？",
+      "expected_doc_ids": [
+        "01_字母密碼_chunk_002"
+      ],
+      "annotation_reason": "該 chunk 的維吉尼亞密碼範例把短密鑰延長到與原文等長，再逐字計算。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 15.23466826
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 13.74945992
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 12.39943768
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 15.23466826
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 13.74945992
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 12.39943768
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 20.24418224
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 18.7589739
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 12.39943768
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 20.24418224
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 18.7589739
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 12.39943768
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-number-fibonacci",
+      "category": "數字推理",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "有一種數列每一項都由前面兩個數合起來得到，像 1、1、2、3、5，接著怎麼推？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_001"
+      ],
+      "annotation_reason": "第一個數字推理 chunk 有費波那契數列及由前兩項相加的遞迴規則。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 34.73907517
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 23.08909732
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 20.94257824
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 34.73907517
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 23.08909732
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 20.94257824
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 34.73907517
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 23.08909732
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 20.94257824
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 34.73907517
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 23.08909732
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 20.94257824
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-number-increasing-gaps",
+      "category": "數字推理",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "我算出相鄰數字的差是 2、4、6、8，差距本身還在變大，這類規律該怎麼分類？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_002"
+      ],
+      "annotation_reason": "第二個數字推理 chunk 收錄階梯增加數列，規律依據是相鄰差值逐步增加。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 25.70175398
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 25.5513786
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 22.26729179
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 25.70175398
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 25.5513786
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 22.26729179
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 29.35730858
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 29.2069332
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 23.69459887
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 29.35730858
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 29.2069332
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 23.69459887
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-number-multiply-add",
+      "category": "數字推理",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "有些數列每一步不只做乘法，還會再加上一個固定數；像 2 變 5、5 變 11，能去哪裡找這種規則？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_002"
+      ],
+      "annotation_reason": "第二個數字推理 chunk 專列乘法與加法混合數列，例子也是乘後再加。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 22.73476127
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 16.53659959
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 15.393444
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 22.73476127
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 16.53659959
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 15.393444
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 22.73476127
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 16.53659959
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 15.393444
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 22.73476127
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 16.53659959
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 15.393444
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-number-primes",
+      "category": "數字推理",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "判斷 29 是不是質數時，除了試著除以 2，還需要檢查哪些因數才夠？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_003"
+      ],
+      "annotation_reason": "第三個數字推理 chunk 介紹質數與合數及其判斷方式。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 26.55842142
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.97924893
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.51201187
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 26.55842142
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.97924893
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.51201187
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 26.55842142
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.97924893
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.51201187
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 26.55842142
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.97924893
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.51201187
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-number-alternating",
+      "category": "數字推理",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "一串數字看起來忽大忽小，會不會是奇數位置和偶數位置各自遵守不同規律？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_003"
+      ],
+      "annotation_reason": "第三個數字推理 chunk 有交錯數列，說明可分開觀察奇數項與偶數項。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 36.74260234
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.98580924
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.24534836
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 36.74260234
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.98580924
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.24534836
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 40.39815694
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.98580924
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.24534836
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 40.39815694
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.98580924
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.24534836
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-number-triangular",
+      "category": "數字推理",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "把點排成一層一層的三角形，每多一層就加上更多點，這種數字圖樣有專門名稱嗎？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_004"
+      ],
+      "annotation_reason": "第四個數字推理 chunk 將三角形數列為特殊數列，並以逐層增加的數量說明。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.89495935
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.79373702
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.08024502
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.89495935
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.79373702
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.08024502
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.55051394
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.44929161
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.06371929
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.55051394
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.44929161
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.06371929
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-number-factorial",
+      "category": "數字推理",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "題目問五個不同物件能排出幾種順序，答案會連乘 5、4、3、2、1；這是什麼數學記號？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_004"
+      ],
+      "annotation_reason": "第四個數字推理 chunk 有階乘數列及連續正整數相乘的說明。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.15142529
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 5.2378753
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 4.97213817
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.15142529
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 5.2378753
+          },
+          {
+            "doc_id": "02_數字推理_chunk_001",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 4.97213817
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 9.16930442
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 5.28251521
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 5.2378753
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 9.16930442
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 5.28251521
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 5.2378753
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    {
+      "id": "holdout-number-digit-operations",
+      "category": "數字推理",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "線索要我把 583 的每一位數拆開來相加，這種操作屬於哪一類數字技巧？",
+      "expected_doc_ids": [
+        "02_數字推理_chunk_004"
+      ],
+      "annotation_reason": "第四個數字推理 chunk 專門討論數字位數與各位數運算。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.640661
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.71719236
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.87426534
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.640661
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.71719236
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.87426534
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.640661
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.37274696
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 11.52981993
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.640661
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 13.37274696
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 11.52981993
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-word-antonyms",
+      "category": "字詞推理",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "如果謎面給「明亮」，要玩家找意思相反的詞，這種字詞關係可以怎麼拿來設計題目？",
+      "expected_doc_ids": [
+        "03_字詞推理_chunk_001"
+      ],
+      "annotation_reason": "第一個字詞推理 chunk 說明同義詞與反義詞，可用詞義關係設計謎題。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 49.07241
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 11.18929578
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 9.16442193
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 49.07241
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 11.18929578
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 9.16442193
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 53.30686431
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 13.08906429
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 9.78004811
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 53.30686431
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 13.08906429
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 9.78004811
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-word-compound",
+      "category": "字詞推理",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "有些字謎要把一個詞拆成幾個小部分，再重新拼成另一個詞，這種玩法在哪個章節？",
+      "expected_doc_ids": [
+        "03_字詞推理_chunk_001"
+      ],
+      "annotation_reason": "第一個字詞推理 chunk 有字詞拆解與組合的獨立章節及出題原則。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 18.63517048
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 11.64979782
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.86473488
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 18.63517048
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 11.64979782
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.86473488
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 18.63517048
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 11.64979782
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.86473488
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 18.63517048
+          },
+          {
+            "doc_id": "02_數字推理_chunk_002",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 11.64979782
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.86473488
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-word-fairness",
+      "category": "字詞推理",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "我想用地方俚語當謎底，但外地玩家可能完全沒聽過；設計文字謎時怎樣避免只靠出題者自己的聯想？",
+      "expected_doc_ids": [
+        "03_字詞推理_chunk_001"
+      ],
+      "annotation_reason": "第一個字詞推理 chunk 要求語意關聯明確，並提醒避免只依賴出題者個人聯想或不清楚的詞義。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 46.59524427
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 14.83920467
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.26374986
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 46.59524427
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 14.83920467
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.26374986
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 46.59524427
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 14.83920467
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.26374986
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 46.59524427
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 14.83920467
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.26374986
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-word-suspense-scale",
+      "category": "字詞推理",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "如果故事帶一點案件或驚悚氣氛，內容強度和出題比例應該怎麼拿捏，才不會讓遊戲太沉重？",
+      "expected_doc_ids": [
+        "03_字詞推理_chunk_002"
+      ],
+      "annotation_reason": "第二個字詞推理 chunk 專章討論懸疑、驚悚與案件題材的比例、尺度及標示。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 29.43892872
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 22.01083539
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.76098386
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 29.43892872
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 22.01083539
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.76098386
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 29.43892872
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 24.9911006
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.76098386
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 29.43892872
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 24.9911006
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 8.76098386
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-logic-truth-liar",
+      "category": "邏輯推理",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "兩個人一個永遠說真話、一個永遠說假話，只能問其中一人一句話時，怎麼設計問題辨認出口？",
+      "expected_doc_ids": [
+        "04_邏輯推理_chunk_001"
+      ],
+      "annotation_reason": "第一個邏輯推理 chunk 有真假話推理，涵蓋說真話者與說謊者的設定。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 38.97772249
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.08042323
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.99683662
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 38.97772249
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.08042323
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.99683662
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 38.97772249
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.08042323
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.99683662
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 38.97772249
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.08042323
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.99683662
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-logic-seating",
+      "category": "邏輯推理",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "四個人坐成一排，有人不能坐在某人旁邊、另一人必須靠窗，這種題目通常怎麼整理位置限制？",
+      "expected_doc_ids": [
+        "04_邏輯推理_chunk_001"
+      ],
+      "annotation_reason": "第一個邏輯推理 chunk 討論人物與位置排列，利用位置及人物條件縮小可能安排。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 19.74937544
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 15.63114208
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.79775194
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 19.74937544
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 15.63114208
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.79775194
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 19.74937544
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 15.63114208
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.79775194
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 19.74937544
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 15.63114208
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 12.79775194
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-logic-sets",
+      "category": "邏輯推理",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "有些人同時符合兩種分類，題目又說每個人只能放進一組；這種交疊分類要怎麼檢查？",
+      "expected_doc_ids": [
+        "04_邏輯推理_chunk_002"
+      ],
+      "annotation_reason": "第二個邏輯推理 chunk 包含集合與分類推理，處理群組歸類及條件關係。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 17.57742512
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 11.23436742
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.30560622
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 17.57742512
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 11.23436742
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.30560622
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 17.57742512
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.25224655
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.30560622
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 17.57742512
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.25224655
+          },
+          {
+            "doc_id": "02_數字推理_chunk_004",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 9.30560622
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    {
+      "id": "holdout-logic-reverse",
+      "category": "邏輯推理",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "如果已知最後結果不可能成立，能不能從結果往回推，找出前面哪個選項必須排除？",
+      "expected_doc_ids": [
+        "04_邏輯推理_chunk_002"
+      ],
+      "annotation_reason": "第二個邏輯推理 chunk 有反向推理，從結果或矛盾條件回推可能原因。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 53.78543853
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 22.85664971
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 10.75548618
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 53.78543853
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 22.85664971
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 10.75548618
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 53.78543853
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 22.85664971
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 10.75548618
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 53.78543853
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 22.85664971
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 10.75548618
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-logic-condition-combination",
+      "category": "邏輯推理",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "若甲只有在乙先完成後才能開始，而丙又必須排在甲之前，這種多重先決條件適合用什麼方式分析？",
+      "expected_doc_ids": [
+        "04_邏輯推理_chunk_002"
+      ],
+      "annotation_reason": "第二個邏輯推理 chunk 有條件組合推理，說明如何整理同時限制答案的條件。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 25.0053442
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.41939639
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.9726921
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 25.0053442
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.41939639
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.9726921
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 25.0053442
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.41939639
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.9726921
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 25.0053442
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 14.41939639
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.9726921
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-difficulty-expert",
+      "category": "難度分級",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "一題要玩家列出可能性、做幾輪假設再交叉檢查，通常有哪些特徵才算專家級？",
+      "expected_doc_ids": [
+        "05_題目難度分級_chunk_001",
+        "05_題目難度分級_chunk_002"
+      ],
+      "annotation_reason": "第五類難度 chunk 001 介紹專家難度特徵，chunk 002 延續列舉與複合推理的設計方向。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.78260782
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 10.89052643
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 9.73440138
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.78260782
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 10.89052643
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 9.73440138
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.78260782
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 10.89052643
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 9.73440138
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.78260782
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 10.89052643
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 9.73440138
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-difficulty-fixed",
+      "category": "難度分級",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "我選了困難模式，就算連續答對，系統是不是也應該維持我選的等級？",
+      "expected_doc_ids": [
+        "05_題目難度分級_chunk_002"
+      ],
+      "annotation_reason": "第二個難度 chunk 的固定難度模式規定遊戲中不因答題表現自動調整。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.51879018
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.18129457
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.55774046
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.51879018
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.18129457
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.55774046
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.51879018
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.18129457
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.55774046
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.51879018
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 12.18129457
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.55774046
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-difficulty-window",
+      "category": "難度分級",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "如果最近一小段作答大多順利，下一階段要升多少？碰到最高級後又該怎麼辦？",
+      "expected_doc_ids": [
+        "05_題目難度分級_chunk_002",
+        "05_題目難度分級_chunk_003"
+      ],
+      "annotation_reason": "難度 chunk 002 說明自適應觀察區間，chunk 003 延續升降級幅度及上下限。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 14.28871286
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.55731345
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 9.59027306
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 14.28871286
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.55731345
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 9.59027306
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 14.28871286
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.55731345
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 9.59027306
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 14.28871286
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.55731345
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 9.59027306
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-ai-partial-answer",
+      "category": "AI提示與解題規範",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "玩家抓到關鍵方向但漏講最後一步時，回饋應該直接判錯，還是指出他已經推對的部分？",
+      "expected_doc_ids": [
+        "06_AI提示與解題規範_chunk_001"
+      ],
+      "annotation_reason": "第一個 AI 規範 chunk 的答案判定章節說明部分正確答案應指出正確處並給適當引導。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 27.44971738
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.17908992
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.16792691
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 27.44971738
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.17908992
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.16792691
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 27.44971738
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.17908992
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.16792691
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 27.44971738
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_002",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 9.17908992
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 7.16792691
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-ai-clarify",
+      "category": "AI提示與解題規範",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "玩家只輸入一個很模糊的詞，我不確定他想表達什麼，系統應猜他的意思還是請他補充？",
+      "expected_doc_ids": [
+        "06_AI提示與解題規範_chunk_001"
+      ],
+      "annotation_reason": "第一個 AI 規範 chunk 規定答案過於模糊或無法判定時，不應猜測，應請玩家說明。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 24.15893008
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.52380599
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 11.48716714
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 24.15893008
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.52380599
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 11.48716714
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 24.15893008
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.52380599
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 11.48716714
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 24.15893008
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 13.52380599
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 11.48716714
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "id": "holdout-ai-wrong-assumption",
+      "category": "AI提示與解題規範",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "玩家提出一個目前線索還不能排除的猜想，主持 AI 應該立刻說不對，還是先說明它和已知條件的關係？",
+      "expected_doc_ids": [
+        "06_AI提示與解題規範_chunk_001"
+      ],
+      "annotation_reason": "第一個 AI 規範 chunk 的錯誤假設回覆要求指出矛盾條件，不要否定尚未排除的合理想法。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 31.10782826
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 17.96349359
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 16.76791589
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 31.10782826
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 17.96349359
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 16.76791589
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 34.83416954
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 17.96349359
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 16.76791589
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 34.83416954
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 17.96349359
+          },
+          {
+            "doc_id": "04_邏輯推理_chunk_001",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 16.76791589
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-ai-reveal-explanation",
+      "category": "AI提示與解題規範",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "玩家放棄後要公布完整解答，除了結論，還應交代哪些線索怎麼串起來？",
+      "expected_doc_ids": [
+        "06_AI提示與解題規範_chunk_002"
+      ],
+      "annotation_reason": "第二個 AI 規範 chunk 的揭曉與解析章節要求提供答案、推理過程及各線索作用。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 17.60364768
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.4315968
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_003",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.52669694
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 17.60364768
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.4315968
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_003",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.52669694
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 17.60364768
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.4315968
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_003",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.52669694
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 17.60364768
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.4315968
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_003",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.52669694
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 0.0,
+          "mrr": 0.0
+        }
+      }
+    },
+    {
+      "id": "holdout-quality-template-vs-free",
+      "category": "題目生成品質",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "要大量產生答案可計算的基本題，和要創作有情境的故事題，兩種題目來源各適合怎麼做？",
+      "expected_doc_ids": [
+        "07_題目生成與品質驗證_chunk_001"
+      ],
+      "annotation_reason": "第一個品質 chunk 比較固定模板與 AI 自由生成的概念、適用範圍及流程。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 28.90468359
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 17.27406085
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 15.54629762
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 28.90468359
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 17.27406085
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 15.54629762
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 30.80445211
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 19.29193998
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 15.54629762
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 30.80445211
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 19.29193998
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 15.54629762
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-quality-submission-review",
+      "category": "題目生成品質",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "玩家投稿的謎題先經過自動初看後，還要經過哪些人工狀態或審核步驟才能公開？",
+      "expected_doc_ids": [
+        "07_題目生成與品質驗證_chunk_001"
+      ],
+      "annotation_reason": "第一個品質 chunk 描述玩家投稿、AI 初步檢查及管理者人工審核流程。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 28.69928727
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 21.43231816
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.57611985
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 28.69928727
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 21.43231816
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.57611985
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 28.69928727
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 21.43231816
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.57611985
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_001",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 28.69928727
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 21.43231816
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.57611985
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-quality-duplicate",
+      "category": "題目生成品質",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "兩道題目文字不一樣，但解法和核心答案幾乎相同，系統可以用哪些線索判斷它們太像？",
+      "expected_doc_ids": [
+        "07_題目生成與品質驗證_chunk_002"
+      ],
+      "annotation_reason": "第二個品質 chunk 的重複檢查建議比較題目文字、答案、核心規則及情境。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 32.74199954
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 15.58314613
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 15.29848966
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 32.74199954
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 15.58314613
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 15.29848966
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 34.64176806
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 15.58314613
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 15.29848966
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 34.64176806
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 15.58314613
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 15.29848966
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-quality-release-checklist",
+      "category": "題目生成品質",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "一題準備正式公開前，標準答案、提示、解析和內容提醒之外，還有哪些項目值得逐項確認？",
+      "expected_doc_ids": [
+        "07_題目生成與品質驗證_chunk_002"
+      ],
+      "annotation_reason": "第二個品質 chunk 包含發布前檢查清單，列有題型、難度、答案、歧義及內容規範等項目。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.89359145
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 19.62012838
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_003",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 14.18506487
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.89359145
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 19.62012838
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_003",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 14.18506487
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.89359145
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 19.62012838
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 14.42927245
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 19.89359145
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 19.62012838
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 14.42927245
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-flow-mixed-mode",
+      "category": "遊戲流程與互動規範",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "想讓一場遊戲有時出數字、有時出文字或邏輯題，設定時可以怎麼安排題目來源和類型？",
+      "expected_doc_ids": [
+        "08_遊戲流程與互動規範_chunk_001"
+      ],
+      "annotation_reason": "第一個遊戲流程 chunk 說明混合題目模式、題型選擇及題目來源比例。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 17.08999375
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 16.62375291
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 11.56266739
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 17.08999375
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 16.62375291
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 11.56266739
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 19.60401812
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 18.98976227
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.58054652
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 19.60401812
+          },
+          {
+            "doc_id": "07_題目生成與品質驗證_chunk_002",
+            "title": "07_題目生成與品質驗證",
+            "document_type": "其他",
+            "score": 18.98976227
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 13.58054652
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 0.5
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-flow-topic-balance",
+      "category": "遊戲流程與互動規範",
+      "style": "descriptive",
+      "scope": "in_scope",
+      "query": "如果隨機連續抽到好幾題同一類，整場的題型分布要怎樣設計才不會太偏？",
+      "expected_doc_ids": [
+        "08_遊戲流程與互動規範_chunk_001"
+      ],
+      "annotation_reason": "第一個遊戲流程 chunk 專門說明混合題型的分布與題型平衡。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 17.04561581
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 15.49424587
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 6.48498952
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 17.04561581
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 15.49424587
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 6.48498952
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 17.04561581
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 15.49424587
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 6.48498952
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 17.04561581
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_003",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 15.49424587
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_002",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 6.48498952
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-flow-question-presentation",
+      "category": "遊戲流程與互動規範",
+      "style": "scenario",
+      "scope": "in_scope",
+      "query": "新關卡剛載入時，玩家應先看到哪些題目資訊，才方便判斷要不要開始作答？",
+      "expected_doc_ids": [
+        "08_遊戲流程與互動規範_chunk_002"
+      ],
+      "annotation_reason": "第二個遊戲流程 chunk 列出單題流程及題目顯示階段的玩家資訊。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 18.81889648
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 12.38872691
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.75347693
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 18.81889648
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 12.38872691
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.75347693
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 18.81889648
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 12.38872691
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.75347693
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 18.81889648
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 12.38872691
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.75347693
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-flow-restart",
+      "category": "遊戲流程與互動規範",
+      "style": "conversational",
+      "scope": "in_scope",
+      "query": "整場結束後如果按重新開始，哪些當局狀態要重新初始化，哪些個人紀錄應保留下來？",
+      "expected_doc_ids": [
+        "08_遊戲流程與互動規範_chunk_002"
+      ],
+      "annotation_reason": "第二個遊戲流程 chunk 有遊戲結束、重新開始，以及玩家資料與紀錄的章節。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 26.71255312
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.88101882
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 9.85149493
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 26.71255312
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.88101882
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 9.85149493
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 26.71255312
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.88101882
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 9.85149493
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 26.71255312
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 10.88101882
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 9.85149493
+          }
+        ]
+      },
+      "metrics": {
+        "bm25": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        },
+        "bm25_synonym_metadata": {
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "holdout-oos-sudoku",
+      "category": "範圍外診斷：數獨",
+      "style": "conversational",
+      "scope": "out_of_scope",
+      "query": "數獨卡住時，如何用候選數刪除、隱性單數和 X-Wing 系統地解題？",
+      "expected_doc_ids": [],
+      "annotation_reason": "知識庫未收錄數獨專用策略或 X-Wing 技巧；邏輯推理一般章節不足以視為此查詢的直接答案。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 3.10006105
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 1.95216675
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 3.10006105
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 1.95216675
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.48295041
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.16048748
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.48295041
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.16048748
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.97986146
+          }
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "id": "holdout-oos-shortest-path",
+      "category": "範圍外診斷：圖論路徑",
+      "style": "descriptive",
+      "scope": "out_of_scope",
+      "query": "地圖上的道路有不同通行成本，要如何用 Dijkstra 或 A-star 找出最低成本路線？",
+      "expected_doc_ids": [],
+      "annotation_reason": "知識庫沒有圖論、路徑搜尋或 Dijkstra／A-star 演算法內容。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 7.28048305
+          },
+          {
+            "doc_id": "02_數字推理_chunk_003",
+            "title": "02_數字推理",
+            "document_type": "數字推理",
+            "score": 7.12128883
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 5.94783722
+          }
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "id": "holdout-oos-chess",
+      "category": "範圍外診斷：棋類策略",
+      "style": "scenario",
+      "scope": "out_of_scope",
+      "query": "西洋棋中局面很複雜時，怎麼用 minimax 和 alpha-beta pruning 找最佳走法？",
+      "expected_doc_ids": [],
+      "annotation_reason": "知識庫未涵蓋棋類局面搜尋、minimax 或 alpha-beta pruning。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "04_邏輯推理_chunk_003",
+            "title": "04_邏輯推理",
+            "document_type": "邏輯推理",
+            "score": 7.67952482
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 3.22284911
+          },
+          {
+            "doc_id": "03_字詞推理_chunk_001",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 2.63773184
+          }
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "id": "holdout-oos-steganography",
+      "category": "範圍外診斷：影像隱寫",
+      "style": "conversational",
+      "scope": "out_of_scope",
+      "query": "如何從 PNG 像素的最低有效位元找出藏在圖片裡的訊息？",
+      "expected_doc_ids": [],
+      "annotation_reason": "知識庫有文字密碼，但沒有影像像素、PNG 或最低有效位元隱寫術內容。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "03_字詞推理_chunk_002",
+            "title": "03_字詞推理",
+            "document_type": "字詞推理",
+            "score": 8.81503264
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 7.61837291
+          },
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_001",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 3.61930601
+          }
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "id": "holdout-oos-bayes",
+      "category": "範圍外診斷：貝氏機率",
+      "style": "descriptive",
+      "scope": "out_of_scope",
+      "query": "檢測準確率和疾病盛行率都已知時，如何用貝氏定理算出陽性者真正患病的機率？",
+      "expected_doc_ids": [],
+      "annotation_reason": "數字推理文件未涵蓋貝氏定理、盛行率或診斷檢測的條件機率。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "08_遊戲流程與互動規範_chunk_002",
+            "title": "08_遊戲流程與互動規範",
+            "document_type": "其他",
+            "score": 4.30326746
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_001",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.37986129
+          },
+          {
+            "doc_id": "06_AI提示與解題規範_chunk_002",
+            "title": "06_AI提示與解題規範",
+            "document_type": "AI提示與解題規範",
+            "score": 3.16700629
+          }
+        ]
+      },
+      "metrics": null
+    },
+    {
+      "id": "holdout-oos-frequency-cryptanalysis",
+      "category": "範圍外診斷：頻率分析",
+      "style": "descriptive",
+      "scope": "out_of_scope",
+      "query": "沒有密鑰時，能不能統計長篇英文密文中 E、T 出現的比例來破解替換式密碼？",
+      "expected_doc_ids": [],
+      "annotation_reason": "字母密碼文件列有多種基本密碼，但沒有長篇密文的語料頻率統計或頻率分析破解流程。",
+      "frozen_synonym_rules_fired": [],
+      "source_phrases_added": [],
+      "top3": {
+        "bm25": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 45.7101181
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 21.14575688
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ],
+        "bm25_synonym": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 45.7101181
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 21.14575688
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ],
+        "bm25_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 50.71963208
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 26.15527087
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ],
+        "bm25_synonym_metadata": [
+          {
+            "doc_id": "01_字母密碼_chunk_001",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 50.71963208
+          },
+          {
+            "doc_id": "01_字母密碼_chunk_002",
+            "title": "01_字母密碼",
+            "document_type": "字母密碼",
+            "score": 26.15527087
+          },
+          {
+            "doc_id": "05_題目難度分級_chunk_001",
+            "title": "05_題目難度分級",
+            "document_type": "難度分級",
+            "score": 10.10432952
+          }
+        ]
+      },
+      "metrics": null
+    }
+  ],
+  "resources": {
+    "process_before_indexes": {
+      "rss_bytes": 19091456,
+      "peak_rss_bytes": 19091456,
+      "private_bytes": 11100160
+    },
+    "bm25_body_index": {
+      "build_ms": 89.3039999937173,
+      "python_heap_peak_bytes": 3467451,
+      "process_rss_before_bytes": 19091456,
+      "process_rss_after_bytes": 22601728
+    },
+    "bm25_metadata_index": {
+      "build_ms": 1.190500013763085,
+      "python_heap_peak_bytes": 28155,
+      "process_rss_before_bytes": 22601728,
+      "process_rss_after_bytes": 22614016
+    },
+    "process_after_indexes": {
+      "rss_bytes": 22683648,
+      "peak_rss_bytes": 27025408,
+      "private_bytes": 15343616
+    },
+    "average_query_ms": {
+      "bm25": 11.742665114281916,
+      "bm25_synonym": 11.502132559503798,
+      "bm25_metadata": 11.575162790439547,
+      "bm25_synonym_metadata": 11.415830230594851
+    },
+    "notes": "No RAG model or external embedding service was loaded. Python heap peaks use tracemalloc and exclude native allocations. Timings are local measurements, not Render benchmarks."
+  }
+}

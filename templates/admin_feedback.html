@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>玩家回饋管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+    <main class="admin-shell">
+        <header class="admin-heading">
+            <p class="admin-eyebrow">開發者專用</p>
+            <h1>玩家回饋</h1>
+            <p>依回饋類型或台灣時間篩選，共 {{ total }} 筆。</p>
+        </header>
+
+        <form class="admin-filters" method="get">
+            <label>
+                回饋類型
+                <select name="category">
+                    <option value="">全部類型</option>
+                    {% for category in categories %}
+                    <option value="{{ category }}" {% if category_filter == category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                開始日期
+                <input type="date" name="start_date" value="{{ start_date }}">
+            </label>
+            <label>
+                結束日期
+                <input type="date" name="end_date" value="{{ end_date }}">
+            </label>
+            <button type="submit">套用篩選</button>
+            <a class="admin-clear" href="{{ url_for('admin_feedback') }}">清除</a>
+        </form>
+
+        <section class="admin-feedback-list" aria-label="回饋清單">
+            {% for entry in entries %}
+            <article class="admin-feedback-card">
+                <div class="admin-feedback-meta">
+                    <span class="admin-category">{{ entry.category }}</span>
+                    <time datetime="{{ entry.created_at }}">{{ entry.created_at }}</time>
+                </div>
+                <h2>{{ entry.title }}</h2>
+                <p class="admin-feedback-details">{{ entry.details }}</p>
+                <small>回饋編號：{{ entry.feedback_id }}</small>
+            </article>
+            {% else %}
+            <p class="admin-empty">目前沒有符合條件的回饋。</p>
+            {% endfor %}
+        </section>
+
+        {% if page_count > 1 %}
+        <nav class="admin-pagination" aria-label="回饋清單分頁">
+            {% if page > 1 %}
+            <a href="{{ url_for('admin_feedback', category=category_filter, start_date=start_date, end_date=end_date, page=page - 1) }}">上一頁</a>
+            {% endif %}
+            <span>第 {{ page }} / {{ page_count }} 頁</span>
+            {% if page < page_count %}
+            <a href="{{ url_for('admin_feedback', category=category_filter, start_date=start_date, end_date=end_date, page=page + 1) }}">下一頁</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </main>
+</body>
+</html>

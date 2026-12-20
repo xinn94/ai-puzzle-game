@@ -1,0 +1,395 @@
+[
+  {
+    "id": "holdout-cipher-atbash",
+    "category": "字母密碼",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "我看到一張字母表把 A 對到 Z、B 對到 Y，整個順序像鏡子翻過來；這是哪種加密法？",
+    "expected_doc_ids": ["01_字母密碼_chunk_001"],
+    "annotation_reason": "字母密碼第一個 chunk 有阿特巴希密碼，規則正是字母表兩端相對應。"
+  },
+  {
+    "id": "holdout-cipher-affine",
+    "category": "字母密碼",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "如果每個字母先換成數字，再做乘法和加法後取餘數，這類轉換在知識庫叫什麼？",
+    "expected_doc_ids": ["01_字母密碼_chunk_002"],
+    "annotation_reason": "第二個字母密碼 chunk 將仿射密碼列為延伸方法，使用乘數、位移與模數轉換。"
+  },
+  {
+    "id": "holdout-cipher-morse",
+    "category": "字母密碼",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "題目把短音和長音排成一串，解出來會是英文字母或單字，該查哪種編碼？",
+    "expected_doc_ids": ["01_字母密碼_chunk_002"],
+    "annotation_reason": "第二個字母密碼 chunk 包含摩斯密碼，說明點、劃與文字訊息的轉換。"
+  },
+  {
+    "id": "holdout-cipher-rail-fence",
+    "category": "字母密碼",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "把一段文字上下交錯地排在幾條軌道上，最後按列讀回去，這種藏字方式叫什麼？",
+    "expected_doc_ids": ["01_字母密碼_chunk_002"],
+    "annotation_reason": "第二個字母密碼 chunk 列出鐵路柵欄密碼，屬於改變文字排列位置的轉換。"
+  },
+  {
+    "id": "holdout-cipher-key-wrap",
+    "category": "字母密碼",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "口令只有三個字母，卻要和一整串訊息逐字配對；口令用完後，後面的位置該怎麼處理？",
+    "expected_doc_ids": ["01_字母密碼_chunk_002"],
+    "annotation_reason": "該 chunk 的維吉尼亞密碼範例把短密鑰延長到與原文等長，再逐字計算。"
+  },
+  {
+    "id": "holdout-number-fibonacci",
+    "category": "數字推理",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "有一種數列每一項都由前面兩個數合起來得到，像 1、1、2、3、5，接著怎麼推？",
+    "expected_doc_ids": ["02_數字推理_chunk_001"],
+    "annotation_reason": "第一個數字推理 chunk 有費波那契數列及由前兩項相加的遞迴規則。"
+  },
+  {
+    "id": "holdout-number-increasing-gaps",
+    "category": "數字推理",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "我算出相鄰數字的差是 2、4、6、8，差距本身還在變大，這類規律該怎麼分類？",
+    "expected_doc_ids": ["02_數字推理_chunk_002"],
+    "annotation_reason": "第二個數字推理 chunk 收錄階梯增加數列，規律依據是相鄰差值逐步增加。"
+  },
+  {
+    "id": "holdout-number-multiply-add",
+    "category": "數字推理",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "有些數列每一步不只做乘法，還會再加上一個固定數；像 2 變 5、5 變 11，能去哪裡找這種規則？",
+    "expected_doc_ids": ["02_數字推理_chunk_002"],
+    "annotation_reason": "第二個數字推理 chunk 專列乘法與加法混合數列，例子也是乘後再加。"
+  },
+  {
+    "id": "holdout-number-primes",
+    "category": "數字推理",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "判斷 29 是不是質數時，除了試著除以 2，還需要檢查哪些因數才夠？",
+    "expected_doc_ids": ["02_數字推理_chunk_003"],
+    "annotation_reason": "第三個數字推理 chunk 介紹質數與合數及其判斷方式。"
+  },
+  {
+    "id": "holdout-number-alternating",
+    "category": "數字推理",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "一串數字看起來忽大忽小，會不會是奇數位置和偶數位置各自遵守不同規律？",
+    "expected_doc_ids": ["02_數字推理_chunk_003"],
+    "annotation_reason": "第三個數字推理 chunk 有交錯數列，說明可分開觀察奇數項與偶數項。"
+  },
+  {
+    "id": "holdout-number-triangular",
+    "category": "數字推理",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "把點排成一層一層的三角形，每多一層就加上更多點，這種數字圖樣有專門名稱嗎？",
+    "expected_doc_ids": ["02_數字推理_chunk_004"],
+    "annotation_reason": "第四個數字推理 chunk 將三角形數列為特殊數列，並以逐層增加的數量說明。"
+  },
+  {
+    "id": "holdout-number-factorial",
+    "category": "數字推理",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "題目問五個不同物件能排出幾種順序，答案會連乘 5、4、3、2、1；這是什麼數學記號？",
+    "expected_doc_ids": ["02_數字推理_chunk_004"],
+    "annotation_reason": "第四個數字推理 chunk 有階乘數列及連續正整數相乘的說明。"
+  },
+  {
+    "id": "holdout-number-digit-operations",
+    "category": "數字推理",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "線索要我把 583 的每一位數拆開來相加，這種操作屬於哪一類數字技巧？",
+    "expected_doc_ids": ["02_數字推理_chunk_004"],
+    "annotation_reason": "第四個數字推理 chunk 專門討論數字位數與各位數運算。"
+  },
+  {
+    "id": "holdout-word-antonyms",
+    "category": "字詞推理",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "如果謎面給「明亮」，要玩家找意思相反的詞，這種字詞關係可以怎麼拿來設計題目？",
+    "expected_doc_ids": ["03_字詞推理_chunk_001"],
+    "annotation_reason": "第一個字詞推理 chunk 說明同義詞與反義詞，可用詞義關係設計謎題。"
+  },
+  {
+    "id": "holdout-word-compound",
+    "category": "字詞推理",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "有些字謎要把一個詞拆成幾個小部分，再重新拼成另一個詞，這種玩法在哪個章節？",
+    "expected_doc_ids": ["03_字詞推理_chunk_001"],
+    "annotation_reason": "第一個字詞推理 chunk 有字詞拆解與組合的獨立章節及出題原則。"
+  },
+  {
+    "id": "holdout-word-fairness",
+    "category": "字詞推理",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "我想用地方俚語當謎底，但外地玩家可能完全沒聽過；設計文字謎時怎樣避免只靠出題者自己的聯想？",
+    "expected_doc_ids": ["03_字詞推理_chunk_001"],
+    "annotation_reason": "第一個字詞推理 chunk 要求語意關聯明確，並提醒避免只依賴出題者個人聯想或不清楚的詞義。"
+  },
+  {
+    "id": "holdout-word-suspense-scale",
+    "category": "字詞推理",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "如果故事帶一點案件或驚悚氣氛，內容強度和出題比例應該怎麼拿捏，才不會讓遊戲太沉重？",
+    "expected_doc_ids": ["03_字詞推理_chunk_002"],
+    "annotation_reason": "第二個字詞推理 chunk 專章討論懸疑、驚悚與案件題材的比例、尺度及標示。"
+  },
+  {
+    "id": "holdout-logic-truth-liar",
+    "category": "邏輯推理",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "兩個人一個永遠說真話、一個永遠說假話，只能問其中一人一句話時，怎麼設計問題辨認出口？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_001"],
+    "annotation_reason": "第一個邏輯推理 chunk 有真假話推理，涵蓋說真話者與說謊者的設定。"
+  },
+  {
+    "id": "holdout-logic-seating",
+    "category": "邏輯推理",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "四個人坐成一排，有人不能坐在某人旁邊、另一人必須靠窗，這種題目通常怎麼整理位置限制？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_001"],
+    "annotation_reason": "第一個邏輯推理 chunk 討論人物與位置排列，利用位置及人物條件縮小可能安排。"
+  },
+  {
+    "id": "holdout-logic-sets",
+    "category": "邏輯推理",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "有些人同時符合兩種分類，題目又說每個人只能放進一組；這種交疊分類要怎麼檢查？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+    "annotation_reason": "第二個邏輯推理 chunk 包含集合與分類推理，處理群組歸類及條件關係。"
+  },
+  {
+    "id": "holdout-logic-reverse",
+    "category": "邏輯推理",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "如果已知最後結果不可能成立，能不能從結果往回推，找出前面哪個選項必須排除？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+    "annotation_reason": "第二個邏輯推理 chunk 有反向推理，從結果或矛盾條件回推可能原因。"
+  },
+  {
+    "id": "holdout-logic-condition-combination",
+    "category": "邏輯推理",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "若甲只有在乙先完成後才能開始，而丙又必須排在甲之前，這種多重先決條件適合用什麼方式分析？",
+    "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+    "annotation_reason": "第二個邏輯推理 chunk 有條件組合推理，說明如何整理同時限制答案的條件。"
+  },
+  {
+    "id": "holdout-difficulty-expert",
+    "category": "難度分級",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "一題要玩家列出可能性、做幾輪假設再交叉檢查，通常有哪些特徵才算專家級？",
+    "expected_doc_ids": [
+      "05_題目難度分級_chunk_001",
+      "05_題目難度分級_chunk_002"
+    ],
+    "annotation_reason": "第五類難度 chunk 001 介紹專家難度特徵，chunk 002 延續列舉與複合推理的設計方向。"
+  },
+  {
+    "id": "holdout-difficulty-fixed",
+    "category": "難度分級",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "我選了困難模式，就算連續答對，系統是不是也應該維持我選的等級？",
+    "expected_doc_ids": ["05_題目難度分級_chunk_002"],
+    "annotation_reason": "第二個難度 chunk 的固定難度模式規定遊戲中不因答題表現自動調整。"
+  },
+  {
+    "id": "holdout-difficulty-window",
+    "category": "難度分級",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "如果最近一小段作答大多順利，下一階段要升多少？碰到最高級後又該怎麼辦？",
+    "expected_doc_ids": [
+      "05_題目難度分級_chunk_002",
+      "05_題目難度分級_chunk_003"
+    ],
+    "annotation_reason": "難度 chunk 002 說明自適應觀察區間，chunk 003 延續升降級幅度及上下限。"
+  },
+  {
+    "id": "holdout-ai-partial-answer",
+    "category": "AI提示與解題規範",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "玩家抓到關鍵方向但漏講最後一步時，回饋應該直接判錯，還是指出他已經推對的部分？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+    "annotation_reason": "第一個 AI 規範 chunk 的答案判定章節說明部分正確答案應指出正確處並給適當引導。"
+  },
+  {
+    "id": "holdout-ai-clarify",
+    "category": "AI提示與解題規範",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "玩家只輸入一個很模糊的詞，我不確定他想表達什麼，系統應猜他的意思還是請他補充？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+    "annotation_reason": "第一個 AI 規範 chunk 規定答案過於模糊或無法判定時，不應猜測，應請玩家說明。"
+  },
+  {
+    "id": "holdout-ai-wrong-assumption",
+    "category": "AI提示與解題規範",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "玩家提出一個目前線索還不能排除的猜想，主持 AI 應該立刻說不對，還是先說明它和已知條件的關係？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+    "annotation_reason": "第一個 AI 規範 chunk 的錯誤假設回覆要求指出矛盾條件，不要否定尚未排除的合理想法。"
+  },
+  {
+    "id": "holdout-ai-reveal-explanation",
+    "category": "AI提示與解題規範",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "玩家放棄後要公布完整解答，除了結論，還應交代哪些線索怎麼串起來？",
+    "expected_doc_ids": ["06_AI提示與解題規範_chunk_002"],
+    "annotation_reason": "第二個 AI 規範 chunk 的揭曉與解析章節要求提供答案、推理過程及各線索作用。"
+  },
+  {
+    "id": "holdout-quality-template-vs-free",
+    "category": "題目生成品質",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "要大量產生答案可計算的基本題，和要創作有情境的故事題，兩種題目來源各適合怎麼做？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001"],
+    "annotation_reason": "第一個品質 chunk 比較固定模板與 AI 自由生成的概念、適用範圍及流程。"
+  },
+  {
+    "id": "holdout-quality-submission-review",
+    "category": "題目生成品質",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "玩家投稿的謎題先經過自動初看後，還要經過哪些人工狀態或審核步驟才能公開？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001"],
+    "annotation_reason": "第一個品質 chunk 描述玩家投稿、AI 初步檢查及管理者人工審核流程。"
+  },
+  {
+    "id": "holdout-quality-duplicate",
+    "category": "題目生成品質",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "兩道題目文字不一樣，但解法和核心答案幾乎相同，系統可以用哪些線索判斷它們太像？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_002"],
+    "annotation_reason": "第二個品質 chunk 的重複檢查建議比較題目文字、答案、核心規則及情境。"
+  },
+  {
+    "id": "holdout-quality-release-checklist",
+    "category": "題目生成品質",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "一題準備正式公開前，標準答案、提示、解析和內容提醒之外，還有哪些項目值得逐項確認？",
+    "expected_doc_ids": ["07_題目生成與品質驗證_chunk_002"],
+    "annotation_reason": "第二個品質 chunk 包含發布前檢查清單，列有題型、難度、答案、歧義及內容規範等項目。"
+  },
+  {
+    "id": "holdout-flow-mixed-mode",
+    "category": "遊戲流程與互動規範",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "想讓一場遊戲有時出數字、有時出文字或邏輯題，設定時可以怎麼安排題目來源和類型？",
+    "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_001"],
+    "annotation_reason": "第一個遊戲流程 chunk 說明混合題目模式、題型選擇及題目來源比例。"
+  },
+  {
+    "id": "holdout-flow-topic-balance",
+    "category": "遊戲流程與互動規範",
+    "style": "descriptive",
+    "scope": "in_scope",
+    "query": "如果隨機連續抽到好幾題同一類，整場的題型分布要怎樣設計才不會太偏？",
+    "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_001"],
+    "annotation_reason": "第一個遊戲流程 chunk 專門說明混合題型的分布與題型平衡。"
+  },
+  {
+    "id": "holdout-flow-question-presentation",
+    "category": "遊戲流程與互動規範",
+    "style": "scenario",
+    "scope": "in_scope",
+    "query": "新關卡剛載入時，玩家應先看到哪些題目資訊，才方便判斷要不要開始作答？",
+    "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_002"],
+    "annotation_reason": "第二個遊戲流程 chunk 列出單題流程及題目顯示階段的玩家資訊。"
+  },
+  {
+    "id": "holdout-flow-restart",
+    "category": "遊戲流程與互動規範",
+    "style": "conversational",
+    "scope": "in_scope",
+    "query": "整場結束後如果按重新開始，哪些當局狀態要重新初始化，哪些個人紀錄應保留下來？",
+    "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_002"],
+    "annotation_reason": "第二個遊戲流程 chunk 有遊戲結束、重新開始，以及玩家資料與紀錄的章節。"
+  },
+  {
+    "id": "holdout-oos-sudoku",
+    "category": "範圍外診斷：數獨",
+    "style": "conversational",
+    "scope": "out_of_scope",
+    "query": "數獨卡住時，如何用候選數刪除、隱性單數和 X-Wing 系統地解題？",
+    "expected_doc_ids": [],
+    "annotation_reason": "知識庫未收錄數獨專用策略或 X-Wing 技巧；邏輯推理一般章節不足以視為此查詢的直接答案。"
+  },
+  {
+    "id": "holdout-oos-shortest-path",
+    "category": "範圍外診斷：圖論路徑",
+    "style": "descriptive",
+    "scope": "out_of_scope",
+    "query": "地圖上的道路有不同通行成本，要如何用 Dijkstra 或 A-star 找出最低成本路線？",
+    "expected_doc_ids": [],
+    "annotation_reason": "知識庫沒有圖論、路徑搜尋或 Dijkstra／A-star 演算法內容。"
+  },
+  {
+    "id": "holdout-oos-chess",
+    "category": "範圍外診斷：棋類策略",
+    "style": "scenario",
+    "scope": "out_of_scope",
+    "query": "西洋棋中局面很複雜時，怎麼用 minimax 和 alpha-beta pruning 找最佳走法？",
+    "expected_doc_ids": [],
+    "annotation_reason": "知識庫未涵蓋棋類局面搜尋、minimax 或 alpha-beta pruning。"
+  },
+  {
+    "id": "holdout-oos-steganography",
+    "category": "範圍外診斷：影像隱寫",
+    "style": "conversational",
+    "scope": "out_of_scope",
+    "query": "如何從 PNG 像素的最低有效位元找出藏在圖片裡的訊息？",
+    "expected_doc_ids": [],
+    "annotation_reason": "知識庫有文字密碼，但沒有影像像素、PNG 或最低有效位元隱寫術內容。"
+  },
+  {
+    "id": "holdout-oos-bayes",
+    "category": "範圍外診斷：貝氏機率",
+    "style": "descriptive",
+    "scope": "out_of_scope",
+    "query": "檢測準確率和疾病盛行率都已知時，如何用貝氏定理算出陽性者真正患病的機率？",
+    "expected_doc_ids": [],
+    "annotation_reason": "數字推理文件未涵蓋貝氏定理、盛行率或診斷檢測的條件機率。"
+  },
+  {
+    "id": "holdout-oos-frequency-cryptanalysis",
+    "category": "範圍外診斷：頻率分析",
+    "style": "descriptive",
+    "scope": "out_of_scope",
+    "query": "沒有密鑰時，能不能統計長篇英文密文中 E、T 出現的比例來破解替換式密碼？",
+    "expected_doc_ids": [],
+    "annotation_reason": "字母密碼文件列有多種基本密碼，但沒有長篇密文的語料頻率統計或頻率分析破解流程。"
+  }
+]

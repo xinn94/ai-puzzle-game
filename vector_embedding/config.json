@@ -1,0 +1,41 @@
+{
+  "format_version": "1.0",
+  "created_at": "2026-12-20T10:47:15+08:00",
+  "model_id": "google/embeddinggemma-2",
+  "model_revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+  "model_config_kwargs": {
+    "vision_config": null,
+    "audio_config": null
+  },
+  "dimension": 768,
+  "normalize_embeddings": true,
+  "index_type": "IndexFlatIP",
+  "metric": "cosine_similarity_via_normalized_inner_product",
+  "document_template": "title: none | text: {text}",
+  "query_template": "task: search result | query: {question}",
+  "encode_prompt": "",
+  "max_seq_length": 2048,
+  "document_count": 21,
+  "source_document_count": 8,
+  "document_unit": "one_chunk_one_vector",
+  "document_text_includes_title": true,
+  "chunk_size": 1400,
+  "chunk_overlap": 150,
+  "package_versions": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "sentence-transformers": "6.1.0",
+    "transformers": "5.20.1",
+    "faiss-cpu": "1.15.1",
+    "huggingface-hub": "1.33.0"
+  },
+  "build_device": "cpu",
+  "build_dtype": "torch.float32",
+  "source_archive": "初始資料壓縮檔 (1).zip",
+  "source_archive_sha256": "a8fd81b3a8c026609aa148cef67463a3fa5445354913010cfd44a0cabe1239ab",
+  "file_sha256": {
+    "index.faiss": "1835b5e7025bd3e981fddd08068d94db1e8c7f9383330700eb13a5978418842e",
+    "documents.json": "75221d3481a6f64ea5b7d9a1db3ad609c182c23451f31e7dc7579da72b42094d",
+    "index_doc_ids.json": "b702864252e3a4cccd32b1f7c5eedd0e82899b5d5e9f557151e6dffbd43f1216"
+  }
+}

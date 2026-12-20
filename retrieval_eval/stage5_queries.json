@@ -1,0 +1,664 @@
+{
+  "version": 1,
+  "annotation_policy": "All expected_doc_ids and scope labels were authored from documents.json before running Stage 5 retrieval. The calibration and test query texts are separate.",
+  "calibration": [
+    {
+      "query_id": "cal-in-cipher-atbash",
+      "query": "字母表兩端相對調、A 變 Z 的轉換叫什麼？",
+      "expected_doc_ids": ["01_字母密碼_chunk_001"],
+      "in_scope": true,
+      "category": "字母密碼",
+      "annotation_reason": "第一個字母密碼 chunk 明確介紹阿特巴希密碼與首尾字母互換。"
+    },
+    {
+      "query_id": "cal-in-cipher-caesar",
+      "query": "凱薩位移超過 Z 之後，字母如何繞回 A？",
+      "expected_doc_ids": ["01_字母密碼_chunk_001"],
+      "in_scope": true,
+      "category": "字母密碼",
+      "annotation_reason": "第一個字母密碼 chunk 說明固定位移及超過 Z 後從 A 重新開始。"
+    },
+    {
+      "query_id": "cal-in-number-arithmetic",
+      "query": "數列每一步都加上同一個差值，這種規律怎麼判斷？",
+      "expected_doc_ids": ["02_數字推理_chunk_001"],
+      "in_scope": true,
+      "category": "數字推理",
+      "annotation_reason": "第一個數字推理 chunk 定義等差數列、公差及相鄰項相減的檢查方式。"
+    },
+    {
+      "query_id": "cal-in-number-squares",
+      "query": "怎麼看一串數字是不是連續整數的平方或立方？",
+      "expected_doc_ids": ["02_數字推理_chunk_002"],
+      "in_scope": true,
+      "category": "數字推理",
+      "annotation_reason": "第二個數字推理 chunk 介紹平方數、立方數及辨識方式。"
+    },
+    {
+      "query_id": "cal-in-word-antonym",
+      "query": "出文字謎時，如何利用意思相反的詞來設計線索？",
+      "expected_doc_ids": ["03_字詞推理_chunk_001"],
+      "in_scope": true,
+      "category": "字詞推理",
+      "annotation_reason": "第一個字詞推理 chunk 說明同義詞、反義詞及其出題原則。"
+    },
+    {
+      "query_id": "cal-in-word-turtle",
+      "query": "海龜湯提問不能直接判斷時，主持人可以怎麼回答？",
+      "expected_doc_ids": ["03_字詞推理_chunk_002"],
+      "in_scope": true,
+      "category": "字詞推理",
+      "annotation_reason": "第二個字詞推理 chunk 說明海龜湯回答方式，包括無法判定及避免猜測。"
+    },
+    {
+      "query_id": "cal-in-logic-elimination",
+      "query": "排除法如何逐步縮小人物或物品的可能配對？",
+      "expected_doc_ids": ["04_邏輯推理_chunk_001"],
+      "in_scope": true,
+      "category": "邏輯推理",
+      "annotation_reason": "第一個邏輯推理 chunk 定義排除法並列出人物、物品配對的應用。"
+    },
+    {
+      "query_id": "cal-in-logic-sets",
+      "query": "集合之間可能有包含、沒有交集或部分重疊等關係嗎？",
+      "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+      "in_scope": true,
+      "category": "邏輯推理",
+      "annotation_reason": "第二個邏輯推理 chunk 的集合與分類章節列出包含、交集、排除及重疊。"
+    },
+    {
+      "query_id": "cal-in-difficulty-easy",
+      "query": "新手適合的簡單題通常需要多少核心技巧和推理步驟？",
+      "expected_doc_ids": ["05_題目難度分級_chunk_001"],
+      "in_scope": true,
+      "category": "難度分級",
+      "annotation_reason": "第一個難度 chunk 說明簡單題的技巧數量、推理步驟與適合對象。"
+    },
+    {
+      "query_id": "cal-in-difficulty-adaptive",
+      "query": "玩家答題表現變化時，系統如何逐級調整下一階段的難度？",
+      "expected_doc_ids": ["05_題目難度分級_chunk_003"],
+      "in_scope": true,
+      "category": "難度分級",
+      "annotation_reason": "第三個難度 chunk 說明調整級距、上下限及自適應難度規則。"
+    },
+    {
+      "query_id": "cal-in-hint-stages",
+      "query": "三階段提示應如何從方向提示逐步變得明確？",
+      "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+      "in_scope": true,
+      "category": "AI提示與解題規範",
+      "annotation_reason": "第一個 AI 規範 chunk 詳列方向、方法及接近答案的提示階段。"
+    },
+    {
+      "query_id": "cal-in-answer-alternative",
+      "query": "玩家答案文字不同但符合條件時，系統要如何判定？",
+      "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+      "in_scope": true,
+      "category": "AI提示與解題規範",
+      "annotation_reason": "第一個 AI 規範 chunk 說明合理但非標準答案的判定原則。"
+    },
+    {
+      "query_id": "cal-in-quality-validation",
+      "query": "題目公開前要確認線索、答案和解析彼此一致嗎？",
+      "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001"],
+      "in_scope": true,
+      "category": "題目生成品質",
+      "annotation_reason": "第一個題目品質 chunk 說明可解性、一致性、唯一性及公平性檢查。"
+    },
+    {
+      "query_id": "cal-in-quality-program",
+      "query": "哪些出題工作適合用程式驗證，而哪些要交由 AI 檢查？",
+      "expected_doc_ids": ["07_題目生成與品質驗證_chunk_002"],
+      "in_scope": true,
+      "category": "題目生成品質",
+      "annotation_reason": "第二個題目品質 chunk 區分程式驗證與 AI 語意檢查的工作。"
+    },
+    {
+      "query_id": "cal-in-game-skip",
+      "query": "有內容提醒的題目可以跳過嗎，跳過時是否會扣分？",
+      "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_001"],
+      "in_scope": true,
+      "category": "遊戲流程與互動規範",
+      "annotation_reason": "第一個遊戲流程 chunk 規定特殊題材的提醒、跳過選擇及不懲罰原則。"
+    },
+    {
+      "query_id": "cal-in-game-record",
+      "query": "一場遊戲結束後，建議保存哪些作答及成績資料？",
+      "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_002"],
+      "in_scope": true,
+      "category": "遊戲流程與互動規範",
+      "annotation_reason": "第二個遊戲流程 chunk 說明計分、作答紀錄、成績呈現及重新開始。"
+    },
+    {
+      "query_id": "cal-out-rsa",
+      "query": "如何用 RSA 公鑰加密短訊息，並用私鑰解開？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：公鑰密碼",
+      "annotation_reason": "知識庫未介紹 RSA、公鑰加密或私鑰解密流程。"
+    },
+    {
+      "query_id": "cal-out-diffie-hellman",
+      "query": "兩個人如何用 Diffie-Hellman 在公開通道協商共同密鑰？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：密鑰交換",
+      "annotation_reason": "字母密碼文件沒有涵蓋 Diffie-Hellman 或公鑰密鑰交換。"
+    },
+    {
+      "query_id": "cal-out-aes",
+      "query": "AES-GCM 的 nonce 重複使用會造成什麼安全問題？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：現代加密",
+      "annotation_reason": "知識庫未涵蓋 AES、GCM 模式、nonce 或其安全性質。"
+    },
+    {
+      "query_id": "cal-out-hash",
+      "query": "SHA-256 的雜湊值可以直接反推出原始密碼嗎？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：雜湊",
+      "annotation_reason": "字母替換密碼與知識庫內容沒有涵蓋密碼雜湊函數或破解方法。"
+    },
+    {
+      "query_id": "cal-out-bayes",
+      "query": "已知疾病盛行率和檢驗準確率，如何用貝氏定理算陽性後的患病機率？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：條件機率",
+      "annotation_reason": "數字推理知識庫沒有貝氏定理、盛行率或診斷檢驗的條件機率內容。"
+    },
+    {
+      "query_id": "cal-out-dijkstra",
+      "query": "道路成本不同時，如何用 Dijkstra 找到最短路徑？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：圖論",
+      "annotation_reason": "邏輯推理文件未介紹圖論、加權路徑或 Dijkstra 演算法。"
+    },
+    {
+      "query_id": "cal-out-sudoku",
+      "query": "數獨的 X-Wing 候選數技巧要怎麼找？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：數獨策略",
+      "annotation_reason": "知識庫中的一般排除法不是數獨專用策略，沒有涵蓋 X-Wing。"
+    },
+    {
+      "query_id": "cal-out-chess",
+      "query": "西洋棋 AI 如何用 minimax 和 alpha-beta pruning 選擇棋步？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：棋類搜尋",
+      "annotation_reason": "知識庫沒有棋類局面搜尋、minimax 或 alpha-beta pruning 的內容。"
+    },
+    {
+      "query_id": "cal-out-css",
+      "query": "CSS Grid 如何讓卡片在手機版自動變成兩欄？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：前端排版",
+      "annotation_reason": "遊戲流程文件未提供 CSS Grid 或響應式前端實作指引。"
+    },
+    {
+      "query_id": "cal-out-weather",
+      "query": "明天台北會不會下雨，適合帶傘嗎？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：即時資訊",
+      "annotation_reason": "知識庫沒有即時天氣或地點預報資料。"
+    },
+    {
+      "query_id": "cal-out-recipe",
+      "query": "番茄炒蛋要先炒番茄還是先炒蛋，調味比例怎麼抓？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：生活食譜",
+      "annotation_reason": "遊戲知識庫不包含烹飪食譜或食材處理方式。"
+    },
+    {
+      "query_id": "cal-out-postgres",
+      "query": "PostgreSQL 的 EXPLAIN ANALYZE 怎麼用來找慢查詢？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：資料庫管理",
+      "annotation_reason": "遊戲成績紀錄原則不等於 PostgreSQL 查詢效能或管理文件。"
+    },
+    {
+      "query_id": "cal-out-image-generation",
+      "query": "怎麼寫提示詞讓圖像生成模型畫出透明玻璃材質？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：圖像生成",
+      "annotation_reason": "題目生成與解謎知識不涵蓋圖像生成提示詞或材質控制。"
+    },
+    {
+      "query_id": "cal-out-translation",
+      "query": "請把這段日文商務郵件翻譯成自然的繁體中文。",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：翻譯",
+      "annotation_reason": "知識庫不是翻譯服務，沒有日文語法或商務翻譯內容。"
+    },
+    {
+      "query_id": "cal-out-travel",
+      "query": "第一次去花蓮玩三天，怎麼安排景點和交通？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：旅遊規劃",
+      "annotation_reason": "遊戲知識庫沒有旅遊景點、交通或行程安排資料。"
+    },
+    {
+      "query_id": "cal-out-determinant",
+      "query": "三乘三矩陣的行列式如何用餘因子展開計算？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：線性代數",
+      "annotation_reason": "數字推理文件未介紹矩陣、行列式或餘因子展開。"
+    }
+  ],
+  "test": [
+    {
+      "query_id": "test-in-cipher-vigenere",
+      "query": "密鑰長度比訊息短時，要怎樣延長到每個明文字母都有一個對應值？",
+      "expected_doc_ids": ["01_字母密碼_chunk_002"],
+      "in_scope": true,
+      "category": "字母密碼",
+      "annotation_reason": "第二個字母密碼 chunk 描述重複密鑰並延長至與原文等長。"
+    },
+    {
+      "query_id": "test-in-cipher-rail-fence",
+      "query": "把字串像欄杆一樣分列交錯書寫，再逐行讀回，屬於哪一種轉置密碼？",
+      "expected_doc_ids": ["01_字母密碼_chunk_002"],
+      "in_scope": true,
+      "category": "字母密碼",
+      "annotation_reason": "第二個字母密碼 chunk 說明鐵路柵欄密碼以交錯方式寫在不同列再依列讀取。"
+    },
+    {
+      "query_id": "test-in-cipher-morse",
+      "query": "點和長線的訊號組合可以代表英文字母，這個符號系統如何稱呼？",
+      "expected_doc_ids": ["01_字母密碼_chunk_002"],
+      "in_scope": true,
+      "category": "字母密碼",
+      "annotation_reason": "第二個字母密碼 chunk 介紹以點與線組成訊號的摩斯密碼。"
+    },
+    {
+      "query_id": "test-in-cipher-affine",
+      "query": "字母先映成數字，再乘一個互質係數、加位移並對 26 取餘，這是哪類方法？",
+      "expected_doc_ids": ["01_字母密碼_chunk_002"],
+      "in_scope": true,
+      "category": "字母密碼",
+      "annotation_reason": "第二個字母密碼 chunk 列出仿射密碼公式及係數與 26 互質的條件。"
+    },
+    {
+      "query_id": "test-in-number-fibonacci",
+      "query": "每個新項都是前兩項相加，像 1、1、2、3、5，這是哪種數列？",
+      "expected_doc_ids": ["02_數字推理_chunk_001"],
+      "in_scope": true,
+      "category": "數字推理",
+      "annotation_reason": "第一個數字推理 chunk 說明費波那契數列及前兩項相加的遞迴規則。"
+    },
+    {
+      "query_id": "test-in-number-increasing-differences",
+      "query": "相鄰差值不是固定的，而是 1、2、3、4 逐次增加，該怎麼找下一項？",
+      "expected_doc_ids": ["02_數字推理_chunk_002"],
+      "in_scope": true,
+      "category": "數字推理",
+      "annotation_reason": "第二個數字推理 chunk 介紹階梯增加數列與差值自身的規律。"
+    },
+    {
+      "query_id": "test-in-number-prime",
+      "query": "一個整數除了 1 和自己之外沒有其他正因數，應歸在哪一類？",
+      "expected_doc_ids": ["02_數字推理_chunk_003"],
+      "in_scope": true,
+      "category": "數字推理",
+      "annotation_reason": "第三個數字推理 chunk 說明質數與合數及其判斷方式。"
+    },
+    {
+      "query_id": "test-in-number-factorial",
+      "query": "符號 5! 代表把 5 和所有較小的正整數連乘，這個數列主題是什麼？",
+      "expected_doc_ids": ["02_數字推理_chunk_004"],
+      "in_scope": true,
+      "category": "數字推理",
+      "annotation_reason": "第四個數字推理 chunk 定義階乘並列出階乘數列例子。"
+    },
+    {
+      "query_id": "test-in-word-homophone",
+      "query": "用讀音相近的字來形成雙關謎面時，設計上要注意哪些語言差異？",
+      "expected_doc_ids": ["03_字詞推理_chunk_001"],
+      "in_scope": true,
+      "category": "字詞推理",
+      "annotation_reason": "第一個字詞推理 chunk 說明諧音、雙關及不同地區發音差異。"
+    },
+    {
+      "query_id": "test-in-word-compound",
+      "query": "把部首拆開後再重組成另一個漢字，這類文字謎要遵守什麼原則？",
+      "expected_doc_ids": ["03_字詞推理_chunk_001"],
+      "in_scope": true,
+      "category": "字詞推理",
+      "annotation_reason": "第一個字詞推理 chunk 說明部首拆解、字形組合與不得猜測無規則變化。"
+    },
+    {
+      "query_id": "test-in-word-scenario",
+      "query": "情境謎的答案不能依賴玩家完全沒看過的關鍵資訊，出題者應如何檢查？",
+      "expected_doc_ids": ["03_字詞推理_chunk_001"],
+      "in_scope": true,
+      "category": "字詞推理",
+      "annotation_reason": "第一個字詞推理 chunk 的情境推理原則要求線索足夠且答案不依賴未提供資訊。"
+    },
+    {
+      "query_id": "test-in-word-warning",
+      "query": "驚悚或案件題材的謎題，開始前應如何標示並保障玩家選擇？",
+      "expected_doc_ids": ["03_字詞推理_chunk_002"],
+      "in_scope": true,
+      "category": "字詞推理",
+      "annotation_reason": "第二個字詞推理 chunk 規範特殊題材的內容標示、尺度及跳過權。"
+    },
+    {
+      "query_id": "test-in-logic-order",
+      "query": "已知甲先於乙、丙在甲之後但早於乙，如何排列三人的抵達順序？",
+      "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+      "in_scope": true,
+      "category": "邏輯推理",
+      "annotation_reason": "第二個邏輯推理 chunk 有先後關係的範例及順序推理原則。"
+    },
+    {
+      "query_id": "test-in-logic-truth-lie",
+      "query": "三人說法中只有一個是真的，如何逐一假設並找出符合條件的情況？",
+      "expected_doc_ids": ["04_邏輯推理_chunk_001"],
+      "in_scope": true,
+      "category": "邏輯推理",
+      "annotation_reason": "第一個邏輯推理 chunk 的真假話章節示範逐一檢查可能情況。"
+    },
+    {
+      "query_id": "test-in-logic-reverse",
+      "query": "從最後的數值反向撤銷運算，能否找回一開始的未知數？",
+      "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+      "in_scope": true,
+      "category": "邏輯推理",
+      "annotation_reason": "第二個邏輯推理 chunk 說明由結果回推原因，並提供反向運算示例。"
+    },
+    {
+      "query_id": "test-in-logic-constraints",
+      "query": "把多個人物、顏色與互斥條件一起整理，如何找出唯一配對？",
+      "expected_doc_ids": ["04_邏輯推理_chunk_002"],
+      "in_scope": true,
+      "category": "邏輯推理",
+      "annotation_reason": "第二個邏輯推理 chunk 有多項限制條件組合、排除及唯一解檢查。"
+    },
+    {
+      "query_id": "test-in-difficulty-expert",
+      "query": "需要列舉很多假設、交叉比對多條件的謎題，專家級通常有哪些特徵？",
+      "expected_doc_ids": ["05_題目難度分級_chunk_001", "05_題目難度分級_chunk_002"],
+      "in_scope": true,
+      "category": "難度分級",
+      "annotation_reason": "難度 chunk 001–002 說明專家級的多條件、列舉與複合推理特徵。"
+    },
+    {
+      "query_id": "test-in-difficulty-fixed",
+      "query": "選定固定難度後，答對或答錯是否會讓下一題自動升降級？",
+      "expected_doc_ids": ["05_題目難度分級_chunk_002"],
+      "in_scope": true,
+      "category": "難度分級",
+      "annotation_reason": "第二個難度 chunk 說明固定難度模式不依作答表現改變等級。"
+    },
+    {
+      "query_id": "test-in-difficulty-steps",
+      "query": "評估題目難度時，除了線索數量還要看哪些解題面向？",
+      "expected_doc_ids": ["05_題目難度分級_chunk_001"],
+      "in_scope": true,
+      "category": "難度分級",
+      "annotation_reason": "第一個難度 chunk 的評估指標包含推理步驟、規則複雜度、知識門檻等。"
+    },
+    {
+      "query_id": "test-in-hint-wrong-assumption",
+      "query": "玩家提出與目前線索不符的猜想，AI 應指出哪個條件矛盾，而非只說錯嗎？",
+      "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+      "in_scope": true,
+      "category": "AI提示與解題規範",
+      "annotation_reason": "第一個 AI 規範 chunk 要求解釋錯誤假設與已知條件的衝突。"
+    },
+    {
+      "query_id": "test-in-hint-clarify",
+      "query": "玩家只寫了一個含糊答案，系統不應自行猜意思，而是請他補充嗎？",
+      "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+      "in_scope": true,
+      "category": "AI提示與解題規範",
+      "annotation_reason": "第一個 AI 規範 chunk 說明模糊回答應請玩家澄清，不可自行猜測。"
+    },
+    {
+      "query_id": "test-in-hint-reveal",
+      "query": "玩家放棄後查看解答，完整解析要說出每條線索的用途嗎？",
+      "expected_doc_ids": ["06_AI提示與解題規範_chunk_002"],
+      "in_scope": true,
+      "category": "AI提示與解題規範",
+      "annotation_reason": "第二個 AI 規範 chunk 規定揭曉時提供完整推理過程及各線索作用。"
+    },
+    {
+      "query_id": "test-in-hint-partial",
+      "query": "玩家答對推理的一半但少了結論，回饋應如何鼓勵並引導？",
+      "expected_doc_ids": ["06_AI提示與解題規範_chunk_001"],
+      "in_scope": true,
+      "category": "AI提示與解題規範",
+      "annotation_reason": "第一個 AI 規範 chunk 說明部分正確答案應肯定已掌握部分並提示未完成處。"
+    },
+    {
+      "query_id": "test-in-quality-submission",
+      "query": "玩家投稿經過 AI 初看後，正式上架前還需要誰做人工審核？",
+      "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001"],
+      "in_scope": true,
+      "category": "題目生成品質",
+      "annotation_reason": "第一個品質 chunk 說明 AI 初步檢查後仍須管理者人工審核。"
+    },
+    {
+      "query_id": "test-in-quality-duplicate",
+      "query": "兩題換了故事和措辭，但核心規則相同，怎樣檢查是否重複？",
+      "expected_doc_ids": ["07_題目生成與品質驗證_chunk_002"],
+      "in_scope": true,
+      "category": "題目生成品質",
+      "annotation_reason": "第二個品質 chunk 的重複檢查章節建議比較文字、答案、規則及情境。"
+    },
+    {
+      "query_id": "test-in-quality-unique",
+      "query": "怎麼確認一道邏輯題不是有兩組以上都符合條件的答案？",
+      "expected_doc_ids": ["07_題目生成與品質驗證_chunk_001"],
+      "in_scope": true,
+      "category": "題目生成品質",
+      "annotation_reason": "第一個品質 chunk 說明答案唯一性及多解時補條件或接受多種答案。"
+    },
+    {
+      "query_id": "test-in-game-mixed",
+      "query": "一場遊戲想輪流出數字、字詞和邏輯題，怎麼規劃混合題型比例？",
+      "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_001"],
+      "in_scope": true,
+      "category": "遊戲流程與互動規範",
+      "annotation_reason": "第一個遊戲流程 chunk 說明混合題型的分布與題目來源比例。"
+    },
+    {
+      "query_id": "test-in-game-content-warning",
+      "query": "帶有驚悚元素的關卡，玩家開始前應看到什麼提醒與選擇？",
+      "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_001"],
+      "in_scope": true,
+      "category": "遊戲流程與互動規範",
+      "annotation_reason": "第一個遊戲流程 chunk 說明特殊題材的提示標示與跳過選擇。"
+    },
+    {
+      "query_id": "test-in-game-restart",
+      "query": "重新開一局時要重設哪些當局資訊，哪些歷史成績要留下？",
+      "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_002"],
+      "in_scope": true,
+      "category": "遊戲流程與互動規範",
+      "annotation_reason": "第二個遊戲流程 chunk 說明重新開始及玩家資料、紀錄保存。"
+    },
+    {
+      "query_id": "test-in-game-submit",
+      "query": "答案正確後，遊戲流程要顯示解析並等待玩家按下一題嗎？",
+      "expected_doc_ids": ["08_遊戲流程與互動規範_chunk_002"],
+      "in_scope": true,
+      "category": "遊戲流程與互動規範",
+      "annotation_reason": "第二個遊戲流程 chunk 說明答案判定、回饋、完成或放棄等單題階段。"
+    },
+    {
+      "query_id": "test-out-otp",
+      "query": "一次性密碼本為什麼必須真正隨機且只能使用一次？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：密碼學",
+      "annotation_reason": "知識庫沒有一次性密碼本、隨機金鑰或資訊理論安全性的說明。"
+    },
+    {
+      "query_id": "test-out-elgamal",
+      "query": "ElGamal 加密的安全性如何依賴離散對數問題？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：公鑰密碼",
+      "annotation_reason": "知識庫未涵蓋 ElGamal、離散對數或公鑰密碼安全假設。"
+    },
+    {
+      "query_id": "test-out-jwt",
+      "query": "JWT 的 RS256 簽章要如何驗證公鑰與 token 是否可信？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：網路認證",
+      "annotation_reason": "字母密碼文件不包含 JWT、RS256 或網路身分驗證機制。"
+    },
+    {
+      "query_id": "test-out-steganography",
+      "query": "如何從 PNG 的最低有效位元找出藏在圖片中的訊息？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：影像隱寫",
+      "annotation_reason": "知識庫有文字密碼，但沒有影像像素或最低有效位元隱寫術內容。"
+    },
+    {
+      "query_id": "test-out-calculus",
+      "query": "函數 x 平方的定積分要如何用黎曼和推導？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：微積分",
+      "annotation_reason": "數字推理文件包含數列及有限運算，不包含微積分或黎曼積分。"
+    },
+    {
+      "query_id": "test-out-eigenvalue",
+      "query": "如何求矩陣的特徵值與特徵向量，並判斷矩陣是否可對角化？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：線性代數",
+      "annotation_reason": "知識庫不包含矩陣、特徵值或線性代數解題方法。"
+    },
+    {
+      "query_id": "test-out-sat",
+      "query": "如何把布林條件轉成 CNF，再用 SAT solver 判斷是否可滿足？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：形式邏輯",
+      "annotation_reason": "知識庫的邏輯謎題方法未涉及布林可滿足性、CNF 或 SAT 求解器。"
+    },
+    {
+      "query_id": "test-out-statistics",
+      "query": "A/B 測試要如何估算樣本數與統計顯著性？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：統計分析",
+      "annotation_reason": "數字推理知識庫未說明假設檢定、樣本數或 A/B 實驗設計。"
+    },
+    {
+      "query_id": "test-out-react",
+      "query": "React useEffect 的 dependency array 漏掉變數會造成什麼問題？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：前端程式",
+      "annotation_reason": "遊戲互動流程文件沒有 React hooks 或前端程式診斷內容。"
+    },
+    {
+      "query_id": "test-out-flask-cors",
+      "query": "Flask API 要如何設定 CORS 才能允許另一個網域呼叫？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：後端開發",
+      "annotation_reason": "遊戲知識庫不是 Flask 部署或跨來源資源共享設定指南。"
+    },
+    {
+      "query_id": "test-out-neon",
+      "query": "Neon PostgreSQL 的連線字串要如何設定 SSL 與連線池？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：資料庫部署",
+      "annotation_reason": "遊戲成績保存的概念不提供 Neon 連線、SSL 或 connection pooling 操作。"
+    },
+    {
+      "query_id": "test-out-weather",
+      "query": "週末台南的紫外線指數大概多少，需要準備什麼防曬用品？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：即時天氣",
+      "annotation_reason": "知識庫沒有天氣、紫外線或即時地點資訊。"
+    },
+    {
+      "query_id": "test-out-translation",
+      "query": "把這句法文翻成繁體中文，並保留原本的禮貌語氣。",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：翻譯",
+      "annotation_reason": "知識庫內容不涉及法文翻譯或語氣轉換服務。"
+    },
+    {
+      "query_id": "test-out-recipe",
+      "query": "煮紅豆湯要泡多久，怎麼避免紅豆煮到破皮？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：生活食譜",
+      "annotation_reason": "遊戲解謎知識庫沒有食材烹煮時間或料理技巧。"
+    },
+    {
+      "query_id": "test-out-pet",
+      "query": "幼犬晚上一直叫，如何安排訓練讓牠適應獨處？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：寵物照護",
+      "annotation_reason": "知識庫沒有犬隻行為、訓練或寵物照護建議。"
+    },
+    {
+      "query_id": "test-out-travel",
+      "query": "從台北搭大眾運輸到阿里山，兩天行程怎麼安排比較順？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：旅遊規劃",
+      "annotation_reason": "知識庫不包含阿里山交通、景點或旅遊行程資訊。"
+    },
+    {
+      "query_id": "test-out-photo",
+      "query": "手機夜拍星空時如何調整曝光時間和 ISO 才不會過曝？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：攝影",
+      "annotation_reason": "圖形與符號推理不是攝影技術；知識庫沒有曝光或相機設定內容。"
+    },
+    {
+      "query_id": "test-out-career",
+      "query": "履歷中的專案經歷要怎麼寫，才能讓軟體工程職缺的主管注意？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：職涯建議",
+      "annotation_reason": "遊戲題目與互動知識庫沒有履歷撰寫或求職建議。"
+    },
+    {
+      "query_id": "test-out-investment",
+      "query": "定期定額買 ETF 時，要如何比較管理費、追蹤誤差和風險？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：投資理財",
+      "annotation_reason": "數字推理不是投資分析；知識庫未涵蓋 ETF、費用或金融風險。"
+    },
+    {
+      "query_id": "test-out-music",
+      "query": "吉他和弦進行 C、Am、F、G 要怎麼配出適合的旋律？",
+      "expected_doc_ids": [],
+      "in_scope": false,
+      "category": "範圍外：音樂",
+      "annotation_reason": "知識庫沒有音樂和弦、旋律創作或樂理內容。"
+    }
+  ]
+}

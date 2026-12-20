@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "source": "Human-reviewed against vector_embedding/documents.json and BM25 failure cases in retrieval_eval/results.json.",
+  "query_term_weight": 1.0,
+  "synonym_term_weight": 0.3,
+  "maximum_total_synonym_weight_per_query": 2.0,
+  "rules": [
+    {
+      "id": "caesar-fixed-shift",
+      "match_groups": [
+        ["固定格數", "往後挪"],
+        ["固定位移", "英文密文"]
+      ],
+      "expansions": [
+        "字母密碼",
+        "凱薩密碼",
+        "向後移動"
+      ],
+      "evidence_doc_ids": ["01_字母密碼_chunk_001"],
+      "reason": "Maps informal descriptions of a fixed alphabet shift to the source's Caesar-cipher terminology."
+    },
+    {
+      "id": "vigenere-repeated-key",
+      "match_groups": [
+        ["短金鑰", "循環重複"],
+        ["密鑰延長", "原文相同長度"]
+      ],
+      "expansions": [
+        "字母密碼",
+        "維吉尼亞密碼",
+        "密鑰延長",
+        "與原文相同的長度",
+        "密鑰"
+      ],
+      "evidence_doc_ids": ["01_字母密碼_chunk_002"],
+      "reason": "The chunk describes extending a Vigenere key to the plaintext length and reusing its letters."
+    },
+    {
+      "id": "geometric-fixed-multiplier",
+      "match_groups": [
+        ["固定倍數", "前一項乘"],
+        ["每一項", "固定倍數"]
+      ],
+      "expansions": [
+        "數字推理",
+        "等比數列",
+        "公比"
+      ],
+      "evidence_doc_ids": ["02_數字推理_chunk_002"],
+      "reason": "Maps a constant multiplier description to the documented geometric-sequence and common-ratio terms."
+    },
+    {
+      "id": "turtle-soup-questioning",
+      "match_groups": [
+        ["離奇情境", "是、否或無關"],
+        ["逐步提問", "主持人只回答"]
+      ],
+      "expansions": [
+        "字詞推理",
+        "海龜湯式推理",
+        "情境推理",
+        "射覆"
+      ],
+      "evidence_doc_ids": [
+        "03_字詞推理_chunk_001",
+        "03_字詞推理_chunk_002",
+        "06_AI提示與解題規範_chunk_002"
+      ],
+      "reason": "Connects the yes/no/irrelevant question format to the documented lateral-scenario puzzle category."
+    },
+    {
+      "id": "difficulty-combining-clues",
+      "match_groups": [
+        ["兩種知識", "多條線索"],
+        ["多條線索", "評定難度"]
+      ],
+      "expansions": [
+        "題目難度分級",
+        "整合兩項以上的線索",
+        "普通難度",
+        "推理步驟"
+      ],
+      "evidence_doc_ids": ["05_題目難度分級_chunk_001"],
+      "reason": "Maps paraphrased difficulty criteria to the chunk's explicit medium-level requirements."
+    },
+    {
+      "id": "acceptable-alternative-answer",
+      "match_groups": [
+        ["標準答案原句", "推論合理"],
+        ["符合全部條件", "可接受"]
+      ],
+      "expansions": [
+        "AI 提示與解題規範",
+        "可接受答案",
+        "合理推論依據",
+        "題目所有條件",
+        "題目判定規則"
+      ],
+      "evidence_doc_ids": [
+        "06_AI提示與解題規範_chunk_001",
+        "06_AI提示與解題規範_chunk_002"
+      ],
+      "reason": "Maps paraphrases about equivalent answers to the documented acceptance and answer-judgment guidance."
+    },
+    {
+      "id": "puzzle-validation",
+      "match_groups": [
+        ["上線前", "條件一致"],
+        ["題目驗證", "能解"]
+      ],
+      "expansions": [
+        "題目生成與品質驗證",
+        "正式進入遊戲前",
+        "可解性",
+        "一致性",
+        "清晰度",
+        "正確性",
+        "答案是否能由題目條件推導"
+      ],
+      "evidence_doc_ids": [
+        "07_題目生成與品質驗證_chunk_001",
+        "07_題目生成與品質驗證_chunk_002"
+      ],
+      "reason": "Maps colloquial release/readiness language to the knowledge base's validation criteria."
+    },
+    {
+      "id": "useful-clues-and-uniqueness",
+      "match_groups": [
+        ["線索只是裝飾", "多種解法"],
+        ["答案被提前洩漏", "多種解法"]
+      ],
+      "expansions": [
+        "題目生成與品質驗證",
+        "題目品質評估",
+        "可解性",
+        "唯一性",
+        "其他合理答案",
+        "答案是否能由題目條件推導"
+      ],
+      "evidence_doc_ids": [
+        "07_題目生成與品質驗證_chunk_001",
+        "07_題目生成與品質驗證_chunk_002"
+      ],
+      "reason": "Maps informal clue-quality concerns to the documented solvability, uniqueness, and answer-consistency checks."
+    }
+  ]
+}
