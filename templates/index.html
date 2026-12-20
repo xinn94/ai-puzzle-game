@@ -234,37 +234,40 @@
             </div>
 
             <div id="roundContent" class="hidden">
-                <div class="question-box">
-                    <h3>解密線索</h3>
-                    <p id="puzzleQuestion"></p>
-                    <div id="cipherReference" class="cipher-reference hidden" aria-label="字母密碼對照表">
-                        <h4>🔎 字母密碼對照表</h4>
-                        <p id="cipherRule" class="cipher-rule"></p>
-                        <div id="cipherGrid" class="cipher-grid" role="list"></div>
+                <div class="game-workspace">
+                    <div class="puzzle-workspace">
+                        <div class="question-box">
+                            <h3>解密線索</h3>
+                            <p id="puzzleQuestion"></p>
+                            <div id="cipherReference" class="cipher-reference hidden" aria-label="字母密碼對照表">
+                                <h4>🔎 字母密碼對照表</h4>
+                                <p id="cipherRule" class="cipher-rule"></p>
+                                <div id="cipherGrid" class="cipher-grid" role="list"></div>
+                            </div>
+                        </div>
+
+                        <div class="round-score-line">
+                            本題目前可得 <strong id="roundScoreLabel">0</strong> 分
+                            <span id="scoreRuleText"></span>
+                        </div>
+
+                        <div class="form-group answer-group">
+                            <label for="answerInput">你的答案</label>
+                            <input
+                                type="text"
+                                id="answerInput"
+                                placeholder="想清楚後，在這裡輸入答案……"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <div class="button-row">
+                            <button id="answerBtn" class="primary-btn">確認答案</button>
+                            <button id="hintBtn" class="secondary-btn">索取提示</button>
+                        </div>
                     </div>
-                </div>
 
-                <div class="round-score-line">
-                    本題目前可得 <strong id="roundScoreLabel">0</strong> 分
-                    <span id="scoreRuleText"></span>
-                </div>
-
-                <div class="form-group answer-group">
-                    <label for="answerInput">你的答案</label>
-                    <input
-                        type="text"
-                        id="answerInput"
-                        placeholder="想清楚後，在這裡輸入答案……"
-                        autocomplete="off"
-                    >
-                </div>
-
-                <div class="button-row">
-                    <button id="answerBtn" class="primary-btn">確認答案</button>
-                    <button id="hintBtn" class="secondary-btn">索取提示</button>
-                </div>
-
-                <section class="notebook-panel" aria-labelledby="notebookHeading">
+                    <section class="notebook-panel" aria-labelledby="notebookHeading">
                     <div class="notebook-heading">
                         <div>
                             <h3 id="notebookHeading">✎ 解謎筆記板</h3>
@@ -332,7 +335,8 @@
                     </div>
                     <canvas id="notebookCanvas" class="notebook-canvas"
                         aria-label="可使用手指、觸控筆或滑鼠書寫與繪圖的筆記板"></canvas>
-                </section>
+                    </section>
+                </div>
 
                 <div id="hintArea" class="hint-area hidden">
                     <h3>提示手帳</h3>
