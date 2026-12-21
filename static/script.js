@@ -32,6 +32,7 @@ let restoredGame = null;
 let currentRoundKey = null;
 let notebookStrokes = [];
 let activeStroke = null;
+let activeNotebookPointerId = null;
 let notebookKey = null;
 let selectedNotebookTool = "pen";
 let selectedPenColor = "#252632";
@@ -551,6 +552,7 @@ function loadNotebook(game) {
     });
     notebookRedoStack = [];
     activeStroke = null;
+    activeNotebookPointerId = null;
     activeInteraction = null;
     rulerInteraction = null;
     ruler = null;
@@ -578,6 +580,7 @@ function clearNotesForGame(gameId) {
     notebookRedoStack = [];
     notebookKey = null;
     activeStroke = null;
+    activeNotebookPointerId = null;
     activeInteraction = null;
     rulerInteraction = null;
     ruler = null;
@@ -706,6 +709,7 @@ function startRulerInteraction(event, point) {
 
     event.preventDefault();
     notebookCanvas.setPointerCapture(event.pointerId);
+    activeNotebookPointerId = event.pointerId;
     if (onRotateHandle) {
         rulerInteraction = "rotate";
     } else {
@@ -752,7 +756,11 @@ function notebookPoint(event) {
 }
 
 function startNotebookStroke(event) {
-    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    if (
+        activeNotebookPointerId !== null ||
+        !event.isPrimary ||
+        (event.pointerType === "mouse" && event.button !== 0)
+    ) return;
     const point = notebookPoint(event);
 
     if (selectedNotebookTool === "ruler") {
@@ -762,6 +770,7 @@ function startNotebookStroke(event) {
 
     event.preventDefault();
     notebookCanvas.setPointerCapture(event.pointerId);
+    activeNotebookPointerId = event.pointerId;
     if (selectedNotebookTool === "table") {
         const rows = Number(document.getElementById("tableRows").value);
         const columns = Number(document.getElementById("tableColumns").value);
@@ -818,6 +827,7 @@ function startNotebookStroke(event) {
 }
 
 function continueNotebookStroke(event) {
+    if (event.pointerId !== activeNotebookPointerId) return;
     if (rulerInteraction) {
         event.preventDefault();
         updateRulerInteraction(event);
@@ -843,6 +853,8 @@ function continueNotebookStroke(event) {
 }
 
 function finishNotebookStroke(event) {
+    if (event.pointerId !== activeNotebookPointerId) return;
+    activeNotebookPointerId = null;
     if (rulerInteraction) {
         event.preventDefault();
         rulerInteraction = null;
