@@ -818,6 +818,26 @@ class MultiLevelGameTests(unittest.TestCase):
         )[0]
         self.assertIn('roundContent.classList.add("hidden")', start_game_source)
 
+    def test_browser_history_tracks_major_screens_without_replaying_game_requests(self):
+        script = (Path(__file__).parent / "static" / "script.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('"pushState"', script)
+        self.assertIn("window.history.replaceState(", script)
+        self.assertIn(
+            'window.addEventListener("popstate", handleNavigationPopState)',
+            script
+        )
+        for screen in ("home", "settings", "game", "summary", "statistics", "feedback"):
+            self.assertIn(f'"{screen}"', script)
+
+        pop_handler = script.split(
+            "function handleNavigationPopState(event) {", 1
+        )[1].split("\nfunction initializeNavigation()", 1)[0]
+        self.assertNotIn("requestJson(", pop_handler)
+        self.assertNotIn("postJson(", pop_handler)
+        self.assertIn("showNavigationScreen(entry.screen", pop_handler)
+
     def test_feedback_is_persisted_with_taipei_time_and_duplicate_safe(self):
         payload = {
             "category": "修改建議",

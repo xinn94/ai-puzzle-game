@@ -45,11 +45,16 @@ let activeInteraction = null;
 let selectedGameMode = "general";
 let competitionTimerHandle = null;
 let competitionSyncInFlight = false;
-let feedbackReturnSection = homeSection;
 let feedbackReturnScrollY = 0;
 let feedbackSubmissionId = null;
+let currentNavigationScreen = "home";
+let renderedSummaryGameId = null;
 
 const HISTORY_STORAGE_KEY = "puzzle-game-history-v1";
+const NAVIGATION_STATE_KEY = "puzzleGameNavigation";
+const NAVIGATION_SCREENS = new Set([
+    "home", "settings", "game", "summary", "statistics", "feedback"
+]);
 
 function modeLabel(mode) {
     return {
@@ -95,6 +100,154 @@ function hideContentSections() {
     ].forEach(function (section) {
         section.classList.add("hidden");
     });
+}
+
+function readNavigationEntry(state) {
+    const source = state === undefined ? window.history.state : state;
+    const entry = source && source[NAVIGATION_STATE_KEY];
+    return entry && NAVIGATION_SCREENS.has(entry.screen) ? entry : null;
+}
+
+function screenFromLocationHash() {
+    const screen = window.location.hash.slice(1);
+    return NAVIGATION_SCREENS.has(screen) ? screen : null;
+}
+
+function writeNavigationEntry(screen, options) {
+    const settings = options || {};
+    const previous = readNavigationEntry();
+    const replace = Boolean(settings.replace) || Boolean(
+        previous && previous.screen === screen
+    );
+
+    if (!replace && previous) {
+        const updatedPrevious = {...previous, scrollY: window.scrollY};
+        window.history.replaceState(
+            {...window.history.state, [NAVIGATION_STATE_KEY]: updatedPrevious},
+            "",
+            window.location.href
+        );
+    }
+
+    const baseDepth = previous ? Number(previous.depth) || 0 : 0;
+    const entry = {
+        screen,
+        mode: settings.mode || selectedGameMode,
+        depth: replace ? baseDepth : baseDepth + 1,
+        scrollY: 0,
+        returnScreen: settings.returnScreen || previous?.screen || "home",
+        returnScrollY: settings.returnScrollY === undefined
+            ? Number(previous?.scrollY) || 0
+            : settings.returnScrollY
+    };
+    const state = {
+        ...(window.history.state || {}),
+        [NAVIGATION_STATE_KEY]: entry
+    };
+    const method = replace ? "replaceState" : "pushState";
+    window.history[method](
+        state,
+        "",
+        `${window.location.pathname}${window.location.search}#${screen}`
+    );
+    currentNavigationScreen = screen;
+    return entry;
+}
+
+function showNavigationScreen(screen, options) {
+    const settings = options || {};
+    const target = NAVIGATION_SCREENS.has(screen) ? screen : "home";
+    currentNavigationScreen = target;
+    closeSideNav();
+    hideContentSections();
+
+    if (target === "home") {
+        homeSection.classList.remove("hidden");
+    } else if (target === "settings") {
+        settingsSection.classList.remove("hidden");
+        updateSettingsForMode(settings.mode || selectedGameMode);
+    } else if (target === "game") {
+        if (currentGame && currentGame.phase === "finished") {
+            writeNavigationEntry("summary", {replace: true, mode: currentGame.mode});
+            showNavigationScreen("summary");
+            return;
+        }
+        if (currentGame) {
+            const gameKey = `${currentGame.game_id}|${currentGame.level}|`
+                + `${currentGame.puzzle.title}|${currentGame.puzzle.question || ""}`;
+            if (currentRoundKey !== gameKey) {
+                renderGame(currentGame);
+            } else {
+                gameSection.classList.remove("hidden");
+            }
+        }
+    } else if (target === "summary") {
+        if (currentGame && currentGame.phase === "finished") {
+            if (renderedSummaryGameId !== currentGame.game_id) {
+                renderSummary(currentGame.summary);
+            } else {
+                summarySection.classList.remove("hidden");
+            }
+        }
+    } else if (target === "statistics") {
+        statisticsSection.classList.remove("hidden");
+        if (settings.refresh) {
+            renderStatistics();
+            loadLeaderboard();
+        }
+    } else if (target === "feedback") {
+        feedbackSection.classList.remove("hidden");
+        const entry = readNavigationEntry();
+        if (entry) feedbackReturnScrollY = Number(entry.returnScrollY) || 0;
+        if (!feedbackSubmissionId) feedbackSubmissionId = createFeedbackSubmissionId();
+    }
+
+    showMessage("");
+}
+
+function navigateToScreen(screen, options) {
+    const entry = writeNavigationEntry(screen, options);
+    showNavigationScreen(screen, {
+        ...(options || {}),
+        returnScreen: entry.returnScreen
+    });
+}
+
+function handleNavigationPopState(event) {
+    let entry = readNavigationEntry(event.state);
+    if (!entry) {
+        const screen = screenFromLocationHash() || "home";
+        entry = writeNavigationEntry(screen, {replace: true});
+    }
+    selectedGameMode = entry.mode || selectedGameMode;
+    showNavigationScreen(entry.screen, {mode: entry.mode});
+    window.requestAnimationFrame(function () {
+        window.scrollTo({top: Number(entry.scrollY) || 0, behavior: "auto"});
+    });
+}
+
+function initializeNavigation() {
+    const existing = readNavigationEntry();
+    const screen = existing?.screen || screenFromLocationHash() || "home";
+    const mode = existing?.mode || selectedGameMode;
+    if (!existing) {
+        writeNavigationEntry(screen, {replace: true, mode});
+    } else {
+        currentNavigationScreen = screen;
+        selectedGameMode = mode;
+    }
+    window.addEventListener("popstate", handleNavigationPopState);
+
+    if (screen === "game" || screen === "summary") {
+        hideContentSections();
+        showMessage("正在恢復遊戲畫面…");
+    } else {
+        showNavigationScreen(screen, {mode});
+        if (screen === "statistics") {
+            renderStatistics();
+            loadLeaderboard();
+        }
+    }
 }
 
 function updateSettingsForMode(mode) {
@@ -158,27 +311,15 @@ function updateGeneralScorePreview() {
 }
 
 function openSettingsForMode(mode) {
-    closeSideNav();
-    hideContentSections();
-    settingsSection.classList.remove("hidden");
-    updateSettingsForMode(mode);
-    showMessage("");
+    navigateToScreen("settings", {mode});
 }
 
 function openStatistics() {
-    closeSideNav();
-    hideContentSections();
-    statisticsSection.classList.remove("hidden");
-    showMessage("");
-    renderStatistics();
-    loadLeaderboard();
+    navigateToScreen("statistics", {refresh: true});
 }
 
 function showHome() {
-    closeSideNav();
-    hideContentSections();
-    homeSection.classList.remove("hidden");
-    showMessage("");
+    navigateToScreen("home");
 }
 
 function createFeedbackSubmissionId() {
@@ -199,15 +340,6 @@ function openFeedback() {
     closeSideNav();
     if (!feedbackSection.classList.contains("hidden")) return;
 
-    feedbackReturnSection = [
-        homeSection,
-        settingsSection,
-        gameSection,
-        summarySection,
-        statisticsSection
-    ].find(function (section) {
-        return !section.classList.contains("hidden");
-    }) || homeSection;
     feedbackReturnScrollY = window.scrollY;
 
     hideContentSections();
@@ -219,15 +351,23 @@ function openFeedback() {
     feedbackStatus.textContent = "";
     feedbackStatus.classList.remove("error");
     feedbackSubmissionId = createFeedbackSubmissionId();
-    feedbackSection.classList.remove("hidden");
+    navigateToScreen("feedback", {
+        returnScreen: currentNavigationScreen,
+        returnScrollY: feedbackReturnScrollY
+    });
     window.scrollTo({top: 0, behavior: "auto"});
 }
 
 function closeFeedback() {
     if (feedbackSection.classList.contains("hidden")) return;
-    feedbackSection.classList.add("hidden");
-    feedbackReturnSection.classList.remove("hidden");
-    showMessage("");
+    const entry = readNavigationEntry();
+    if (entry && entry.screen === "feedback" && entry.depth > 0) {
+        window.history.back();
+        return;
+    }
+    const returnScreen = entry?.returnScreen || "home";
+    writeNavigationEntry(returnScreen, {replace: true});
+    showNavigationScreen(returnScreen);
     window.scrollTo({top: feedbackReturnScrollY, behavior: "auto"});
 }
 
@@ -965,6 +1105,7 @@ function renderResult(result) {
 function renderGame(game) {
     const previousKey = currentRoundKey;
     currentGame = game;
+    selectedGameMode = game.mode;
     currentRoundKey = `${game.game_id}|${game.level}|${game.puzzle.title}|${game.puzzle.question || ""}`;
     hideContentSections();
     gameSection.classList.remove("hidden");
@@ -1051,6 +1192,7 @@ function renderGame(game) {
 }
 
 function renderSummary(summary) {
+    renderedSummaryGameId = summary.game_id;
     const latestResultArea = document.getElementById("finalAnswerArea");
     latestResultArea.replaceChildren();
     if (summary.latest_result) {
@@ -1148,11 +1290,22 @@ function renderSummary(summary) {
 
 function applyGame(game) {
     restoredGame = game;
+    currentGame = game;
+    selectedGameMode = game.mode;
     updateContinueGameButton();
     if (game.phase === "finished") {
+        if (currentNavigationScreen !== "summary") {
+            writeNavigationEntry("summary", {
+                replace: currentNavigationScreen === "game",
+                mode: game.mode
+            });
+        }
         currentGame = game;
         renderSummary(game.summary);
     } else {
+        if (currentNavigationScreen !== "game") {
+            writeNavigationEntry("game", {mode: game.mode});
+        }
         renderGame(game);
     }
 }
@@ -1407,13 +1560,15 @@ async function restartGame() {
         document.getElementById("generationMode").value = "混合";
         document.getElementById("roundCount").value = "10";
         document.getElementById("extraRequirements").value = "";
-        hideContentSections();
-        settingsSection.classList.remove("hidden");
         document.getElementById("answerInput").value = "";
         document.getElementById("hintList").replaceChildren();
         document.getElementById("resultArea").replaceChildren();
         document.getElementById("roundScoresList").replaceChildren();
-        updateSettingsForMode(selectedGameMode);
+        writeNavigationEntry("settings", {
+            replace: true,
+            mode: selectedGameMode
+        });
+        showNavigationScreen("settings", {mode: selectedGameMode});
     } catch (error) {
         showMessage(error.message);
     } finally {
@@ -1762,9 +1917,40 @@ async function restoreGame() {
         const data = await requestJson("/game_state");
         if (data.game) {
             restoredGame = data.game;
+            currentGame = data.game;
             updateContinueGameButton();
+            if (currentNavigationScreen === "game" || currentNavigationScreen === "summary") {
+                const actualScreen = data.game.phase === "finished" ? "summary" : "game";
+                if (actualScreen !== currentNavigationScreen) {
+                    writeNavigationEntry(actualScreen, {
+                        replace: true,
+                        mode: data.game.mode
+                    });
+                }
+                if (actualScreen === "summary") {
+                    if (renderedSummaryGameId !== data.game.game_id) {
+                        renderSummary(data.game.summary);
+                    } else {
+                        showNavigationScreen("summary");
+                    }
+                } else if (currentRoundKey !== (
+                    `${data.game.game_id}|${data.game.level}|`
+                    + `${data.game.puzzle.title}|${data.game.puzzle.question || ""}`
+                )) {
+                    renderGame(data.game);
+                } else {
+                    showNavigationScreen("game");
+                }
+            }
+        } else if (currentNavigationScreen === "game" || currentNavigationScreen === "summary") {
+            writeNavigationEntry("home", {replace: true});
+            showNavigationScreen("home");
         }
     } catch (error) {
+        if (currentNavigationScreen === "game" || currentNavigationScreen === "summary") {
+            writeNavigationEntry("home", {replace: true});
+            showNavigationScreen("home");
+        }
         showMessage(error.message);
     }
 }
@@ -1866,4 +2052,5 @@ document.getElementById("answerInput").addEventListener("keydown", function (eve
     if (event.key === "Enter") checkAnswer();
 });
 
+initializeNavigation();
 restoreGame();
