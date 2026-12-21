@@ -82,6 +82,15 @@ REPORT_CATEGORIES = {
     "解題解析有誤",
     "其他問題"
 }
+QUESTION_ERROR_REPORT_CATEGORIES = {
+    "題目沒有正確答案",
+    "題目有多個可能答案，且題目所問的答案不唯一",
+    "題目條件互相矛盾",
+    "題目文字或條件有錯字",
+    "正確答案錯誤"
+}
+PUZZLE_FINGERPRINT_VERSION = 1
+PUZZLE_REGISTRY_LOCK_KEY = 1347762764
 FEEDBACK_CATEGORIES = {"題目問題", "修改建議", "鼓勵與肯定", "其他"}
 FEEDBACK_ID_PATTERN = re.compile(r"^[0-9a-f]{32}$")
 _PORTAL_SCHEMA_LOCK = threading.Lock()
@@ -181,6 +190,21 @@ def _transaction():
                 details TEXT NOT NULL,
                 created_at TEXT NOT NULL,
                 UNIQUE(game_id, level)
+            )
+        """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS disabled_puzzles (
+                fingerprint TEXT PRIMARY KEY,
+                fingerprint_version INTEGER NOT NULL,
+                puzzle_type TEXT NOT NULL,
+                puzzle_title TEXT NOT NULL,
+                puzzle_question TEXT NOT NULL,
+                puzzle_answer TEXT NOT NULL,
+                source_game_id TEXT NOT NULL,
+                source_level INTEGER NOT NULL,
+                report_category TEXT NOT NULL,
+                report_details TEXT NOT NULL,
+                disabled_at TEXT NOT NULL
             )
         """)
         connection.execute("BEGIN IMMEDIATE")
@@ -386,6 +410,82 @@ def _question_key(question):
     return re.sub(r"\s+", "", question).casefold()
 
 
+def _canonical_puzzle_text(value):
+    normalized = unicodedata.normalize("NFKC", value)
+    normalized = normalized.replace("\r\n", "\n").replace("\r", "\n")
+    return " ".join(normalized.split()).casefold()
+
+
+def _puzzle_fingerprint(puzzle):
+    canonical_content = json.dumps(
+        [
+            _canonical_puzzle_text(puzzle["introduction"]),
+            _canonical_puzzle_text(puzzle["question"]),
+            _canonical_puzzle_text(puzzle["answer"])
+        ],
+        ensure_ascii=False,
+        separators=(",", ":")
+    )
+    fingerprint_input = (
+        f"puzzle-v{PUZZLE_FINGERPRINT_VERSION}\0{canonical_content}"
+    )
+    return hashlib.sha256(fingerprint_input.encode("utf-8")).hexdigest()
+
+
+def _lock_puzzle_registry(connection):
+    if not isinstance(connection, sqlite3.Connection):
+        connection.execute(
+            "SELECT pg_advisory_xact_lock(%s)",
+            (PUZZLE_REGISTRY_LOCK_KEY,)
+        )
+
+
+def _lock_session_then_puzzle_registry(connection, session_id):
+    """Lock an existing session row before the global puzzle registry lock.
+
+    A new session has no row to lock; it still takes the registry lock before
+    its first insert. All paths that lock both resources use this order.
+    """
+    state = _load_state(connection, session_id)
+    _lock_puzzle_registry(connection)
+    return state
+
+
+def _database_utc_timestamp(connection, value=None):
+    timestamp = value or datetime.now(timezone.utc)
+    if timestamp.tzinfo is None:
+        raise ValueError("disabled_at must be timezone-aware")
+    timestamp = timestamp.astimezone(timezone.utc)
+    if isinstance(connection, sqlite3.Connection):
+        return timestamp.isoformat()
+    return timestamp
+
+
+def _puzzle_is_disabled(connection, puzzle):
+    return _game_execute(
+        connection,
+        "SELECT 1 FROM disabled_puzzles WHERE fingerprint = ?",
+        (_puzzle_fingerprint(puzzle),)
+    ).fetchone() is not None
+
+
+def _disabled_puzzle_conflict():
+    return jsonify({
+        "success": False,
+        "puzzle_disabled": True,
+        "message": "目前題目已停用，正在取得替代題目。"
+    }), 409
+
+
+def _active_puzzle_is_disabled(connection, state):
+    return (
+        state is not None
+        and not state["solved"]
+        and not state["finished"]
+        and _puzzle_is_disabled(connection, state["puzzle"])
+    )
+
+
 def _generate_for_settings(settings, excluded_questions=()):
     excluded = {_question_key(question) for question in excluded_questions}
     for _ in range(3):
@@ -395,9 +495,15 @@ def _generate_for_settings(settings, excluded_questions=()):
             generation_mode=settings["generation_mode"],
             extra_requirements=settings["extra_requirements"]
         )
-        if _question_key(puzzle["question"]) not in excluded:
-            return puzzle
-    raise ValueError("AI 連續生成相同題目，請重試此關。")
+        if _question_key(puzzle["question"]) in excluded:
+            continue
+        with _transaction() as connection:
+            if _puzzle_is_disabled(connection, puzzle):
+                continue
+        return puzzle
+    raise ValueError(
+        "AI generated duplicate or disabled puzzles three times; retry later."
+    )
 
 
 def _letter_number_mapping(puzzle_type, puzzle):
@@ -740,6 +846,88 @@ def _generation_error(action, error):
     }), 503
 
 
+def _replace_disabled_active_puzzle(session_id):
+    with _transaction() as connection:
+        state = _lock_session_then_puzzle_registry(connection, session_id)
+        if (
+            state is None
+            or state["solved"]
+            or state["finished"]
+            or _competition_expired(state)
+            or not _puzzle_is_disabled(connection, state["puzzle"])
+        ):
+            return None
+        expected_version = state["version"]
+        settings = dict(state["settings"])
+        excluded_questions = list(state["played_questions"])
+
+    replacement = _generate_for_settings(settings, excluded_questions)
+
+    with _transaction() as connection:
+        current = _lock_session_then_puzzle_registry(connection, session_id)
+        if current is None:
+            return None
+        if current["version"] != expected_version:
+            return current
+        if (
+            current["solved"]
+            or current["finished"]
+            or _competition_expired(current)
+            or not _puzzle_is_disabled(connection, current["puzzle"])
+        ):
+            return None
+        if _puzzle_is_disabled(connection, replacement):
+            raise ValueError("Replacement puzzle was disabled before assignment.")
+
+        current["puzzle"] = replacement
+        current["played_questions"].append(replacement["question"])
+        current["hints_used"] = 0
+        current["current_attempts"] = 0
+        current["warning_acknowledged"] = not bool(
+            replacement.get("content_warning")
+        )
+        current["version"] += 1
+        _save_state(connection, session_id, current)
+        return current
+
+
+_DISABLED_PUZZLE_GUARD_ENDPOINTS = {
+    "game_state",
+    "continue_puzzle",
+    "skip_puzzle",
+    "answer",
+    "hint",
+    "next_level",
+    "skip_level",
+    "report_problem"
+}
+
+
+@app.before_request
+def guard_disabled_active_puzzle():
+    if request.endpoint not in _DISABLED_PUZZLE_GUARD_ENDPOINTS:
+        return None
+    session_id = session.get("game_session_id")
+    if not isinstance(session_id, str):
+        return None
+    try:
+        refreshed = _replace_disabled_active_puzzle(session_id)
+    except Exception:
+        app.logger.exception("Could not replace a disabled active puzzle")
+        return jsonify({
+            "success": False,
+            "puzzle_disabled": True,
+            "message": "目前題目已停用，暫時無法產生替代題目。請稍後重新整理。"
+        }), 503
+    if refreshed is not None:
+        return jsonify({
+            "success": True,
+            "puzzle_replaced": True,
+            "game": _public_game(refreshed)
+        })
+    return None
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -987,6 +1175,12 @@ def start_game():
         session_id = uuid.uuid4().hex
 
     with _transaction() as connection:
+        _lock_session_then_puzzle_registry(connection, session_id)
+        if _puzzle_is_disabled(connection, puzzle):
+            return _generation_error(
+                "開始遊戲",
+                ValueError("題目在派發前已停用，請重新開始。")
+            )
         _save_state(connection, session_id, state)
     session["game_session_id"] = session_id
 
@@ -1003,6 +1197,9 @@ def continue_puzzle():
             _finish_competition(state)
             _save_state(connection, session_id, state)
             return jsonify({"success": True, "game": _public_game(state)})
+        _lock_puzzle_registry(connection)
+        if _active_puzzle_is_disabled(connection, state):
+            return _disabled_puzzle_conflict()
         if state["solved"] or state["finished"]:
             return jsonify({"success": True, "game": _public_game(state)})
         if state["warning_acknowledged"]:
@@ -1073,6 +1270,14 @@ def skip_puzzle():
                 "game": _public_game(current) if current else None
             }), 409
 
+        _lock_puzzle_registry(connection)
+        if _active_puzzle_is_disabled(connection, current):
+            return _disabled_puzzle_conflict()
+        if _puzzle_is_disabled(connection, replacement):
+            return _generation_error(
+                "跳過警告題目",
+                ValueError("替代題目在派發前已停用，請重新嘗試。")
+            )
         current["puzzle"] = replacement
         current["played_questions"].append(replacement["question"])
         if current["mode"] == "infinite":
@@ -1108,6 +1313,9 @@ def answer():
                 "message": "競賽時間已結束，已停止接受作答。",
                 "game": _public_game(state)
             })
+        _lock_puzzle_registry(connection)
+        if _active_puzzle_is_disabled(connection, state):
+            return _disabled_puzzle_conflict()
         if state["finished"]:
             return jsonify({
                 "success": True,
@@ -1182,6 +1390,9 @@ def hint():
                 "message": "競賽時間已結束，已停止接受提示與作答。",
                 "game": _public_game(state)
             }), 409
+        _lock_puzzle_registry(connection)
+        if _active_puzzle_is_disabled(connection, state):
+            return _disabled_puzzle_conflict()
         if state["mode"] == "competition":
             return jsonify({
                 "success": False,
@@ -1302,6 +1513,12 @@ def next_level():
                 "game": _public_game(current) if current else None
             }), 409
 
+        _lock_puzzle_registry(connection)
+        if _puzzle_is_disabled(connection, puzzle):
+            return _generation_error(
+                "下一題",
+                ValueError("題目在派發前已停用，請重新嘗試。")
+            )
         current["current_level"] += 1
         current["settings"] = next_settings
         current["puzzle"] = puzzle
@@ -1363,6 +1580,9 @@ def skip_level():
             _finish_competition(current)
             _save_state(connection, session_id, current)
             return _expired_game_response(current)
+        _lock_puzzle_registry(connection)
+        if _active_puzzle_is_disabled(connection, current):
+            return _disabled_puzzle_conflict()
         if (
             current is None
             or current["game_id"] != state["game_id"]
@@ -1414,9 +1634,11 @@ def report_problem():
         return jsonify({"success": False, "message": "目前沒有進行中的遊戲。"}), 400
 
     with _transaction() as connection:
-        state = _load_state(connection, session_id)
+        state = _lock_session_then_puzzle_registry(connection, session_id)
         if state is None:
             return jsonify({"success": False, "message": "目前沒有進行中的遊戲。"}), 400
+        if _active_puzzle_is_disabled(connection, state):
+            return _disabled_puzzle_conflict()
         if not state["warning_acknowledged"]:
             return jsonify({"success": False, "message": "請先閱讀題目內容提醒。"}), 409
         if state["current_level"] in state["reported_levels"]:
@@ -1450,9 +1672,53 @@ def report_problem():
                 datetime.now(timezone.utc).isoformat()
             )
         )
+        if category in QUESTION_ERROR_REPORT_CATEGORIES:
+            _game_execute(
+                connection,
+                """
+                INSERT INTO disabled_puzzles (
+                    fingerprint, fingerprint_version, puzzle_type,
+                    puzzle_title, puzzle_question, puzzle_answer,
+                    source_game_id, source_level, report_category,
+                    report_details, disabled_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (fingerprint) DO NOTHING
+                """,
+                (
+                    _puzzle_fingerprint(puzzle),
+                    PUZZLE_FINGERPRINT_VERSION,
+                    state["settings"]["puzzle_type"],
+                    _redact_report_text(puzzle["title"]),
+                    _redact_report_text(puzzle["question"]),
+                    _redact_report_text(puzzle["answer"]),
+                    state["game_id"],
+                    state["current_level"],
+                    category,
+                    _redact_report_text(details.strip()),
+                    _database_utc_timestamp(connection)
+                )
+            )
         state["reported_levels"].append(state["current_level"])
         state["version"] += 1
         _save_state(connection, session_id, state)
+
+    if category in QUESTION_ERROR_REPORT_CATEGORIES:
+        try:
+            refreshed = _replace_disabled_active_puzzle(session_id)
+        except Exception:
+            app.logger.exception("The report was saved but its puzzle could not be replaced")
+            return jsonify({
+                "success": True,
+                "puzzle_disabled": True,
+                "message": "回報已儲存；本題已停用，替代題目暫時無法生成，請稍後重新整理。"
+            })
+        if refreshed is not None:
+            return jsonify({
+                "success": True,
+                "puzzle_replaced": True,
+                "message": "回報已儲存，停用題目已在同一關替換。",
+                "game": _public_game(refreshed)
+            })
 
     return jsonify({
         "success": True,

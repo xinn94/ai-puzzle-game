@@ -3,6 +3,7 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -97,6 +98,38 @@ class MultiLevelGameTests(unittest.TestCase):
 
         self.generated_count += 1
         return self.puzzle(f"Generated puzzle {self.generated_count}")
+
+    def persist_disabled_puzzle(self, puzzle):
+        fingerprint = app_module._puzzle_fingerprint(puzzle)
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            connection.execute(
+                """INSERT INTO disabled_puzzles (
+                    fingerprint, fingerprint_version, puzzle_type, puzzle_title,
+                    puzzle_question, puzzle_answer, source_game_id, source_level,
+                    report_category, report_details, disabled_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    fingerprint,
+                    app_module.PUZZLE_FINGERPRINT_VERSION,
+                    "type",
+                    puzzle["title"],
+                    puzzle["question"],
+                    puzzle["answer"],
+                    "source",
+                    1,
+                    next(iter(app_module.QUESTION_ERROR_REPORT_CATEGORIES)),
+                    "test",
+                    "2026-01-01T00:00:00+00:00"
+                )
+            )
+        return fingerprint
+
+    def saved_game_state(self):
+        with closing(sqlite3.connect(self.database_path)) as connection:
+            row = connection.execute(
+                "SELECT state_json FROM game_sessions ORDER BY rowid DESC LIMIT 1"
+            ).fetchone()
+        return json.loads(row[0]) if row else None
 
     def start_game(self, total_levels=3, mode="general", difficulty="中等"):
         return self.client.post("/start_game", json={
@@ -360,12 +393,12 @@ class MultiLevelGameTests(unittest.TestCase):
         game = self.start_game().json["game"]
         report_payload = {
             "category": "題目條件互相矛盾",
-            "details": "請檢查這個線索 gsk_ABCDEFGHIJKLMNOPQRSTUVWXYZ123456"
+            "details": "請檢查這個線索 gsk_TEST_ONLY_FAKE_REDACTION_TOKEN_123456"
         }
 
         response = self.client.post("/report_problem", json=report_payload)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["message"], "感謝你的回報！")
+        self.assertTrue(response.json.get("puzzle_replaced"))
         self.assertTrue(response.json["game"]["report_submitted"])
 
         duplicate = self.client.post("/report_problem", json=report_payload)
@@ -383,6 +416,11 @@ class MultiLevelGameTests(unittest.TestCase):
         finally:
             connection.close()
         self.assertEqual(len(reports), 1)
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            disabled_count = connection.execute(
+                "SELECT COUNT(*) FROM disabled_puzzles"
+            ).fetchone()[0]
+        self.assertEqual(disabled_count, 1)
         report = reports[0]
         self.assertEqual(report[0], game["game_id"])
         self.assertEqual(report[1], 1)
@@ -420,6 +458,365 @@ class MultiLevelGameTests(unittest.TestCase):
         state = self.client.get("/game_state").json["game"]
         self.assertEqual(report_count, 0)
         self.assertFalse(state["report_submitted"])
+
+    def test_question_error_categories_disable_but_other_categories_do_not(self):
+        disabling = sorted(app_module.QUESTION_ERROR_REPORT_CATEGORIES)
+        non_disabling = app_module.REPORT_CATEGORIES - app_module.QUESTION_ERROR_REPORT_CATEGORIES
+
+        for index, category in enumerate(disabling + sorted(non_disabling)):
+            with self.subTest(category=category):
+                candidate = self.puzzle(f"Report category {index}")
+                self.generation_queue = [candidate]
+                started = self.start_game()
+                self.assertEqual(started.status_code, 200)
+                fingerprint = app_module._puzzle_fingerprint(candidate)
+                response = self.client.post("/report_problem", json={
+                    "category": category,
+                    "details": "test"
+                })
+                self.assertEqual(response.status_code, 200)
+
+                with closing(sqlite3.connect(self.database_path)) as connection, connection:
+                    found = connection.execute(
+                        "SELECT report_category FROM disabled_puzzles WHERE fingerprint = ?",
+                        (fingerprint,)
+                    ).fetchone()
+                if category in app_module.QUESTION_ERROR_REPORT_CATEGORIES:
+                    self.assertEqual(found, (category,))
+                else:
+                    self.assertIsNone(found)
+
+    def test_puzzle_fingerprint_normalizes_case_unicode_and_whitespace(self):
+        first = {
+            "introduction": "Lead-in\r\nText",
+            "question": "Which Ａ, 2?",
+            "answer": "ＦＯＯ!"
+        }
+        equivalent = {
+            "introduction": "lead-in text",
+            "question": "which a, 2?",
+            "answer": "foo!"
+        }
+        changed_punctuation = {**equivalent, "answer": "foo"}
+
+        self.assertEqual(
+            app_module._puzzle_fingerprint(first),
+            app_module._puzzle_fingerprint(equivalent)
+        )
+        self.assertNotEqual(
+            app_module._puzzle_fingerprint(first),
+            app_module._puzzle_fingerprint(changed_punctuation)
+        )
+
+    def test_duplicate_reports_for_same_puzzle_keep_one_disable_record(self):
+        shared_puzzle = self.puzzle("Shared reported puzzle")
+        self.generation_queue = [shared_puzzle, shared_puzzle]
+        first_client = self.client
+        second_client = app_module.app.test_client()
+        self.assertEqual(self.start_game().status_code, 200)
+        with patch.object(self, "client", second_client):
+            self.assertEqual(self.start_game().status_code, 200)
+
+        category = next(iter(app_module.QUESTION_ERROR_REPORT_CATEGORIES))
+        first_response = first_client.post("/report_problem", json={
+            "category": category,
+            "details": "duplicate fingerprint"
+        })
+        self.assertEqual(first_response.status_code, 200)
+        second_response = second_client.post("/report_problem", json={
+            "category": category,
+            "details": "duplicate fingerprint"
+        })
+        self.assertEqual(second_response.status_code, 200)
+        self.assertTrue(second_response.json.get("puzzle_replaced"))
+
+        fingerprint = app_module._puzzle_fingerprint(shared_puzzle)
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            disabled_count = connection.execute(
+                "SELECT COUNT(*) FROM disabled_puzzles WHERE fingerprint = ?",
+                (fingerprint,)
+            ).fetchone()[0]
+            reports_count = connection.execute(
+                "SELECT COUNT(*) FROM puzzle_reports WHERE category = ?",
+                (category,)
+            ).fetchone()[0]
+        self.assertEqual(disabled_count, 1)
+        self.assertEqual(reports_count, 1)
+
+    def test_disabled_puzzle_is_shared_across_modes_and_can_be_reenabled(self):
+        disabled = self.puzzle("Shared disabled puzzle")
+        allowed = self.puzzle("Allowed replacement")
+        fingerprint = app_module._puzzle_fingerprint(disabled)
+        with app_module._transaction():
+            pass
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            connection.execute(
+                """INSERT INTO disabled_puzzles (
+                    fingerprint, fingerprint_version, puzzle_type, puzzle_title,
+                    puzzle_question, puzzle_answer, source_game_id, source_level,
+                    report_category, report_details, disabled_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (fingerprint, app_module.PUZZLE_FINGERPRINT_VERSION, "type",
+                 disabled["title"], disabled["question"], disabled["answer"],
+                 "source", 1, next(iter(app_module.QUESTION_ERROR_REPORT_CATEGORIES)), "test", "2026-01-01T00:00:00+00:00")
+            )
+
+        for mode in ("general", "infinite", "competition"):
+            self.generation_queue = [disabled, allowed]
+            response = self.start_game(mode=mode)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json["game"]["puzzle"]["title"], allowed["title"])
+
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            connection.execute(
+                "DELETE FROM disabled_puzzles WHERE fingerprint = ?", (fingerprint,)
+            )
+        self.generation_queue = [disabled]
+        response = self.start_game(mode="competition")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["game"]["puzzle"]["title"], disabled["title"])
+
+    def test_three_disabled_candidates_fail_without_saving_a_game(self):
+        disabled = self.puzzle("Repeated disabled candidate")
+        fingerprint = app_module._puzzle_fingerprint(disabled)
+        with app_module._transaction():
+            pass
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            connection.execute(
+                """INSERT INTO disabled_puzzles (
+                    fingerprint, fingerprint_version, puzzle_type, puzzle_title,
+                    puzzle_question, puzzle_answer, source_game_id, source_level,
+                    report_category, report_details, disabled_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (fingerprint, app_module.PUZZLE_FINGERPRINT_VERSION, "type",
+                 disabled["title"], disabled["question"], disabled["answer"],
+                 "source", 1, next(iter(app_module.QUESTION_ERROR_REPORT_CATEGORIES)), "test", "2026-01-01T00:00:00+00:00")
+            )
+        self.generation_queue = [disabled, disabled, disabled]
+
+        response = self.start_game()
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(len(self.generation_calls), 3)
+        with closing(sqlite3.connect(self.database_path)) as connection, connection:
+            self.assertEqual(connection.execute(
+                "SELECT COUNT(*) FROM game_sessions"
+            ).fetchone()[0], 0)
+
+    def test_already_issued_unanswered_disabled_puzzle_is_replaced_in_place(self):
+        shared_puzzle = self.puzzle("Already issued puzzle")
+        reporter = app_module.app.test_client()
+        victim = app_module.app.test_client()
+        self.generation_queue = [shared_puzzle, shared_puzzle]
+        with patch.object(self, "client", reporter):
+            self.assertEqual(self.start_game(mode="competition").status_code, 200)
+        with patch.object(self, "client", victim):
+            started = self.start_game(mode="competition")
+        original = started.json["game"]
+
+        with patch.object(self, "client", reporter):
+            reported = reporter.post("/report_problem", json={
+                "category": "題目沒有正確答案",
+                "details": "test"
+            })
+        self.assertEqual(reported.status_code, 200)
+        self.generation_queue = [self.puzzle("Safe replacement")]
+
+        refreshed = victim.get("/game_state")
+
+        self.assertEqual(refreshed.status_code, 200)
+        self.assertTrue(refreshed.json.get("puzzle_replaced"))
+        replacement = refreshed.json["game"]
+        self.assertEqual(replacement["puzzle"]["title"], "Safe replacement")
+        self.assertEqual(replacement["level"], original["level"])
+        self.assertEqual(replacement["mode"], original["mode"])
+        self.assertEqual(replacement["total_score"], original["total_score"])
+        self.assertEqual(replacement["phase"], "question")
+        self.assertEqual(replacement["deadline"], original["deadline"])
+
+    def test_session_row_is_locked_before_registry_for_new_game_and_report(self):
+        original_load = app_module._load_state
+        original_lock = app_module._lock_puzzle_registry
+        events = []
+
+        def record_load(connection, session_id):
+            events.append("session")
+            return original_load(connection, session_id)
+
+        def record_registry_lock(connection):
+            events.append("registry")
+            return original_lock(connection)
+
+        with patch.object(app_module, "_load_state", side_effect=record_load):
+            with patch.object(
+                app_module,
+                "_lock_puzzle_registry",
+                side_effect=record_registry_lock
+            ):
+                self.assertEqual(self.start_game().status_code, 200)
+        self.assertEqual(events[:2], ["session", "registry"])
+
+        events.clear()
+        with patch.object(app_module, "_load_state", side_effect=record_load):
+            with patch.object(
+                app_module,
+                "_lock_puzzle_registry",
+                side_effect=record_registry_lock
+            ):
+                response = self.client.post("/report_problem", json={
+                    "category": next(iter(
+                        app_module.REPORT_CATEGORIES
+                        - app_module.QUESTION_ERROR_REPORT_CATEGORIES
+                    )),
+                    "details": "lock ordering test"
+                })
+        self.assertEqual(response.status_code, 200)
+        self.assertGreaterEqual(events.count("session"), 1)
+        self.assertGreaterEqual(events.count("registry"), 1)
+        self.assertLess(events.index("session"), events.index("registry"))
+
+    def test_mock_postgres_lock_sql_orders_session_before_registry_for_new_session(self):
+        connection = MagicMock()
+        connection.execute.return_value.fetchone.return_value = None
+
+        state = app_module._lock_session_then_puzzle_registry(
+            connection,
+            "new-session-without-row"
+        )
+
+        self.assertIsNone(state)
+        statements = [call.args[0] for call in connection.execute.call_args_list]
+        self.assertIn("FOR UPDATE", statements[0])
+        self.assertIn("pg_advisory_xact_lock", statements[1])
+
+    def test_disabled_answer_hint_and_skip_are_rejected_without_state_change(self):
+        for operation in ("answer", "hint", "skip_level"):
+            with self.subTest(operation=operation):
+                puzzle = self.puzzle(f"Disabled operation {operation}")
+                self.generation_queue = [puzzle]
+                started = self.start_game()
+                game = started.json["game"]
+                self.persist_disabled_puzzle(puzzle)
+                state_before = self.saved_game_state()
+
+                payloads = {
+                    "answer": {"answer": "SOLUTION"},
+                    "hint": {"hint_number": 1},
+                    "skip_level": {
+                        "game_id": game["game_id"],
+                        "level": game["level"],
+                        "version": game["version"]
+                    }
+                }
+                with patch.object(
+                    app_module,
+                    "_replace_disabled_active_puzzle",
+                    return_value=None
+                ):
+                    response = self.client.post(
+                        {
+                            "answer": "/check_answer",
+                            "hint": "/hint",
+                            "skip_level": "/skip_level"
+                        }[operation],
+                        json=payloads[operation]
+                    )
+
+                self.assertEqual(response.status_code, 409)
+                self.assertTrue(response.json["puzzle_disabled"])
+                state_after = self.saved_game_state()
+                self.assertEqual(state_after["current_level"], state_before["current_level"])
+                self.assertEqual(state_after["completed_levels"], state_before["completed_levels"])
+                self.assertEqual(state_after["hints_used"], state_before["hints_used"])
+                self.assertEqual(state_after["total_hint_uses"], state_before["total_hint_uses"])
+                self.assertEqual(state_after["current_attempts"], state_before["current_attempts"])
+
+                self.generation_queue = [self.puzzle(f"Replacement {operation}")]
+                refreshed = self.client.get("/game_state")
+                self.assertTrue(refreshed.json.get("puzzle_replaced"))
+                self.assertEqual(refreshed.json["game"]["level"], game["level"])
+
+    def test_disabled_warning_skip_is_replaced_before_skip_can_change_state(self):
+        puzzle = self.puzzle("Disabled warning skip", content_warning="warning")
+        self.generation_queue = [puzzle]
+        game = self.start_game().json["game"]
+        self.persist_disabled_puzzle(puzzle)
+        state_before = self.saved_game_state()
+
+        with patch.object(
+            app_module,
+            "_replace_disabled_active_puzzle",
+            return_value=None
+        ):
+            response = self.client.post("/skip_puzzle")
+
+        self.assertEqual(response.status_code, 409)
+        self.assertTrue(response.json["puzzle_disabled"])
+        state_after = self.saved_game_state()
+        self.assertEqual(state_after["current_level"], state_before["current_level"])
+        self.assertEqual(state_after["completed_levels"], state_before["completed_levels"])
+        self.assertEqual(state_after["puzzle"], state_before["puzzle"])
+
+        self.generation_queue = [self.puzzle("Warning replacement")]
+        refreshed = self.client.get("/game_state")
+        self.assertTrue(refreshed.json.get("puzzle_replaced"))
+        self.assertEqual(refreshed.json["game"]["level"], game["level"])
+
+    def test_failed_disabled_replacement_hides_state_and_does_not_advance_game(self):
+        puzzle = self.puzzle("Replacement failure source")
+        self.generation_queue = [puzzle]
+        self.start_game()
+        self.persist_disabled_puzzle(puzzle)
+        state_before = self.saved_game_state()
+        self.generation_queue = [puzzle, puzzle, puzzle]
+
+        response = self.client.get("/game_state")
+
+        self.assertEqual(response.status_code, 503)
+        self.assertTrue(response.json["puzzle_disabled"])
+        self.assertNotIn("game", response.json)
+        state_after = self.saved_game_state()
+        self.assertEqual(state_after["version"], state_before["version"])
+        self.assertEqual(state_after["current_level"], state_before["current_level"])
+
+    def test_utc_disabled_at_storage_is_explicit_in_sqlite_and_postgres(self):
+        local_time = app_module.datetime(
+            2026, 12, 21, 20, 0, tzinfo=app_module.timezone(app_module.timedelta(hours=8))
+        )
+        with closing(sqlite3.connect(":memory:")) as sqlite_connection:
+            sqlite_value = app_module._database_utc_timestamp(
+                sqlite_connection,
+                local_time
+            )
+        postgres_value = app_module._database_utc_timestamp(
+            MagicMock(),
+            local_time
+        )
+
+        self.assertEqual(sqlite_value, "2026-12-21T12:00:00+00:00")
+        self.assertIsInstance(postgres_value, app_module.datetime)
+        self.assertEqual(postgres_value.tzinfo, app_module.timezone.utc)
+
+    def test_failed_restart_hides_old_prompt_but_keeps_server_session(self):
+        original_puzzle = self.puzzle("Existing game before failed restart")
+        self.generation_queue = [original_puzzle]
+        original_game = self.start_game().json["game"]
+        disabled_candidate = self.puzzle("Disabled restart candidate")
+        self.persist_disabled_puzzle(disabled_candidate)
+        self.generation_queue = [disabled_candidate] * 3
+
+        failed_restart = self.start_game()
+
+        self.assertEqual(failed_restart.status_code, 503)
+        state_after = self.saved_game_state()
+        self.assertEqual(state_after["game_id"], original_game["game_id"])
+        script = (Path(__file__).parent / "static" / "script.js").read_text(
+            encoding="utf-8"
+        )
+        start_game_source = script.split("async function startGame()", 1)[1].split(
+            "async function continuePuzzle()", 1
+        )[0]
+        self.assertIn('roundContent.classList.add("hidden")', start_game_source)
 
     def test_feedback_is_persisted_with_taipei_time_and_duplicate_safe(self):
         payload = {
@@ -581,7 +978,7 @@ class MultiLevelGameTests(unittest.TestCase):
             call.args[0] for call in connection.execute.call_args_list
         ]
         self.assertEqual(
-            statements[:2],
+            statements[:len(app_module.GAME_DATA_POSTGRES_DDL)],
             list(app_module.GAME_DATA_POSTGRES_DDL.values())
         )
         self.assertTrue(any("FOR UPDATE" in statement for statement in statements))

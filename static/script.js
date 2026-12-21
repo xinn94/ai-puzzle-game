@@ -269,8 +269,38 @@ async function requestJson(url, options) {
         throw new Error("伺服器回應格式錯誤，請稍後重試。");
     }
 
-    if (!response.ok || !data.success) {
+    if (data.puzzle_disabled) {
+        const roundContent = document.getElementById("roundContent");
+        if (roundContent) roundContent.classList.add("hidden");
+        if (data.success) {
+            const reportThanks = document.getElementById("reportThanks");
+            if (reportThanks) reportThanks.classList.remove("hidden");
+            if (submitReportBtn) submitReportBtn.disabled = true;
+        }
+        if (response.status === 409 && url !== "/game_state") {
+            try {
+                const recovery = await requestJson("/game_state");
+                if (recovery.game) {
+                    applyGame(recovery.game);
+                    showMessage("題目已停用，已在同一關替換。請繼續作答。");
+                    return {
+                        success: true,
+                        puzzle_replaced: true,
+                        operation_cancelled: true,
+                        game: recovery.game
+                    };
+                }
+            } catch (recoveryError) {
+                // The stale question remains hidden while replacement is unavailable.
+            }
+        }
+    }
+    if (!response.ok || !data.success || data.puzzle_disabled) {
         throw new Error(data.message || "操作失敗，請稍後重試。");
+    }
+    if (data.puzzle_replaced && data.game) {
+        applyGame(data.game);
+        showMessage("題目已停用，已在同一關替換。請繼續作答。");
     }
     return data;
 }
@@ -1181,6 +1211,8 @@ async function startGame() {
         });
         applyGame(data.game);
     } catch (error) {
+        const roundContent = document.getElementById("roundContent");
+        if (roundContent) roundContent.classList.add("hidden");
         showMessage(error.message);
     } finally {
         startGameBtn.disabled = false;
@@ -1230,6 +1262,7 @@ async function skipCurrentLevel() {
             level: currentGame.level,
             version: currentGame.version
         });
+        if (data.puzzle_replaced) return;
         applyGame(data.game);
         if (data.game.phase === "finished") {
             showMessage("競賽時間已結束，已進入結算。");
@@ -1265,6 +1298,7 @@ async function submitReport(event) {
             category: document.getElementById("reportCategory").value,
             details: document.getElementById("reportDetails").value
         });
+        if (data.operation_cancelled) return;
         applyGame(data.game);
         document.getElementById("reportThanks").classList.remove("hidden");
     } catch (error) {
@@ -1289,6 +1323,7 @@ async function checkAnswer() {
     answerBtn.textContent = "確認中……";
     try {
         const data = await postJson("/check_answer", {answer});
+        if (data.puzzle_replaced) return;
         applyGame(data.game);
         if (!data.correct) {
             showMessage(data.message);

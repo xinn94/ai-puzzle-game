@@ -22,4 +22,19 @@ GAME_DATA_POSTGRES_DDL = {
             UNIQUE (game_id, level)
         )
     """,
+    "disabled_puzzles": """
+        CREATE TABLE IF NOT EXISTS disabled_puzzles (
+            fingerprint CHAR(64) PRIMARY KEY,
+            fingerprint_version SMALLINT NOT NULL,
+            puzzle_type TEXT NOT NULL,
+            puzzle_title TEXT NOT NULL,
+            puzzle_question TEXT NOT NULL,
+            puzzle_answer TEXT NOT NULL,
+            source_game_id TEXT NOT NULL,
+            source_level INTEGER NOT NULL,
+            report_category TEXT NOT NULL,
+            report_details TEXT NOT NULL,
+            disabled_at TIMESTAMPTZ NOT NULL
+        )
+    """,
 }
