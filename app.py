@@ -403,20 +403,27 @@ def _generate_for_settings(settings, excluded_questions=()):
 def _letter_number_mapping(puzzle_type, puzzle):
     encoding_rule = puzzle.get("encoding_rule")
     question = puzzle["question"]
-    if puzzle_type != "字母密碼" or encoding_rule not in ("A=0", "A=1"):
+    if puzzle_type != "字母密碼":
         return None
 
-    first_value = 0 if encoding_rule == "A=0" else 1
-    last_value = first_value + 25
-    normalized_question = question.upper().replace(" ", "")
-    if (
-        f"A={first_value}" not in normalized_question
-        or f"Z={last_value}" not in normalized_question
-    ):
-        return None
+    first_value = 1
+    rule = "A=1"
+    applies_to_puzzle = False
+    if encoding_rule in ("A=0", "A=1"):
+        encoded_first_value = 0 if encoding_rule == "A=0" else 1
+        encoded_last_value = encoded_first_value + 25
+        normalized_question = question.upper().replace(" ", "")
+        if (
+            f"A={encoded_first_value}" in normalized_question
+            and f"Z={encoded_last_value}" in normalized_question
+        ):
+            first_value = encoded_first_value
+            rule = encoding_rule
+            applies_to_puzzle = True
 
     return {
-        "rule": encoding_rule,
+        "rule": rule,
+        "applies_to_puzzle": applies_to_puzzle,
         "pairs": [
             {
                 "letter": chr(ord("A") + index),

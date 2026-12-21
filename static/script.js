@@ -294,7 +294,9 @@ function setCipherReference(mapping) {
         return;
     }
 
-    rule.textContent = `本題明確採用 ${mapping.rule} 編碼規則。`;
+    rule.textContent = mapping.applies_to_puzzle
+        ? `本題明確採用 ${mapping.rule} 編碼規則。`
+        : "英文字母序號參考：A=1，B=2…Z=26。";
     mapping.pairs.forEach(function (pair) {
         const cell = document.createElement("span");
         cell.className = "cipher-pair";

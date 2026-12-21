@@ -123,7 +123,7 @@ class MultiLevelGameTests(unittest.TestCase):
             invalid = self.client.post("/start_game", json={"total_levels": count})
             self.assertEqual(invalid.status_code, 400)
 
-    def test_letter_reference_requires_letter_type_and_matching_rule(self):
+    def test_letter_reference_uses_rule_or_a1_fallback_and_hides_for_other_types(self):
         mapped_puzzle = self.puzzle("Letter puzzle")
         mapped_puzzle["question"] = "Use A=0, B=1 ... Z=25."
         mapped_puzzle["encoding_rule"] = "A=0"
@@ -138,6 +138,7 @@ class MultiLevelGameTests(unittest.TestCase):
         self.assertEqual(len(pairs), 26)
         self.assertEqual(pairs[0], {"letter": "A", "number": 0})
         self.assertEqual(pairs[-1], {"letter": "Z", "number": 25})
+        self.assertTrue(letter_game["puzzle"]["letter_number_mapping"]["applies_to_puzzle"])
 
         mapped_puzzle["question"] = "Use A=1 ... Z=26."
         self.generation_queue.append(mapped_puzzle)
@@ -147,8 +148,41 @@ class MultiLevelGameTests(unittest.TestCase):
             "generation_mode": "混合",
             "total_levels": 3
         })
+        default_mapping = mismatched_game.json["game"]["puzzle"][
+            "letter_number_mapping"
+        ]
+        self.assertEqual(default_mapping["rule"], "A=1")
+        self.assertFalse(default_mapping["applies_to_puzzle"])
+        self.assertEqual(default_mapping["pairs"][0], {"letter": "A", "number": 1})
+        self.assertEqual(default_mapping["pairs"][-1], {"letter": "Z", "number": 26})
+
+        shifted_puzzle = self.puzzle("Letter shift puzzle")
+        shifted_puzzle["encoding_rule"] = None
+        self.generation_queue.append(shifted_puzzle)
+        shifted_game = self.client.post("/start_game", json={
+            "puzzle_type": "字母密碼",
+            "difficulty": "簡單",
+            "generation_mode": "混合",
+            "total_levels": 3
+        }).json["game"]
+        self.assertEqual(
+            shifted_game["puzzle"]["letter_number_mapping"]["rule"],
+            "A=1"
+        )
+        self.assertFalse(
+            shifted_game["puzzle"]["letter_number_mapping"]["applies_to_puzzle"]
+        )
+
+        non_letter_puzzle = self.puzzle("Number puzzle")
+        self.generation_queue.append(non_letter_puzzle)
+        non_letter_game = self.client.post("/start_game", json={
+            "puzzle_type": "數字推理",
+            "difficulty": "簡單",
+            "generation_mode": "混合",
+            "total_levels": 3
+        }).json["game"]
         self.assertIsNone(
-            mismatched_game.json["game"]["puzzle"]["letter_number_mapping"]
+            non_letter_game["puzzle"]["letter_number_mapping"]
         )
 
     def test_warning_must_be_acknowledged_before_question_is_revealed(self):
