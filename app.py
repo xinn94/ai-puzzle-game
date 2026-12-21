@@ -638,6 +638,7 @@ def _public_game(state):
         result = {
             "answer": puzzle["answer"],
             "explanation": puzzle["explanation"],
+            "status": completed[-1].get("status", "solved"),
             "level_score": _display_score(result_score),
             "score_exact": _score_exact(result_score),
             "total_score": total_score
@@ -1232,9 +1233,38 @@ def next_level():
         return jsonify({"success": False, "message": "請先完成目前關卡。"}), 409
 
     expected_version = state["version"]
+    if (
+        state["mode"] == "general"
+        and state["current_level"] >= state["total_levels"]
+    ):
+        with _transaction() as connection:
+            current = _load_state(connection, session_id)
+            if (
+                current is None
+                or current["version"] != expected_version
+                or not current["solved"]
+                or current["finished"]
+            ):
+                return jsonify({
+                    "success": False,
+                    "message": "遊戲狀態已更新，請重新確認目前關卡。",
+                    "game": _public_game(current) if current else None
+                }), 409
+            current["finished"] = True
+            current["end_time"] = time.time()
+            current["version"] += 1
+            _save_state(connection, session_id, current)
+        return jsonify({"success": True, "game": _public_game(current)})
+
     next_settings = dict(state["settings"])
     if state["mode"] == "infinite":
-        direction = 1 if state["hints_used"] <= 2 else -1
+        was_skipped = bool(
+            state["completed_levels"]
+            and state["completed_levels"][-1].get("status") == "skipped"
+        )
+        direction = -1 if was_skipped else (
+            1 if state["hints_used"] <= 2 else -1
+        )
         next_settings["difficulty"] = _adjust_difficulty(
             state["settings"]["difficulty"],
             direction
@@ -1327,33 +1357,6 @@ def skip_level():
         }), 409
 
     expected_version = state["version"]
-    is_last_level = (
-        state["mode"] == "general"
-        and state["current_level"] == state["total_levels"]
-    )
-    next_settings = dict(state["settings"])
-    if state["mode"] == "infinite":
-        next_settings["difficulty"] = _adjust_difficulty(
-            state["settings"]["difficulty"],
-            -1
-        )
-    puzzle = None
-    if not is_last_level:
-        try:
-            puzzle = _generate_for_settings(
-                next_settings,
-                state["played_questions"]
-            )
-        except Exception as error:
-            if state["mode"] == "competition" and _competition_expired(state):
-                with _transaction() as connection:
-                    current = _load_state(connection, session_id)
-                    if current and _competition_expired(current):
-                        _finish_competition(current)
-                        _save_state(connection, session_id, current)
-                return _expired_game_response(current)
-            return _generation_error("跳過此題並生成下一關", error)
-
     with _transaction() as connection:
         current = _load_state(connection, session_id)
         if current and _competition_expired(current):
@@ -1386,27 +1389,8 @@ def skip_level():
             "title": current["puzzle"]["title"],
             "question": current["puzzle"]["question"]
         })
-        current["solved"] = False
-        current["finished"] = is_last_level
-        if current["finished"]:
-            current["end_time"] = time.time()
+        current["solved"] = True
         current["version"] += 1
-
-        if not is_last_level:
-            current["current_level"] += 1
-            current["settings"] = next_settings
-            current["puzzle"] = puzzle
-            current["played_questions"].append(puzzle["question"])
-            current["hints_used"] = 0
-            current["current_attempts"] = 0
-            current["warning_acknowledged"] = not bool(
-                puzzle.get("content_warning")
-            )
-            difficulty = next_settings["difficulty"]
-            current["difficulty_counts"][difficulty] = (
-                current["difficulty_counts"].get(difficulty, 0) + 1
-            )
-
         _save_state(connection, session_id, current)
 
     return jsonify({"success": True, "game": _public_game(current)})

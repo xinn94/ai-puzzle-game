@@ -275,6 +275,12 @@ class MultiLevelGameTests(unittest.TestCase):
         self.assertEqual(len(self.generation_calls), 3)
 
     def test_skip_level_scores_zero_is_idempotent_and_skips_last_level_to_summary(self):
+        first = self.puzzle("First question")
+        second = self.puzzle("Skipped question")
+        third = self.puzzle("Final question")
+        second["answer"] = "CURRENT-ANSWER"
+        third["answer"] = "FINAL-ANSWER"
+        self.generation_queue.extend([first, second])
         self.start_game()
         self.client.post("/check_answer", json={"answer": "SOLUTION"})
         second = self.client.post("/next_level").json["game"]
@@ -289,26 +295,53 @@ class MultiLevelGameTests(unittest.TestCase):
         }
         skipped = self.client.post("/skip_level", json=skip_payload)
         self.assertEqual(skipped.status_code, 200)
-        third = skipped.json["game"]
-        self.assertEqual(third["level"], 3)
-        self.assertEqual(third["completed_count"], 2)
-        self.assertEqual(third["total_score"], 166.7)
-        self.assertEqual(third["total_hint_uses"], 1)
-        self.assertEqual(third["hints_used"], 0)
+        skipped_game = skipped.json["game"]
+        self.assertEqual(skipped_game["phase"], "solved")
+        self.assertEqual(skipped_game["level"], 2)
+        self.assertEqual(skipped_game["puzzle"]["question"], second["puzzle"]["question"])
+        self.assertEqual(skipped_game["result"]["status"], "skipped")
+        self.assertEqual(skipped_game["result"]["answer"], "CURRENT-ANSWER")
+        self.assertEqual(skipped_game["result"]["explanation"], "A complete explanation.")
+        self.assertEqual(skipped_game["result"]["level_score"], 0)
+        self.assertEqual(skipped_game["completed_count"], 2)
+        self.assertEqual(skipped_game["total_score"], 166.7)
+        self.assertEqual(skipped_game["total_hint_uses"], 1)
+        self.assertEqual(len(self.generation_calls), 2)
 
         repeated = self.client.post("/skip_level", json=skip_payload)
         self.assertEqual(repeated.status_code, 409)
-        self.assertEqual(repeated.json["game"]["level"], 3)
+        self.assertEqual(repeated.json["game"]["level"], 2)
         self.assertEqual(repeated.json["game"]["total_score"], 166.7)
+        repeated_answer = self.client.post(
+            "/check_answer",
+            json={"answer": "SOLUTION"}
+        ).json["game"]
+        self.assertEqual(repeated_answer["result"]["status"], "skipped")
+        self.assertEqual(repeated_answer["completed_count"], 2)
+        self.assertEqual(repeated_answer["total_score"], 166.7)
 
-        final_skip = self.client.post("/skip_level", json={
-            "game_id": third["game_id"],
-            "level": third["level"],
-            "version": third["version"]
+        self.generation_queue.append(third)
+        third_game = self.client.post("/next_level").json["game"]
+        self.assertEqual(third_game["level"], 3)
+        self.assertIsNone(third_game["result"])
+        self.assertEqual(len(self.generation_calls), 3)
+
+        final_skip_response = self.client.post("/skip_level", json={
+            "game_id": third_game["game_id"],
+            "level": third_game["level"],
+            "version": third_game["version"]
         })
-        summary = final_skip.json["game"]["summary"]
-        self.assertEqual(final_skip.status_code, 200)
-        self.assertEqual(final_skip.json["game"]["phase"], "finished")
+        final_skip = final_skip_response.json["game"]
+        self.assertEqual(final_skip["phase"], "solved")
+        self.assertEqual(final_skip["level"], 3)
+        self.assertEqual(final_skip["result"]["answer"], "FINAL-ANSWER")
+        self.assertIsNone(final_skip["summary"])
+        self.assertEqual(len(self.generation_calls), 3)
+
+        completed = self.client.post("/next_level").json["game"]
+        summary = completed["summary"]
+        self.assertEqual(final_skip_response.status_code, 200)
+        self.assertEqual(completed["phase"], "finished")
         self.assertEqual(summary["completed_levels"], 3)
         self.assertEqual(summary["correct_count"], 1)
         self.assertEqual(summary["total_score"], 166.7)
@@ -779,16 +812,22 @@ class MultiLevelGameTests(unittest.TestCase):
             "level": medium["level"],
             "version": medium["version"]
         }).json["game"]
-        self.assertEqual(skipped["difficulty"], "簡單")
+        self.assertEqual(skipped["phase"], "solved")
+        self.assertEqual(skipped["difficulty"], "中等")
+        self.assertEqual(skipped["result"]["status"], "skipped")
         self.assertEqual(skipped["total_score"], 50)
+        self.assertEqual(self.generation_calls[-1]["difficulty"], "中等")
+
+        easier = self.client.post("/next_level").json["game"]
+        self.assertEqual(easier["difficulty"], "簡單")
         self.assertEqual(self.generation_calls[-1]["difficulty"], "簡單")
 
         skipped_again = self.client.post("/skip_level", json={
-            "game_id": skipped["game_id"],
+            "game_id": easier["game_id"],
             "level": skipped["level"],
             "version": skipped["version"]
         }).json["game"]
-        self.assertEqual(skipped_again["difficulty"], "簡單")
+        self.assertEqual(skipped_again["level"], easier["level"])
         self.assertEqual(self.generation_calls[-1]["difficulty"], "簡單")
 
     def test_infinite_mode_finishes_at_500_points(self):
@@ -809,6 +848,39 @@ class MultiLevelGameTests(unittest.TestCase):
         self.assertEqual(final["summary"]["correct_count"], 20)
         self.assertEqual(final["summary"]["total_questions"], 20)
         self.assertEqual(len(self.generation_calls), 20)
+
+    def test_competition_skip_reveals_current_answer_before_next_level(self):
+        clock = {"now": 1000.0}
+        current = self.puzzle("Competition current")
+        current["answer"] = "CURRENT-ANSWER"
+        following = self.puzzle("Competition following")
+        following["answer"] = "NEXT-ANSWER"
+        self.generation_queue.extend([current, following])
+
+        with patch.object(app_module.time, "time", side_effect=lambda: clock["now"]):
+            started = self.start_game(mode="competition").json["game"]
+            skipped_response = self.client.post("/skip_level", json={
+                "game_id": started["game_id"],
+                "level": started["level"],
+                "version": started["version"]
+            })
+            skipped = skipped_response.json["game"]
+            self.assertEqual(skipped["phase"], "solved")
+            self.assertEqual(skipped["level"], started["level"])
+            self.assertEqual(skipped["result"]["answer"], "CURRENT-ANSWER")
+            self.assertEqual(skipped["result"]["status"], "skipped")
+            self.assertEqual(skipped["deadline"], started["deadline"])
+            self.assertEqual(len(self.generation_calls), 1)
+
+            following_game = self.client.post("/next_level").json["game"]
+            self.assertEqual(following_game["level"], 2)
+            self.assertEqual(
+                following_game["puzzle"]["question"],
+                following["question"]
+            )
+            self.assertIsNone(following_game["result"])
+            self.assertEqual(following_game["deadline"], started["deadline"])
+            self.assertEqual(len(self.generation_calls), 2)
 
     def test_competition_uses_server_deadline_and_disables_hints(self):
         clock = {"now": 1000.0}

@@ -918,7 +918,9 @@ function renderResult(result) {
     resultArea.classList.add("success");
 
     const heading = document.createElement("h3");
-    heading.textContent = "答對了！恭喜破解本題！";
+    heading.textContent = result.status === "skipped"
+        ? "本題已跳過，以下是正確答案與解說。"
+        : "答對了！恭喜破解本題！";
     const answer = document.createElement("p");
     answer.textContent = `正確答案：${result.answer}`;
     const explanation = document.createElement("p");
@@ -1221,9 +1223,8 @@ async function skipCurrentLevel() {
 
     showMessage("");
     skipLevelBtn.disabled = true;
-    skipLevelBtn.textContent = "正在前往下一關……";
+    skipLevelBtn.textContent = "正在結算本題……";
     try {
-        const skippedLevel = currentGame.level;
         const data = await postJson("/skip_level", {
             game_id: currentGame.game_id,
             level: currentGame.level,
@@ -1231,12 +1232,9 @@ async function skipCurrentLevel() {
         });
         applyGame(data.game);
         if (data.game.phase === "finished") {
-            const lastResult = data.game.summary.round_scores.slice(-1)[0];
-            showMessage(lastResult && lastResult.status === "skipped"
-                ? `第 ${skippedLevel} 題已跳過，冒險結束。`
-                : "競賽時間已結束，已進入結算。");
+            showMessage("競賽時間已結束，已進入結算。");
         } else {
-            showMessage(`第 ${skippedLevel} 題已跳過，現在進入第 ${data.game.level} 題。`);
+            showMessage("本題已跳過；請查看正確答案與解說，再按「下一題」繼續。");
         }
     } catch (error) {
         if (!(await refreshExpiredCompetition(error))) showMessage(error.message);
