@@ -47,8 +47,9 @@ function initializeBackgroundMusic() {
     const key = "puzzle-game-music-v1";
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) {}
-    let enabled = saved.enabled !== false;
-    let shouldPlay = enabled && (saved.playing === undefined || saved.playing === true);
+    let enabled = typeof saved.enabled === "boolean" ? saved.enabled : true;
+    const savedPlaying = typeof saved.playing === "boolean" ? saved.playing : true;
+    let shouldPlay = enabled && savedPlaying;
     let index = Number.isInteger(saved.index) && saved.index >= 0 && saved.index < tracks.length
         ? saved.index : Math.floor(Math.random() * tracks.length);
     let blocked = false;
