@@ -27,6 +27,260 @@ const notebookContext = notebookCanvas.getContext("2d");
 const sideNav = document.getElementById("sideNav");
 const navBackdrop = document.getElementById("navBackdrop");
 
+function initializeBackgroundMusic() {
+    const tracks = window.PUZZLE_MUSIC_TRACKS || [];
+    const audio = document.getElementById("backgroundMusic");
+    const label = document.getElementById("musicTrackLabel");
+    const enabledButton = document.getElementById("musicToggleBtn");
+    const playButton = document.getElementById("musicPlayBtn");
+    const previousButton = document.getElementById("musicPreviousBtn");
+    const nextButton = document.getElementById("musicNextBtn");
+    const volumeInput = document.getElementById("musicVolume");
+    const promptButton = document.getElementById("musicAutoplayPrompt");
+    const playlistToggle = document.getElementById("musicPlaylistToggle");
+    const playlistPanel = document.getElementById("musicPlaylistPanel");
+    const playlist = document.getElementById("musicPlaylist");
+    const trackWindow = document.querySelector(".music-track-window");
+    const controlsPanel = document.querySelector(".music-player-controls");
+    if (!audio || !tracks.length) return;
+
+    const key = "puzzle-game-music-v1";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) {}
+    let enabled = saved.enabled !== false;
+    let shouldPlay = enabled && (saved.playing === undefined || saved.playing === true);
+    let index = Number.isInteger(saved.index) && saved.index >= 0 && saved.index < tracks.length
+        ? saved.index : Math.floor(Math.random() * tracks.length);
+    let blocked = false;
+    let titleAnimation = null;
+    let reducedMotion = null;
+    try {
+        if (typeof window.matchMedia === "function") {
+            reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        }
+    } catch (_) {}
+
+    function alignTrackToPanel() {
+        const panelBounds = controlsPanel.getBoundingClientRect();
+        trackWindow.style.setProperty("--music-panel-left", `${panelBounds.left}px`);
+        trackWindow.style.top = `${panelBounds.bottom + 2}px`;
+        createTitleAnimation();
+        updateTitleAnimationState();
+    }
+
+    function createTitleAnimation() {
+        if (titleAnimation) {
+            try { titleAnimation.cancel(); } catch (_) {}
+        }
+        titleAnimation = null;
+        label.classList.remove("is-css-animated");
+        label.style.animation = "";
+        label.style.animationPlayState = "";
+        label.style.opacity = "";
+        label.style.transform = "";
+        if (reducedMotion && reducedMotion.matches) return;
+
+        const panelBounds = controlsPanel.getBoundingClientRect();
+        const labelLeft = label.getBoundingClientRect().left;
+        const startX = panelBounds.right - labelLeft;
+        const endX = panelBounds.left - labelLeft;
+        label.style.setProperty("--music-title-start", `${startX}px`);
+        label.style.setProperty("--music-title-end", `${endX}px`);
+        const keyframes = [
+            {transform: `translateX(${startX}px)`, opacity: 1},
+            {transform: `translateX(${endX}px)`, opacity: 0}
+        ];
+        if (typeof label.animate === "function") {
+            try {
+                titleAnimation = label.animate(keyframes, {
+                    duration: 19000, iterations: Infinity, easing: "linear"
+                });
+                titleAnimation.pause();
+            } catch (_) {
+                titleAnimation = null;
+            }
+        }
+        if (!titleAnimation) {
+            label.classList.add("is-css-animated");
+            label.style.animationPlayState = "paused";
+        }
+    }
+
+    function updateTitleAnimationState() {
+        const playing = !audio.paused && enabled;
+        if (titleAnimation) {
+            if (playing) titleAnimation.play();
+            else titleAnimation.pause();
+        } else if (label.classList.contains("is-css-animated")) {
+            label.style.animationPlayState = playing ? "running" : "paused";
+        }
+    }
+
+    function persist() {
+        try {
+            localStorage.setItem(key, JSON.stringify({
+                enabled, playing: enabled && shouldPlay, index,
+                volume: audio.volume, time: audio.currentTime || 0
+            }));
+        } catch (_) {}
+    }
+
+    function updateTrack(restart) {
+        const track = tracks[index];
+        label.classList.remove("is-visible");
+        void label.offsetWidth;
+        label.textContent = `${track.title} — ${track.author}`;
+        label.setAttribute("aria-label", `${track.title} — ${track.author}`);
+        createTitleAnimation();
+        if (audio.src !== new URL(track.src, window.location.href).href) {
+            audio.src = track.src;
+            audio.load();
+        }
+        if (restart) audio.currentTime = 0;
+        persist();
+        renderPlaylist();
+    }
+
+    function renderPlaylist() {
+        playlist.replaceChildren();
+        tracks.forEach(function (track, trackIndex) {
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+            const title = document.createElement("span");
+            const author = document.createElement("small");
+            button.type = "button";
+            button.className = "music-playlist-item";
+            title.className = "music-playlist-title";
+            title.textContent = track.title;
+            author.className = "music-playlist-author";
+            author.textContent = track.author;
+            button.append(title, author);
+            if (trackIndex === index) {
+                button.classList.add("is-current");
+                button.setAttribute("aria-current", "true");
+            }
+            button.addEventListener("click", function () {
+                index = trackIndex;
+                enabled = true;
+                updateTrack(true);
+                playlistPanel.classList.add("hidden");
+                playlistToggle.setAttribute("aria-expanded", "false");
+                playlistToggle.setAttribute("aria-label", "開啟播放清單");
+                playFromUserAction();
+            });
+            item.append(button);
+            playlist.append(item);
+        });
+    }
+
+    function updateControls() {
+        enabledButton.textContent = enabled ? "♫" : "♪̸";
+        enabledButton.setAttribute("aria-label", enabled ? "關閉音樂" : "開啟音樂");
+        enabledButton.title = enabled ? "關閉音樂" : "開啟音樂";
+        playButton.textContent = audio.paused ? "▶" : "Ⅱ";
+        playButton.setAttribute("aria-label", audio.paused ? "播放音樂" : "暫停音樂");
+        promptButton.classList.toggle("hidden", !blocked || !enabled);
+        label.classList.add("is-visible");
+        updateTitleAnimationState();
+        renderPlaylist();
+    }
+
+    async function playFromUserAction() {
+        blocked = false;
+        if (!enabled) enabled = true;
+        shouldPlay = true;
+        persist();
+        try { await audio.play(); } catch (_) { blocked = true; }
+        persist();
+        updateControls();
+    }
+
+    audio.volume = Number.isFinite(Number(saved.volume))
+        ? Math.max(0, Math.min(1, Number(saved.volume))) : 0.35;
+    alignTrackToPanel();
+    window.addEventListener("resize", alignTrackToPanel);
+    if (reducedMotion) {
+        const handleMotionPreferenceChange = function () {
+            createTitleAnimation();
+            updateTitleAnimationState();
+        };
+        try {
+            if (typeof reducedMotion.addEventListener === "function") {
+                reducedMotion.addEventListener("change", handleMotionPreferenceChange);
+            } else if (typeof reducedMotion.addListener === "function") {
+                reducedMotion.addListener(handleMotionPreferenceChange);
+            }
+        } catch (_) {}
+    }
+    volumeInput.value = String(audio.volume);
+    if (Number.isFinite(saved.time) && saved.time > 0) {
+        audio.addEventListener("loadedmetadata", function restoreTime() {
+            audio.currentTime = Math.min(saved.time, Math.max(0, audio.duration - 1));
+        }, {once: true});
+    }
+    updateTrack(false);
+    updateControls();
+
+    enabledButton.addEventListener("click", function () {
+        enabled = !enabled;
+        if (enabled) playFromUserAction();
+        else {
+            shouldPlay = false;
+            audio.pause();
+            blocked = false;
+            persist();
+            updateControls();
+        }
+    });
+    playButton.addEventListener("click", function () {
+        if (audio.paused) playFromUserAction();
+        else {
+            shouldPlay = false;
+            audio.pause();
+            blocked = false;
+            persist();
+            updateControls();
+        }
+    });
+    promptButton.addEventListener("click", playFromUserAction);
+    playlistToggle.addEventListener("click", function () {
+        const opening = playlistPanel.classList.contains("hidden");
+        playlistPanel.classList.toggle("hidden", !opening);
+        playlistToggle.setAttribute("aria-expanded", String(opening));
+        playlistToggle.setAttribute("aria-label", opening ? "關閉播放清單" : "開啟播放清單");
+    });
+    previousButton.addEventListener("click", function () {
+        index = (index + tracks.length - 1) % tracks.length;
+        updateTrack(true);
+        if (enabled && shouldPlay) playFromUserAction();
+        else { audio.pause(); persist(); updateControls(); }
+    });
+    nextButton.addEventListener("click", function () {
+        index = (index + 1) % tracks.length;
+        updateTrack(true);
+        if (enabled && shouldPlay) playFromUserAction();
+        else { audio.pause(); persist(); updateControls(); }
+    });
+    volumeInput.addEventListener("input", function () {
+        audio.volume = Number(volumeInput.value);
+        persist();
+    });
+    audio.addEventListener("ended", function () {
+        index = (index + 1) % tracks.length;
+        updateTrack(true);
+        if (enabled && shouldPlay) playFromUserAction();
+    });
+    audio.addEventListener("play", updateControls);
+    audio.addEventListener("pause", function () {
+        persist();
+        updateControls();
+    });
+    audio.addEventListener("timeupdate", persist);
+    if (enabled && shouldPlay) playFromUserAction();
+}
+
+initializeBackgroundMusic();
+
 let currentGame = null;
 let restoredGame = null;
 let currentRoundKey = null;

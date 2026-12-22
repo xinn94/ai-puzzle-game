@@ -11,6 +11,26 @@
 </head>
 
 <body>
+    <section class="music-player" aria-label="背景音樂播放器">
+        <div class="music-track-window" aria-live="polite">
+            <span id="musicTrackLabel" class="music-track-label">背景音樂</span>
+        </div>
+        <div class="music-player-controls">
+            <button id="musicToggleBtn" type="button" aria-label="關閉音樂" title="關閉音樂">♫</button>
+            <button id="musicPlayBtn" type="button" aria-label="播放音樂" title="播放／暫停">▶</button>
+            <button id="musicPreviousBtn" type="button" aria-label="上一首" title="上一首">⏮</button>
+            <button id="musicNextBtn" type="button" aria-label="下一首" title="下一首">⏭</button>
+            <button id="musicPlaylistToggle" type="button" aria-label="開啟播放清單" title="播放清單" aria-expanded="false">☷</button>
+            <label class="music-volume" for="musicVolume">音量</label>
+            <input id="musicVolume" type="range" min="0" max="1" step="0.01" aria-label="背景音樂音量">
+        </div>
+        <div id="musicPlaylistPanel" class="music-playlist-panel hidden" aria-label="播放清單">
+            <h2>播放清單</h2>
+            <ul id="musicPlaylist" class="music-playlist"></ul>
+        </div>
+        <button id="musicAutoplayPrompt" class="music-autoplay-prompt hidden" type="button">點擊開啟音樂</button>
+        <audio id="backgroundMusic" preload="metadata"></audio>
+    </section>
     <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="開啟導覽選單"
         aria-expanded="false">☰</button>
     <div id="navBackdrop" class="nav-backdrop hidden"></div>
@@ -562,6 +582,14 @@
         </footer>
     </main>
 
+    <script>
+        window.PUZZLE_MUSIC_TRACKS = [
+            {src: {{ url_for('static', filename='audio/Forest delay_Droneflyer.mp3')|tojson }}, title: "Forest delay", author: "Droneflyer"},
+            {src: {{ url_for('static', filename='audio/Haze_Droneflyer.mp3')|tojson }}, title: "Haze", author: "Droneflyer"},
+            {src: {{ url_for('static', filename='audio/Solve the Riddle_geoffharvey.mp3')|tojson }}, title: "Solve the Riddle", author: "geoffharvey"},
+            {src: {{ url_for('static', filename='audio/心灵回溯间的省思_运气吧.mp3')|tojson }}, title: "心灵回溯间的省思", author: "运气吧"}
+        ];
+    </script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
